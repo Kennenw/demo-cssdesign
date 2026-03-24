@@ -1,0 +1,25 @@
+/** dx-mud-progress-bar.css — component rules; values qua var(--*) trong css/tokens/app.tokens.css */
+/* DxMudProgressBar: chiều cao & bo góc (ghi đè height Size của Mud theo token) */
+.dx-mud-progress-bar.mud-progress-linear {
+    border-radius: var(--radius-4x);
+    overflow: hidden;
+}
+
+.dx-mud-progress-bar--sm.mud-progress-linear {
+    height: var(--cmp-progress-line-track-height-sm) !important;
+}
+
+.dx-mud-progress-bar--md.mud-progress-linear {
+    height: var(--cmp-progress-line-track-height-md) !important;
+}
+
+.dx-mud-progress-bar--lg.mud-progress-linear {
+    height: var(--spacing-6x) !important;
+}
+
+/* Track nền (phần chưa fill / buffer) */
+.dx-mud-progress-bar.mud-progress-linear .mud-progress-linear-buffer,
+.dx-mud-progress-bar.mud-progress-linear .mud-progress-linear-background {
+    background-color: var(--cmp-progress-line-track-bg) !important;
+}
+

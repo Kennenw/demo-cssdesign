@@ -1,0 +1,29 @@
+@using BDBq.Client.Components
+@page "/calendar-demo"
+@rendermode InteractiveWebAssembly
+
+<h1>Calendar Demo</h1>
+
+<p class="mb-3">
+    Demo calendar dùng <code>DevExpress.Blazor.DxCalendar</code> qua wrapper <code>DxAppCalendar</code>,
+    style bằng token <code>--cmp-calendar-*</code> trong <code>app.tokens.css</code>.
+</p>
+
+<div class="mb-3">
+    <DxAppCalendar Value="@_calendarDate" ValueChanged="OnCalendarChanged" />
+</div>
+
+<p><strong>Ngày đang chọn:</strong> @_calendarDate.ToString("dd/MM/yyyy")</p>
+<p class="text-muted"><strong>Log:</strong> @message</p>
+
+@code {
+    private DateTime _calendarDate = DateTime.Today;
+    private string message = "Chưa chọn ngày.";
+
+    private Task OnCalendarChanged(DateTime value)
+    {
+        _calendarDate = value;
+        message = $"Calendar: chọn ngày {_calendarDate:dd/MM/yyyy}";
+        return Task.CompletedTask;
+    }
+}

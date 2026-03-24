@@ -1,0 +1,78 @@
+/** dx-progress-bar-count.css — tokens --cmp-progress-count-* trong app.tokens.css */
+/* DxProgressBarCount — Figma pill 100×18 + label giữa; hàng lead + gap + bar */
+.dx-progress-bar-count {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.dx-progress-bar-count--with-lead {
+    gap: var(--cmp-progress-count-lead-gap);
+}
+
+.dx-progress-bar-count__lead {
+    flex: 0 1 auto;
+    max-width: var(--cmp-progress-count-lead-max-width);
+    min-width: 0;
+    height: var(--cmp-progress-count-bar-height);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-family: var(--cmp-progress-count-font-family);
+    font-size: var(--cmp-progress-count-font-size);
+    font-weight: var(--cmp-progress-count-font-weight);
+    line-height: var(--cmp-progress-count-line-height);
+    letter-spacing: var(--cmp-progress-count-letter-spacing);
+    color: var(--cmp-progress-count-label-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dx-progress-bar-count__bar {
+    position: relative;
+    flex: 0 0 auto;
+    width: var(--cmp-progress-count-bar-width);
+    height: var(--cmp-progress-count-bar-height);
+    border-radius: min(calc(var(--cmp-progress-count-bar-height) / 2), var(--radius-6x));
+    background-color: var(--cmp-progress-count-track-bg);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.dx-progress-bar-count__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    max-width: 100%;
+    background-color: var(--cmp-progress-count-fill-bg);
+    border-radius: inherit;
+    transition: var(--cmp-progress-count-fill-transition);
+}
+
+.dx-progress-bar-count__label {
+    position: absolute;
+    inset: 0;
+    z-index: var(--cmp-progress-count-z-label);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+    font-family: var(--cmp-progress-count-font-family);
+    font-size: var(--cmp-progress-count-font-size);
+    font-weight: var(--cmp-progress-count-font-weight);
+    line-height: var(--cmp-progress-count-line-height);
+    letter-spacing: var(--cmp-progress-count-letter-spacing);
+    color: var(--cmp-progress-count-label-color);
+    text-align: center;
+}
+

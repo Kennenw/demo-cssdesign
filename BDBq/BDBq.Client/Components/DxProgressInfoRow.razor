@@ -1,0 +1,26 @@
+@namespace BDBq.Client.Components
+
+@* Progress info ngang: hàng 100×14 (mặc định), space-between, gap spacing-6x; trái on-surface-2, phải on-surface. *@
+<div class="@RootClass" style="@RowStyle">
+    <span class="dx-progress-info-row__left">@LeadingText</span>
+    <span class="dx-progress-info-row__right">@TrailingText</span>
+</div>
+
+@code {
+    /// <summary>Chữ trái (xám #9D9DA0, roboto 400).</summary>
+    [Parameter] public string LeadingText { get; set; } = "Text";
+
+    /// <summary>Chữ phải (đen #0F1014, roboto 500).</summary>
+    [Parameter] public string TrailingText { get; set; } = "Text";
+
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    /// <summary>Rộng hàng (Figma fixed 100px). Ví dụ <c>100%</c> để fill container.</summary>
+    [Parameter] public string? Width { get; set; }
+
+    private string RootClass =>
+        string.Join(" ", "dx-progress-info-row", AdditionalCssClass).Trim();
+
+    private string? RowStyle =>
+        string.IsNullOrWhiteSpace(Width) ? null : $"width:{Width};";
+}

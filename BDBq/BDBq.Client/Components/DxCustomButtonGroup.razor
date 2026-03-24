@@ -1,0 +1,13 @@
+@namespace BDBq.Client.Components
+
+<div class="@CssClass">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    private string CssClass =>
+        string.Join(' ', new[] { "dx-button-group", AdditionalCssClass }.Where(static s => !string.IsNullOrWhiteSpace(s)));
+}

@@ -1,0 +1,75 @@
+/** dx-progress-line.css — DxProgressLine; layout --cmp-progress-line-*; track/fill --cmp-progress-line-* + legacy --progress-line-* */
+/* Progress KPI thanh (Figma COMPONENT_SET Progress bar - KPI 3629:1511) — DxProgressLine */
+.dx-progress-line {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: var(--cmp-progress-line-width);
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.dx-progress-line--md {
+    gap: var(--cmp-progress-line-gap-md);
+}
+
+.dx-progress-line--sm {
+    gap: var(--cmp-progress-line-gap-sm);
+}
+
+.dx-progress-line .dx-progress-info-row {
+    width: 100% !important;
+}
+
+/* Chiều cao & bo thanh theo size (ghi đè dx-mud-progress-bar--*) */
+.dx-progress-line--md .dx-progress-line__bar.mud-progress-linear {
+    height: var(--cmp-progress-line-track-height-md) !important;
+    border-radius: var(--cmp-progress-line-track-radius-md) !important;
+}
+
+.dx-progress-line--sm .dx-progress-line__bar.mud-progress-linear {
+    height: var(--cmp-progress-line-track-height-sm) !important;
+    border-radius: var(--cmp-progress-line-track-radius-sm) !important;
+}
+
+.dx-progress-line .dx-progress-line__bar.mud-progress-linear {
+    overflow: hidden;
+}
+
+/* Track thanh progress line — xám nhạt riêng (hình 1) */
+.dx-progress-line .dx-progress-line__bar.mud-progress-linear .mud-progress-linear-background,
+.dx-progress-line .dx-progress-line__bar.mud-progress-linear .mud-progress-linear-buffer {
+    background-color: var(--cmp-progress-line-track-bg) !important;
+}
+
+/* Bo pill đầu thanh (hình 1) */
+.dx-progress-line--md .dx-progress-line__bar.mud-progress-linear {
+    border-radius: var(--radius-pill-full) !important;
+}
+
+.dx-progress-line--sm .dx-progress-line__bar.mud-progress-linear {
+    border-radius: var(--radius-pill-full) !important;
+}
+
+/* Màu fill thanh — token hoặc theme */
+.dx-progress-line .mud-progress-linear-bar {
+    background-color: var(--cmp-progress-line-fill-default) !important;
+    border-radius: inherit;
+}
+
+.dx-progress-line--theme-neutral {
+    --cmp-progress-line-fill-default: var(--cmp-progress-line-fill-neutral);
+}
+
+.dx-progress-line--theme-danger {
+    --cmp-progress-line-fill-default: var(--cmp-progress-line-fill-danger);
+}
+
+.dx-progress-line--theme-warning {
+    --cmp-progress-line-fill-default: var(--cmp-progress-line-fill-warning);
+}
+
+.dx-progress-line--theme-success {
+    --cmp-progress-line-fill-default: var(--cmp-progress-line-fill-success);
+}
+

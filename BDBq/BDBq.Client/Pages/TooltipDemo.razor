@@ -1,0 +1,93 @@
+@page "/tooltip-demo"
+@rendermode InteractiveWebAssembly
+@using BColor = Blazorise.Color
+
+<h1>Tooltip (DxTooltip + Blazorise)</h1>
+
+<p class="mb-4">Component <code>DxTooltip</code> bọc <code>Blazorise.Tooltip</code>. Token gốc <code>--cmp-tooltip-*</code>; legacy <code>--tooltip-*</code> trong <code>app.tokens.css</code>.</p>
+
+<h2 class="h5 mt-4">Mẫu 2×2 (trên · phải / dưới · trái)</h2>
+<p class="small text-muted mb-3">Bố cục giống khung thiết kế: hover từng nút để xem mũi tên căn giữa cạnh.</p>
+<div class="dx-tooltip-demo-matrix mb-5">
+    <div class="dx-tooltip-demo-matrix__cell dx-tooltip-demo-matrix__cell--top">
+        <DxTooltip Text="Text" Placement="TooltipPlacement.Top">
+            <Button Color="BColor.Light">Trên</Button>
+        </DxTooltip>
+    </div>
+    <div class="dx-tooltip-demo-matrix__cell dx-tooltip-demo-matrix__cell--right">
+        <DxTooltip Text="Text" Placement="TooltipPlacement.Right">
+            <Button Color="BColor.Light">Phải</Button>
+        </DxTooltip>
+    </div>
+    <div class="dx-tooltip-demo-matrix__cell dx-tooltip-demo-matrix__cell--bottom">
+        <DxTooltip Text="Text" Placement="TooltipPlacement.Bottom">
+            <Button Color="BColor.Light">Dưới</Button>
+        </DxTooltip>
+    </div>
+    <div class="dx-tooltip-demo-matrix__cell dx-tooltip-demo-matrix__cell--left">
+        <DxTooltip Text="Text" Placement="TooltipPlacement.Left">
+            <Button Color="BColor.Light">Trái</Button>
+        </DxTooltip>
+    </div>
+</div>
+
+<div class="d-flex flex-column" style="gap: var(--cmp-tooltip-demo-stack-gap);">
+    <div>
+        <h3 class="h6">Cơ bản</h3>
+        <DxTooltip Text="Nội dung gợi ý ngắn">
+            <Button Color="BColor.Primary">Hover / focus</Button>
+        </DxTooltip>
+    </div>
+
+    <div>
+        <h3 class="h6">Vị trí (Placement)</h3>
+        <div class="d-flex flex-wrap align-items-center" style="gap: var(--spacing-4x);">
+            <DxTooltip Text="Tooltip phía trên" Placement="TooltipPlacement.Top">
+                <Button Color="BColor.Secondary">Top</Button>
+            </DxTooltip>
+            <DxTooltip Text="Tooltip bên phải" Placement="TooltipPlacement.Right">
+                <Button Color="BColor.Secondary">Right</Button>
+            </DxTooltip>
+            <DxTooltip Text="Tooltip bên trái" Placement="TooltipPlacement.Left">
+                <Button Color="BColor.Secondary">Left</Button>
+            </DxTooltip>
+            <DxTooltip Text="Tooltip phía dưới" Placement="TooltipPlacement.Bottom">
+                <Button Color="BColor.Secondary">Bottom</Button>
+            </DxTooltip>
+        </div>
+    </div>
+
+    <div>
+        <h3 class="h6">Đa dòng (Multiline)</h3>
+        <DxTooltip Text="@_multilineTip" Multiline="true">
+            <Button Color="BColor.Info">Multiline</Button>
+        </DxTooltip>
+    </div>
+
+    <div>
+        <h3 class="h6">Độ trễ (ShowDelay / HideDelay)</h3>
+        <DxTooltip Text="Hiện sau 400ms, ẩn sau 200ms" ShowDelay="400" HideDelay="200">
+            <Button Color="BColor.Warning">Delay</Button>
+        </DxTooltip>
+    </div>
+
+    <div>
+        <h3 class="h6">Bọc DxPrimaryButton (DevExpress)</h3>
+        <DxTooltip Text="Nút primary theo design token dự án">
+            <DxPrimaryButton>Primary + tooltip</DxPrimaryButton>
+        </DxTooltip>
+    </div>
+
+    <div>
+        <h3 class="h6">Icon / text thu gọn (Inline)</h3>
+        <DxTooltip Text="Giá trị đầy đủ hiển thị khi hover — ví dụ mã số thuế hoặc ID dài." Inline="true">
+            <span class="text-muted" style="display: inline-block; max-width: var(--cmp-tooltip-demo-truncate-max-width); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: default;">
+                0123456789-ABC-VERY-LONG-REFERENCE
+            </span>
+        </DxTooltip>
+    </div>
+</div>
+
+@code {
+    private const string _multilineTip = "Dòng 1 — mô tả dài hơn một chút.\nDòng 2 — xuống dòng trong tooltip.";
+}

@@ -1,0 +1,143 @@
+@using BDBq.Client.Components
+@page "/badge-demo"
+@rendermode InteractiveWebAssembly
+
+<h1>Badge Demo</h1>
+
+<p>Demo riêng cho `DxBadge` render bằng Blazorise + CSS tokens.</p>
+
+<h3 class="mt-4">Badge dot (size md/lg)</h3>
+<div class="dx-badge-dot-row mb-2">
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Primary" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Primary" />
+</div>
+
+<h3 class="mt-4">Badge dot (no stroke, md/lg)</h3>
+<div class="dx-badge-dot-row mb-3">
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Secondary" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Secondary" />
+</div>
+
+<h3 class="mt-4">Badge dot (has-stroke md/lg)</h3>
+<div class="dx-badge-dot-row mb-2">
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Primary" HasStroke="true" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Primary" HasStroke="true" />
+</div>
+
+<h3 class="mt-4">Text badge size md/lg</h3>
+<div class="dx-badge-row mb-2">
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Primary">MD</DxBadge>
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Primary">LG</DxBadge>
+</div>
+
+<h3 class="mt-4">Badge Info / Require (nhãn form)</h3>
+<p class="text-muted small mb-2">
+    <code>DxBadgeRequire</code> (dấu <code>*</code>): Figma Info/Require, 16×16, <code>roboto/body/md/400</code> (<code>--cmp-badge-require-*</code>), màu stressful đồng bộ counter.
+</p>
+<div class="dx-badge-row mb-2 align-items-center flex-wrap">
+    <span class="small text-muted me-2">Info Done (16×16, surface + tick teal):</span>
+    <DxBadgeInfo Done="true" />
+    <span class="small text-muted ms-3 me-2">Require * (spec):</span>
+    <DxBadgeRequire />
+    <span class="small text-muted ms-3 me-2">Selected (16×16, primary):</span>
+    <DxBadgeSelected Value="1" />
+    <DxBadgeSelected Value="12" AdditionalCssClass="ms-1" />
+    <span class="small text-muted ms-3 me-2">Important:</span>
+    <DxBadgeImportant Value="1" />
+    <DxBadgeImportant Value="12" AdditionalCssClass="ms-1" />
+    <span class="small text-muted ms-3 me-2">Available:</span>
+    <DxBadgeAvailable Value="1" />
+    <DxBadgeAvailable Value="12" AdditionalCssClass="ms-1" />
+    <span class="small text-muted ms-3 me-2">Current:</span>
+    <DxBadgeCurrent Value="1" />
+    <DxBadgeCurrent Value="12" AdditionalCssClass="ms-1" />
+</div>
+<p class="text-muted small mb-2">
+    Figma <strong>Info/Counter</strong> <code>2119:9389</code> — ô Counter <code>16×16</code>, padding/gap <code>spacing-2x</code>, bo <code>radius-4x</code>, chữ đồng bộ <code>--cmp-badge-counter-*</code> (<code>--cmp-badge-info-counter-*</code>).
+</p>
+<p class="text-muted small mb-2">
+    <code>DxBadgeSelected</code> / <code>DxBadgeImportant</code> / <code>DxBadgeAvailable</code> / <code>DxBadgeCurrent</code>: bố cục và typo theo token trên; Selected tròn <code>50%</code> (1 ký tự), đa ký tự pill; viền surface cho các variant còn lại.
+</p>
+<div class="dx-badge-field-demo-stack mb-3">
+    <div class="dx-label-row mb-2">
+        <span class="dx-label-row__text">Mã số thuế</span>
+        <DxBadgeRequire />
+        <DxBadgeInfo Text="10 hoặc 13 số" />
+    </div>
+    <div class="dx-label-row mb-2">
+        <span class="dx-label-row__text">Tên người nộp thuế</span>
+        <DxBadgeRequire Text="Bắt buộc" AsteriskOnly="false" />
+    </div>
+    <div class="dx-label-row">
+        <span class="dx-label-row__text">Ghi chú thêm</span>
+        <DxBadgeInfo>
+            <span class="fa fa-info-circle me-1" aria-hidden="true"></span>Chi tiết tại cổng TCT
+        </DxBadgeInfo>
+    </div>
+</div>
+
+<h3 class="mt-4">Badge with icon</h3>
+<div class="mb-2">
+    <DxBadge Color="DxBadge.BadgeColor.Success" IconCssClass="fa fa-check" AdditionalCssClass="ms-0">
+        Active
+    </DxBadge>
+    <DxBadge Color="DxBadge.BadgeColor.Warning" IconCssClass="fa fa-clock" AdditionalCssClass="ms-2">
+        Pending
+    </DxBadge>
+</div>
+
+<h3 class="mt-4">Badge Counter — mockup 2×2</h3>
+<p class="text-muted small mb-2">Hàng trên: mặc định (đỏ đặc). Hàng dưới: <code>ReverseColor="true"</code> + <code>HasStroke="true"</code> — nền token <code>#FDFDFD</code>, viền đỏ, chữ đỏ.</p>
+<div class="d-flex flex-column gap-2 mb-3">
+    <div class="dx-badge-row">
+        <DxBadgeCounter Value="1" />
+        <DxBadgeCounter Value="120" />
+    </div>
+    <div class="dx-badge-row">
+        <DxBadgeCounter Value="1" ReverseColor="true" HasStroke="true" />
+        <DxBadgeCounter Value="120" ReverseColor="true" HasStroke="true" />
+    </div>
+</div>
+
+<h3 class="mt-4">Badge Counter (HasStroke — viền sáng + đỏ lùi vào)</h3>
+<div class="dx-badge-row mb-3">
+    <DxBadgeCounter Value="1" HasStroke="true" />
+    <DxBadgeCounter Value="120" HasStroke="true" />
+</div>
+
+<h3 class="mt-4">Badge Counter (ReverseColor, không stroke)</h3>
+<div class="dx-badge-row mb-3">
+    <DxBadgeCounter Value="1" ReverseColor="true" />
+    <DxBadgeCounter Value="120" ReverseColor="true" />
+</div>
+
+<h3 class="mt-4">All palette dots (md)</h3>
+<div class="dx-badge-row mb-3">
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Navy" />
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Red" />
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Teal" />
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Purple" />
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Yellow" />
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Orange" />
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Magenta" />
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Violet" />
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Blue" />
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Brown" />
+    <DxBadge Size="DxBadge.BadgeSize.Md" Color="DxBadge.BadgeColor.Gray" />
+</div>
+
+<h3 class="mt-4">All palette dots (lg)</h3>
+<div class="dx-badge-row">
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Navy" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Red" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Teal" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Purple" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Yellow" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Orange" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Magenta" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Violet" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Blue" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Brown" />
+    <DxBadge Size="DxBadge.BadgeSize.Lg" Color="DxBadge.BadgeColor.Gray" />
+</div>
+

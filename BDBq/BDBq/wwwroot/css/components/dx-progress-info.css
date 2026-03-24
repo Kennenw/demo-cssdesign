@@ -1,0 +1,77 @@
+/** dx-progress-info.css — DxProgressInfo; tokens --cmp-progress-info-* (KPI: --cmp-progress-kpi-info-* → cùng giá trị) */
+/* DxProgressInfo — cột dọc, căn giữa ngang (Figma hug contents) */
+.dx-progress-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    gap: var(--cmp-progress-info-stack-gap);
+    box-sizing: border-box;
+}
+
+.dx-progress-info__label {
+    margin: 0;
+    padding: 0;
+    font-family: var(--cmp-progress-info-label-font-family);
+    font-size: var(--cmp-progress-info-label-font-size);
+    font-weight: var(--cmp-progress-info-label-font-weight);
+    line-height: var(--cmp-progress-info-label-line-height);
+    letter-spacing: var(--cmp-progress-info-label-letter-spacing);
+    color: var(--cmp-progress-info-label-color);
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Hàng "current / max" — ngang, cao cố định theo token KPI */
+.dx-progress-info__values {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: var(--cmp-progress-info-value-gap);
+    height: var(--cmp-progress-info-value-row-height);
+    min-height: var(--cmp-progress-info-value-row-height);
+    font-family: var(--cmp-progress-info-value-font-family);
+    font-size: var(--cmp-progress-info-value-font-size);
+    font-weight: var(--cmp-progress-info-value-font-weight);
+    line-height: var(--cmp-progress-info-value-line-height);
+    letter-spacing: var(--cmp-progress-info-value-letter-spacing);
+}
+
+.dx-progress-info__current {
+    color: var(--cmp-progress-info-value-current-color);
+    flex-shrink: 0;
+}
+
+.dx-progress-info__sep {
+    color: var(--cmp-progress-info-value-rest-color);
+    flex-shrink: 0;
+    font-weight: var(--cmp-progress-info-value-font-weight);
+}
+
+.dx-progress-info__max {
+    color: var(--cmp-progress-info-value-rest-color);
+    flex-shrink: 0;
+    font-weight: var(--cmp-progress-info-value-font-weight);
+}
+
+/* Cạnh Progress Circle — căn trái (Figma) */
+.dx-progress-info--aside {
+    align-items: flex-start;
+    width: auto;
+    max-width: 100%;
+}
+
+.dx-progress-info--aside .dx-progress-info__label {
+    text-align: left;
+    align-self: stretch;
+}
+
+.dx-progress-info--aside .dx-progress-info__values {
+    justify-content: flex-start;
+    align-self: stretch;
+}
+

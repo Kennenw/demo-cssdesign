@@ -1,0 +1,410 @@
+﻿/**
+ * HQSOFT Design System — Web Design Tokens
+ * Source: HQSOFT-Design-System-Guidelines (Web).md + Figma 5wO57mOv5R62xRh618Soly
+ * Defines: §1 Color, §2 Typography, §3 Iconography, §4 Spacing & Layout, §5 Elevation
+ */
+
+/* ==========================================================================
+   1. COLOR SYSTEM — Parent palettes (Figma)
+   ========================================================================== */
+
+:root {
+    /* Black scale 10→100 */
+    --color-black-10: #CDCDCE;
+    --color-black-20: #C3C3C5;
+    --color-black-30: #B0B0B2;
+    --color-black-40: #9D9DA0;
+    --color-black-50: #8B8B8E;
+    --color-black-60: #6E6F71;
+    --color-black-70: #48494C;
+    --color-black-80: #2C2D30;
+    --color-black-90: #18191D;
+    --color-black-100: #0F1014;
+    /* White scale 10→100 */
+    --color-white-10: #A6A7A9;
+    --color-white-20: #B0B0B2;
+    --color-white-30: #BABABC;
+    --color-white-40: #C3C3C5;
+    --color-white-50: #CDCDCE;
+    --color-white-60: #D6D6D8;
+    --color-white-70: #DFDFE1;
+    --color-white-80: #E9E9EB;
+    --color-white-90: #F3F3F4;
+    --color-white-100: #FCFCFD;
+    /* Navy — Primary brand */
+    --color-navy-10: #E8EBF2;
+    --color-navy-20: #D3D7E5;
+    --color-navy-30: #A6AFCA;
+    --color-navy-40: #7A86B0;
+    --color-navy-50: #4D5E95;
+    --color-navy-60: #21367B;
+    --color-navy-70: #1A2B62;
+    --color-navy-80: #14204A;
+    --color-navy-90: #0D1631;
+    --color-navy-100: #070B19;
+    /* Red — Secondary brand */
+    --color-red-10: #FBE9EA;
+    --color-red-20: #F7D3D6;
+    --color-red-30: #F0A7AD;
+    --color-red-40: #E87B84;
+    --color-red-50: #E14F5B;
+    --color-red-60: #D92332;
+    --color-red-70: #AE1C28;
+    --color-red-80: #82151E;
+    --color-red-90: #570E14;
+    --color-red-100: #2B070A;
+    /* Green — Positive/success */
+    --color-green-10: #E5F6F3;
+    --color-green-20: #CDEDE7;
+    --color-green-30: #9BDBD0;
+    --color-green-40: #68C8B8;
+    --color-green-50: #36B6A1;
+    --color-green-60: #04A489;
+    --color-green-70: #03836E;
+    --color-green-80: #026252;
+    --color-green-90: #024237;
+    --color-green-100: #01211B;
+    /* Blue — Useful/info */
+    --color-blue-10: #EAEAFF;
+    --color-blue-20: #D5D5FF;
+    --color-blue-30: #ABABFF;
+    --color-blue-40: #8181FE;
+    --color-blue-50: #5757FE;
+    --color-blue-60: #2D2DFE;
+    --color-blue-70: #2424CB;
+    --color-blue-80: #1B1B98;
+    --color-blue-90: #121266;
+    --color-blue-100: #090933;
+    /* Yellow — Careful/warning */
+    --color-yellow-10: #FEF6E5;
+    --color-yellow-20: #FDECCC;
+    --color-yellow-30: #FBDA9A;
+    --color-yellow-40: #F9C767;
+    --color-yellow-50: #F7B535;
+    --color-yellow-60: #F5A202;
+    --color-yellow-70: #C48202;
+    --color-yellow-80: #936101;
+    --color-yellow-90: #624101;
+    --color-yellow-100: #312000;
+    /* Orange, Pink, Purple, Sky, Brown — full scales from doc */
+    --color-orange-10: #FFEEEA;
+    --color-orange-20: #FFDED6;
+    --color-orange-30: #FFBDAC;
+    --color-orange-40: #FF9C83;
+    --color-orange-50: #FF7B59;
+    --color-orange-60: #FF5A30;
+    --color-orange-70: #CC4826;
+    --color-orange-80: #99361D;
+    --color-orange-90: #662413;
+    --color-orange-100: #33120A;
+    --color-pink-10: #FDE6F1;
+    --color-pink-20: #FBCDE4;
+    --color-pink-30: #F79BC9;
+    --color-pink-40: #F369AE;
+    --color-pink-50: #EF3793;
+    --color-pink-60: #EB0578;
+    --color-pink-70: #BC0460;
+    --color-pink-80: #8D0348;
+    --color-pink-90: #5E0230;
+    --color-pink-100: #2F0118;
+    --color-purple-10: #EEE5FB;
+    --color-purple-20: #DECCF6;
+    --color-purple-30: #BE99EE;
+    --color-purple-40: #9D66E5;
+    --color-purple-50: #7D33DD;
+    --color-purple-60: #5C00D4;
+    --color-purple-70: #4A00AA;
+    --color-purple-80: #37007F;
+    --color-purple-90: #250055;
+    --color-purple-100: #12002A;
+    --color-sky-10: #E5F6FB;
+    --color-sky-20: #CCECF7;
+    --color-sky-30: #99DAEE;
+    --color-sky-40: #66C7E6;
+    --color-sky-50: #33B5DD;
+    --color-sky-60: #00A2D5;
+    --color-sky-70: #0082AA;
+    --color-sky-80: #006180;
+    --color-sky-90: #004155;
+    --color-sky-100: #00202B;
+    --color-brown-10: #FCF1E8;
+    --color-brown-20: #F9E4D3;
+    --color-brown-30: #F2C8A6;
+    --color-brown-40: #ECAD7A;
+    --color-brown-50: #E5914D;
+    --color-brown-60: #DF7621;
+    --color-brown-70: #B25E1A;
+    --color-brown-80: #864714;
+    --color-brown-90: #592F0D;
+    --color-brown-100: #2D1807;
+    /* Shadow color (elevation) — rgb(15,15,41) */
+    --elevation-color: 15, 15, 41;
+}
+
+/* --------------------------------------------------------------------------
+   1.5 THEME TOKENS — Light Mode (Web)
+   -------------------------------------------------------------------------- */
+
+:root {
+    /* Brand */
+    --color-primary: var(--color-navy-60);
+    --color-on-primary: var(--color-white-100);
+    --color-secondary: var(--color-red-60);
+    --color-on-secondary: var(--color-white-100);
+    /* Background */
+    --color-background: var(--color-white-90);
+    --color-background-1: var(--color-white-100);
+    --color-on-background: var(--color-black-100);
+    --color-on-background-1: var(--color-black-40);
+    --color-on-background-2: var(--color-black-20);
+    /* Surface */
+    --color-surface: var(--color-white-100);
+    --color-surface-1: var(--color-white-90);
+    --color-surface-disable: var(--color-white-80); /* #E9E9EB (guideline: color-surface-disable) */
+    --color-reverse-surface: var(--color-black-100);
+    --color-on-surface: var(--color-black-100);
+    --color-on-surface-1: var(--color-black-60);
+    --color-on-surface-2: var(--color-black-40);
+    --color-on-surface-3: var(--color-black-20);
+    --color-on-reverse-surface: var(--color-white-100);
+    --color-on-reverse-surface-1: var(--color-white-40);
+    --color-on-surface-disabled: var(--color-white-60);
+    /* Outline */
+    --color-outline: var(--color-white-60);
+    --color-outline-1: var(--color-white-80);
+    --color-outline-2: var(--color-white-90);
+    /* Semantic */
+    --color-positive: var(--color-green-60);
+    --color-stressful: var(--color-red-60);
+    --color-careful: var(--color-yellow-60);
+    --color-useful: var(--color-blue-60);
+    --color-on-positive: var(--color-white-100);
+    --color-on-stressful: var(--color-white-100);
+    --color-on-careful: var(--color-white-100);
+    --color-on-useful: var(--color-white-100);
+}
+
+/* --------------------------------------------------------------------------
+   1.6 THEME TOKENS — Dark Mode (Web)
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"],
+.hq-theme-dark {
+    --color-primary: #5073E5;
+    --color-on-primary: var(--color-white-100);
+    --color-secondary: #FF3344;
+    --color-on-secondary: var(--color-white-100);
+    --color-background: var(--color-black-100);
+    --color-background-1: var(--color-black-90);
+    --color-on-background: var(--color-white-100);
+    --color-on-background-1: var(--color-white-40);
+    --color-on-background-2: var(--color-white-20);
+    --color-surface: var(--color-black-90);
+    --color-surface-1: var(--color-black-80);
+    --color-reverse-surface: var(--color-white-100);
+    --color-on-surface: var(--color-white-100);
+    --color-on-surface-1: var(--color-white-60);
+    --color-on-surface-2: var(--color-white-40);
+    --color-on-surface-3: var(--color-white-20);
+    --color-on-reverse-surface: var(--color-black-100);
+    --color-on-reverse-surface-1: var(--color-black-40);
+    /* Disabled surface (Figma: surface-disable / on-surface-disable) */
+    --color-surface-disable: var(--color-black-70); /* #48494C (guideline: color-surface-disable) */
+    --color-on-surface-disabled: var(--color-black-60);
+    --color-outline: var(--color-black-60);
+    --color-outline-1: var(--color-black-70);
+    --color-outline-2: var(--color-black-80);
+}
+
+/* ==========================================================================
+   2. TYPOGRAPHY — Roboto, type scale (Figma roboto/*)
+   ========================================================================== */
+
+:root {
+    --font-family-base: "Roboto", system-ui, -apple-system, sans-serif;
+    /* Letter spacing Web: -0.02em (guideline); px values below are per-style from doc */
+    /* Display */
+    --font-display-lg-size: 60px;
+    --font-display-lg-height: 90px;
+    --font-display-lg-weight: 700;
+    --font-display-lg-spacing: -1.2px;
+    --font-display-md-size: 48px;
+    --font-display-md-height: 72px;
+    --font-display-md-weight: 700;
+    --font-display-md-spacing: -0.96px;
+    --font-display-sm-size: 40px;
+    --font-display-sm-height: 60px;
+    --font-display-sm-weight: 700;
+    --font-display-sm-spacing: -0.8px;
+    /* Heading */
+    --font-heading-lg-size: 32px;
+    --font-heading-lg-height: 48px;
+    --font-heading-lg-spacing: -0.64px;
+    --font-heading-md-size: 24px;
+    --font-heading-md-height: 36px;
+    --font-heading-md-spacing: -0.48px;
+    --font-heading-sm-size: 20px;
+    --font-heading-sm-height: 30px;
+    --font-heading-sm-spacing: -0.40px;
+    /* Title */
+    --font-title-lg-size: 18px;
+    --font-title-lg-height: 27px;
+    --font-title-lg-spacing: -0.36px;
+    --font-title-md-size: 16px;
+    --font-title-md-height: 24px;
+    --font-title-md-spacing: -0.32px;
+    --font-title-sm-size: 14px;
+    --font-title-sm-height: 21px;
+    --font-title-sm-spacing: -0.28px;
+    /* Body */
+    --font-body-lg-size: 16px;
+    --font-body-lg-height: 24px;
+    --font-body-lg-spacing: -0.32px;
+    --font-body-md-size: 14px;
+    --font-body-md-height: 21px;
+    --font-body-md-spacing: -0.28px;
+    --font-body-sm-size: 12px;
+    --font-body-sm-height: 18px;
+    --font-body-sm-spacing: -0.24px;
+    /* Label */
+    --font-label-lg-size: 14px;
+    --font-label-lg-height: 21px;
+    --font-label-lg-spacing: -0.28px;
+    --font-label-md-size: 12px;
+    --font-label-md-height: 18px;
+    --font-label-md-spacing: -0.24px;
+    --font-label-sm-size: 10px;
+    --font-label-sm-height: 15px;
+    --font-label-sm-spacing: -0.2px;
+    /* Weights */
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+}
+
+/* ==========================================================================
+   3. ICONOGRAPHY — Font Awesome 6 Pro (sizes from doc)
+   ========================================================================== */
+
+:root {
+    /* Font Awesome 6 Pro — icon-font/{size}/{weight} (guideline §3) */
+    --icon-library: "Font Awesome 6 Pro";
+    --icon-weight-light: 300;
+    --icon-weight-solid: 900;
+    --icon-font-xs-300-size: 16px;
+    --icon-font-xs-300-weight: var(--icon-weight-light);
+    --icon-font-xs-900-size: 16px;
+    --icon-font-xs-900-weight: var(--icon-weight-solid);
+    --icon-font-sm-300-size: 20px;
+    --icon-font-sm-300-weight: var(--icon-weight-light);
+    --icon-font-sm-900-size: 20px;
+    --icon-font-sm-900-weight: var(--icon-weight-solid);
+    --icon-font-md-300-size: 24px;
+    --icon-font-md-300-weight: var(--icon-weight-light);
+    --icon-font-md-900-size: 24px;
+    --icon-font-md-900-weight: var(--icon-weight-solid);
+    --icon-font-lg-300-size: 32px;
+    --icon-font-lg-300-weight: var(--icon-weight-light);
+    --icon-font-lg-900-size: 32px;
+    --icon-font-lg-900-weight: var(--icon-weight-solid);
+}
+
+/* ==========================================================================
+   4. SPACING & LAYOUT — §4.1 Grid, §4.2 Spacing, §4.3 Radius, §4.4 Page layout
+   ========================================================================== */
+
+:root {
+    /* ------------------------------------------------------------------------
+     Base unit §4.2 / §4.3 — 1x = 2px (implementation helper; theme tokens below)
+     ------------------------------------------------------------------------ */
+
+    --unit-1x: 2px;
+    /* Spacing theme tokens §4.2 */
+    --spacing-none: 0px;
+    --spacing-1x: calc(var(--unit-1x) * 1);
+    --spacing-2x: calc(var(--unit-1x) * 2);
+    --spacing-3x: calc(var(--unit-1x) * 3);
+    --spacing-4x: calc(var(--unit-1x) * 4);
+    --spacing-5x: calc(var(--unit-1x) * 5);
+    --spacing-6x: calc(var(--unit-1x) * 6);
+    --spacing-7x: calc(var(--unit-1x) * 7);
+    --spacing-8x: calc(var(--unit-1x) * 8);
+    --spacing-10x: calc(var(--unit-1x) * 10);
+    --spacing-12x: calc(var(--unit-1x) * 12);
+    --spacing-16x: calc(var(--unit-1x) * 16);
+    --spacing-20x: calc(var(--unit-1x) * 20);
+    --spacing-24x: calc(var(--unit-1x) * 24);
+    --spacing-28x: calc(var(--unit-1x) * 28);
+    --spacing-32x: calc(var(--unit-1x) * 32);
+    /* ------------------------------------------------------------------------
+     Grid §4.1 — grid-tablet | grid-desktop (no mobile grid tokens in CSS)
+     ------------------------------------------------------------------------ */
+
+    --grid-tablet-columns: 8;
+    --grid-tablet-max-width: 834px;
+    --grid-tablet-gutter: 24px;
+    --grid-tablet-margin: 24px;
+    /* Desktop app frame — Figma Web layout (1440 total; 12 col, gutter 24, margin 32 trong vùng main) */
+    --grid-desktop-columns: 12;
+    --grid-desktop-max-width: 1440px;
+    --grid-desktop-gutter: 24px;
+    --grid-desktop-margin: 32px;
+    /* Sidebars + main (1440 − 280 − 72 = 1088px cho page body giữa 2 sidebar) */
+    --layout-sidebar-start-width: 280px;
+    --layout-sidebar-end-width: 72px;
+    --layout-main-content-width: calc(
+        var(--grid-desktop-max-width) - var(--layout-sidebar-start-width) - var(--layout-sidebar-end-width)
+    );
+    /* ------------------------------------------------------------------------
+     Page layout §4.4 (desktop reference — use with breakpoints as needed)
+     ------------------------------------------------------------------------ */
+
+    --layout-max-content-width: var(--grid-desktop-max-width);
+    --layout-top-navigation-height: 64px;
+    --layout-secondary-toolbar-height-min: 48px;
+    --layout-secondary-toolbar-height-max: 56px;
+    --layout-footer-height-min: 56px;
+    --layout-footer-height-max: 72px;
+    /* Radius theme tokens §4.3 — radius-pill = height ÷ 2 (per component) */
+    --radius-none: 0px;
+    --radius-1x: calc(var(--unit-1x) * 1);
+    --radius-2x: calc(var(--unit-1x) * 2);
+    --radius-4x: calc(var(--unit-1x) * 4);
+    --radius-6x: calc(var(--unit-1x) * 6);
+    --radius-8x: calc(var(--unit-1x) * 8);
+    --radius-10x: calc(var(--unit-1x) * 10);
+    --radius-12x: calc(var(--unit-1x) * 12);
+    --radius-14x: calc(var(--unit-1x) * 14);
+    --radius-16x: calc(var(--unit-1x) * 16);
+}
+
+/* ==========================================================================
+   5. ELEVATION & SHADOWS — Shadow color rgb(15,15,41)
+   ========================================================================== */
+
+:root {
+    /* Guideline §5: Elevation & Shadows (Web) uses rgba(15, 15, 41) with specific offsets/alphas. */
+    --elevation-bottom-1: 0 2px 3px 0 rgba(var(--elevation-color), 0.06);
+    --elevation-bottom-2: 0 4px 10px -1px rgba(var(--elevation-color), 0.1);
+    --elevation-bottom-3: 0 10px 14px -4px rgba(var(--elevation-color), 0.12);
+    --elevation-top-1: 0 -2px 4px 0 rgba(var(--elevation-color), 0.06);
+    --elevation-top-2: 0 -4px 12px -1px rgba(var(--elevation-color), 0.1);
+}
+
+/* Dark theme uses the same shadow color per guideline (rgb(15,15,41)). */
+
+/* ==========================================================================
+   LAYOUT UTILITIES — grid-desktop: 1440px frame, 12 col, gutter 24, margin 32
+   ========================================================================== */
+
+.hq-app-shell {
+    max-width: var(--grid-desktop-max-width);
+    margin: 0 auto;
+    padding: 0 var(--grid-desktop-margin);
+}
+
+.hq-grid-12 {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-desktop-columns), minmax(0, 1fr));
+    column-gap: var(--grid-desktop-gutter);
+}

@@ -1,0 +1,193 @@
+@using BDBq.Client.Components
+@page "/progress-demo"
+@rendermode InteractiveWebAssembly
+@implements IDisposable
+
+<h1>Progress bar demo</h1>
+
+<p>
+    Theo Figma: <strong>ảnh 1</strong> là <strong>Progress KPI</strong> — pattern KPI (cột trái: vòng + nhãn; cột phải: thanh tuyến tính + nhãn).
+    <strong>ảnh 2</strong> là <strong>Progress circle</strong> — chỉ các biến thể vòng (kích thước sm → xl, MdIcon, …).
+    COMPONENT_SET <strong>Progress bar - KPI</strong> (node <code>3629:1511</code>) — <code>--cmp-progress-kpi-*</code> (vòng/line KPI); <strong>Progress info</strong> dùng <code>--cmp-progress-info-*</code> / <code>--cmp-progress-info-row-*</code> (alias legacy <code>--progress-info-*</code>, và <code>--cmp-progress-kpi-info-*</code> trỏ cùng nguồn).
+</p>
+<p>
+    Component: <code>DxProgressLine</code> (thanh) và <code>DxProgressCircle</code> (vòng) + <code>DxProgressInfo</code>.
+    <code>DxMudProgressBar</code> bọc <strong>MudBlazor</strong> <code>MudProgressLinear</code>
+    (tránh tên <code>DxProgressBar</code> vì trùng DevExpress) + token <code>dx-mud-progress-bar</code>.
+</p>
+<p class="small text-muted">
+    <strong>Quy ước tham số:</strong>
+    <code>DxProgressCircle</code> — <code>CircleSize</code>, <code>CircleTheme</code>, <code>AsideCaption</code>, <code>ProgressCurrent</code>, <code>ProgressMax</code>, <code>CenterIconContent</code>;
+    <code>DxProgressLine</code> — <code>LineSize</code>, <code>LineTheme</code>, <code>LeadingText</code>, <code>TrailingText</code>, <code>ProgressValue</code>, <code>ProgressMin</code>, <code>ProgressMax</code>;
+    <code>DxProgressInfo</code> — <code>Caption</code>, <code>ProgressCurrent</code>, <code>ProgressMax</code>;
+    <code>DxProgressInfoRow</code> — <code>LeadingText</code>, <code>TrailingText</code>.
+</p>
+
+<h3 class="mt-4">Progress info (ngang — Figma)</h3>
+<p class="text-muted small mb-2">
+    <code>DxProgressInfoRow</code> — token <code>--cmp-progress-info-row-*</code> (alias <code>--progress-info-row-*</code>).
+    Hàng <code>100×14px</code>, <code>justify-content: space-between</code>, <code>gap: var(--cmp-progress-info-row-gap)</code>;
+    màu trái/phải qua <code>--cmp-progress-info-row-left-color</code> / <code>--cmp-progress-info-row-right-color</code>.
+    Đặt <code>Width="100%"</code> để kéo full ô cha.
+</p>
+<div class="d-flex flex-column gap-2 mb-4" style="max-width: 360px;">
+    <DxProgressInfoRow LeadingText="Text" TrailingText="Text" />
+    <DxProgressInfoRow LeadingText="Đang xử lý…" TrailingText="75%" Width="100%" />
+    <DxProgressInfoRow LeadingText="Hoàn thành" TrailingText="12/24" Width="100%" />
+</div>
+
+<h3 class="mt-4">Progress bar goal (mẫu — track pill + fill kem + chấm đầu/cuối)</h3>
+<p class="text-muted small mb-2">
+    Token gốc <code>--cmp-progress-goal-*</code> (alias <code>--progress-goal-*</code>). Khung: <code>radius-12x</code>, viền <code>outline-2</code>.
+    Track <code>--cmp-progress-goal-track-bg</code>, fill kem <code>--cmp-progress-goal-fill-bg</code>; chấm đầu full cao thanh.
+    Chip <code>roboto/label/lg</code> căn <strong>giữa</strong> phần còn lại sau chấm. Tiến độ 0%: <code>min-width: var(--cmp-progress-goal-fill-min-when-empty)</code> — chấm đầu vẫn hiện (không cần <code>BareFrame</code>).
+    Chấm tím trong track mép phải.
+</p>
+<div class="d-flex flex-column gap-4 mb-4">
+    <DxProgressBarGoal Label="Text" Value="55" />
+    <DxProgressBarGoal Label="Text" Value="0" />
+    <DxProgressBarGoal Label="Hoàn thành" Value="100" />
+    <DxProgressBarGoal Label="Text" Value="40" OuterMaxWidth="100%" />
+    <DxProgressBarGoal Label="Bare" Value="60"/>
+</div>
+
+<h3 class="mt-4">Progress bar count (pill 100×18 + chữ giữa)</h3>
+<p class="text-muted small mb-2">
+    Token gốc <code>--cmp-progress-count-*</code> (alias <code>--pbc-*</code>). Thanh <strong>100×18</strong>, bo <code>min(height/2, radius-6x)</code>,
+    track <code>--cmp-progress-count-track-bg</code>, fill <code>--cmp-progress-count-fill-bg</code>.
+    Chữ lead + trong thanh: roboto/label/md qua <code>--cmp-progress-count-font-*</code>, màu <code>--cmp-progress-count-label-color</code>.
+    <code>LeadingText</code> + <code>gap: var(--cmp-progress-count-lead-gap)</code> + bar; lead <code>max-width: var(--cmp-progress-count-lead-max-width)</code>.
+</p>
+<div class="d-flex flex-column gap-3 mb-4">
+    <DxProgressBarCount BarLabel="Text" Value="42" />
+    <DxProgressBarCount LeadingText="Đang xử lý…" BarLabel="60" Value="60" />
+    <DxProgressBarCount  BarLabel="100" Value="100" />
+</div>
+
+<h3 class="mt-4">Progress KPI — line (ảnh 1, cột phải — DxProgressLine)</h3>
+<p class="text-muted small mb-2">
+    Lớp <code>dx-progress-kpi dx-progress-kpi--line</code>. Dùng <code>LineTheme</code>: <strong>Neutral</strong> (0% xám), <strong>Danger</strong> (đỏ), <strong>Warning</strong> (cam), <strong>Success</strong> (teal).
+    Track <code>--cmp-progress-line-track-bg</code> (<code>#EBEBEF</code>), thanh bo pill. <code>LineTheme="None"</code>: <code>FillColor</code> + <code>--cmp-progress-line-fill-default</code> / legacy <code>--progress-line-fill</code>.
+</p>
+<div class="d-flex flex-column gap-3 mb-4" style="max-width: 320px;">
+    <DxProgressLine LineTheme="DxProgressLine.ProgressLineTheme.Neutral" LeadingText="Text" TrailingText="0%" ProgressValue="0" Width="100%" />
+    <DxProgressLine LineTheme="DxProgressLine.ProgressLineTheme.Danger" LeadingText="Text" TrailingText="40%" ProgressValue="40" Width="100%" />
+    <DxProgressLine LineTheme="DxProgressLine.ProgressLineTheme.Warning" LeadingText="Text" TrailingText="50%" ProgressValue="50" Width="100%" />
+    <DxProgressLine LineTheme="DxProgressLine.ProgressLineTheme.Success" LeadingText="Text" TrailingText="80%" ProgressValue="80" Width="100%" />
+</div>
+
+<h3 class="mt-4">Progress KPI — line, size sm / md (LineTheme tùy chọn)</h3>
+<p class="text-muted small mb-2">
+    <strong>Md:</strong> <code>--cmp-progress-line-gap-md</code>, <code>--cmp-progress-line-track-height-md</code>.
+    <strong>Sm:</strong> <code>--cmp-progress-line-gap-sm</code>, <code>--cmp-progress-line-track-height-sm</code>.
+</p>
+<div class="d-flex flex-wrap align-items-end gap-4 mb-4">
+    <DxProgressLine LineSize="DxProgressLine.ProgressLineSize.Md" LeadingText="Text" TrailingText="45%" ProgressValue="45" />
+    <DxProgressLine LineSize="DxProgressLine.ProgressLineSize.Sm" LeadingText="Text" TrailingText="40%" ProgressValue="40" />
+    <DxProgressLine LineSize="DxProgressLine.ProgressLineSize.Md" LeadingText="Đang tải" TrailingText="75%" ProgressValue="75" Width="100%" AdditionalCssClass="flex-grow-1" />
+</div>
+
+<h3 class="mt-4">Progress KPI — circle (ảnh 1 cột trái)</h3>
+<p class="text-muted small mb-2">
+    <code>DxProgressCircle</code> bật <code>ShowAside="true"</code> để render cột <code>.dx-progress-circle__aside</code> (DxProgressInfo).
+    Token gốc <code>--cmp-progress-circle-*</code> (alias <code>--progress-circle-*</code>); theme set runtime <code>--cmp-progress-circle-track|stroke|accent|percent-color</code>.
+</p>
+<div class="d-flex flex-column gap-4 mb-4">
+    <DxProgressCircle ShowAside="true" CircleSize="DxProgressCircle.ProgressCircleSize.Md" CircleTheme="DxProgressCircle.ProgressCircleTheme.Neutral" ProgressCurrent="0" ProgressMax="100" AsideCaption="Tiến độ" />
+    <DxProgressCircle ShowAside="true" CircleSize="DxProgressCircle.ProgressCircleSize.Md" CircleTheme="DxProgressCircle.ProgressCircleTheme.Danger" ProgressCurrent="40" ProgressMax="100" AsideCaption="Tiến độ" />
+    <DxProgressCircle ShowAside="true" CircleSize="DxProgressCircle.ProgressCircleSize.Md" CircleTheme="DxProgressCircle.ProgressCircleTheme.Warning" ProgressCurrent="50" ProgressMax="100" AsideCaption="Tiến độ" />
+    <DxProgressCircle ShowAside="true" CircleSize="DxProgressCircle.ProgressCircleSize.Md" CircleTheme="DxProgressCircle.ProgressCircleTheme.Success" ProgressCurrent="80" ProgressMax="100" AsideCaption="Tiến độ" />
+</div>
+<div class="d-flex flex-wrap align-items-end gap-4 mb-4">
+    <DxProgressCircle ShowAside="true" CircleSize="DxProgressCircle.ProgressCircleSize.Xl" CircleTheme="DxProgressCircle.ProgressCircleTheme.Warning" ProgressCurrent="50" ProgressMax="100" AsideCaption="Tiến độ" />
+</div>
+
+<h3 class="mt-4">Progress circle — Md + theme (ảnh 2)</h3>
+<p class="text-muted small mb-2">
+    <code>CircleSize="Md"</code> (mặc định): <strong>44×44</strong>, chữ % giữa — <code>roboto/body/sm/700</code> (<code>--cmp-progress-circle-md-percent-*</code> / <code>--typo-body-sm-*</code>).
+    <strong>Warning</strong>: track kem <code>#FFF8E1</code>, cung + chữ % = <code>var(--color-yellow-60)</code> (Figma).
+    <strong>Success</strong>: nền <code>#E8F5E9</code>, cung <code>#00A693</code>, chữ / số tử teal đậm <code>#00695C</code>.
+</p>
+<div class="d-flex flex-column gap-4 mb-4">
+    <DxProgressCircle CircleSize="DxProgressCircle.ProgressCircleSize.Md" CircleTheme="DxProgressCircle.ProgressCircleTheme.Neutral" ProgressCurrent="0" ProgressMax="100" />
+    <DxProgressCircle CircleSize="DxProgressCircle.ProgressCircleSize.Md" CircleTheme="DxProgressCircle.ProgressCircleTheme.Danger" ProgressCurrent="40" ProgressMax="100" />
+    <DxProgressCircle CircleSize="DxProgressCircle.ProgressCircleSize.Md" CircleTheme="DxProgressCircle.ProgressCircleTheme.Warning" ProgressCurrent="50" ProgressMax="100" />
+    <DxProgressCircle CircleSize="DxProgressCircle.ProgressCircleSize.Md" CircleTheme="DxProgressCircle.ProgressCircleTheme.Success" ProgressCurrent="80" ProgressMax="100" />
+</div>
+
+<h3 class="mt-4">Progress circle — Md + icon (44×44, ảnh 2)</h3>
+<p class="text-muted small mb-2">
+    <code>CircleSize="MdIcon"</code>: cùng vòng <strong>44×44</strong>, stroke 4px; giữa vòng khung <strong>16×16</strong> — mặc định chấm tròn đồng màu cung; hoặc truyền <code>CenterIconContent</code>. <code>--cmp-progress-circle-md-icon-inner-size</code>.
+</p>
+<div class="d-flex flex-wrap align-items-end gap-4 mb-4">
+    <DxProgressCircle CircleSize="DxProgressCircle.ProgressCircleSize.MdIcon" CircleTheme="DxProgressCircle.ProgressCircleTheme.Warning" ProgressCurrent="50" ProgressMax="100" />
+</div>
+
+<h3 class="mt-4">Progress circle — Lg (64×64, ảnh 2)</h3>
+<p class="text-muted small mb-2">
+    <code>CircleSize="Lg"</code>: vòng <strong>64×64</strong>, stroke 6px; chữ % giữa — <code>roboto/body/lg/700</code> (16px, lh 150%), <code>--cmp-progress-circle-lg-*</code>.
+    (Progress circle) không render <code>DxProgressInfo</code>.
+</p>
+<div class="d-flex flex-wrap align-items-end gap-4 mb-4">
+    <DxProgressCircle CircleSize="DxProgressCircle.ProgressCircleSize.Lg" CircleTheme="DxProgressCircle.ProgressCircleTheme.Warning" ProgressCurrent="50" ProgressMax="100" />
+</div>
+
+<h3 class="mt-4">Progress circle — Xl (90×90, ảnh 2)</h3>
+<p class="text-muted small mb-2">
+    <code>CircleSize="Xl"</code>: vòng <strong>90×90</strong>, stroke 8px; chữ % giữa — <code>roboto/heading/sm/700</code> (20px, lh 150%, letter -2%), <code>--cmp-progress-circle-xl-*</code>.
+    (Progress circle) không render <code>DxProgressInfo</code>.
+</p>
+<div class="d-flex flex-wrap align-items-end gap-4 mb-4">
+    <DxProgressCircle CircleSize="DxProgressCircle.ProgressCircleSize.Xl" CircleTheme="DxProgressCircle.ProgressCircleTheme.Warning" ProgressCurrent="50" ProgressMax="100" />
+</div>
+
+<h3 class="mt-4">Progress circle — Sm (3 mẫu, ảnh 2: % trái + vòng 24; chip 30×14; chỉ vòng)</h3>
+<p class="text-muted small mb-2">
+    <code>SmPercentOutside</code>: hàng ~62×24 — <code>50%</code> trái, vòng <code>24×24</code> phải.
+    <code>SmPercentChip</code>: vòng 24px + % chip (12px / 14px, max 30px) giữa.
+    <code>SmRingOnly</code>: chỉ vòng 24×24, không chữ giữa. Stroke 3px; <code>--cmp-progress-circle-sm-*</code>.
+</p>
+<div class="d-flex flex-wrap align-items-center gap-4 mb-4">
+    <DxProgressCircle CircleSize="DxProgressCircle.ProgressCircleSize.SmPercentOutside" CircleTheme="DxProgressCircle.ProgressCircleTheme.Warning" ProgressCurrent="50" ProgressMax="100" />
+</div>
+
+<h3 class="mt-4">Progress info (dọc — Figma)</h3>
+<p class="text-muted small mb-2">
+    <code>DxProgressInfo</code> — <code>--cmp-progress-info-*</code> (alias <code>--progress-info-*</code>).
+    Cột dọc <code>gap: var(--cmp-progress-info-stack-gap)</code>; label qua <code>--cmp-progress-info-label-*</code>;
+    hàng giá trị <code>--cmp-progress-info-value-row-height</code>, <code>gap: var(--cmp-progress-info-value-gap)</code>,
+    <code>--cmp-progress-info-value-current-color</code> / <code>--cmp-progress-info-value-rest-color</code>.
+</p>
+<div class="d-flex flex-wrap align-items-end gap-4 mb-4">
+    <DxProgressInfo Caption="Text" ProgressCurrent="0" ProgressMax="0" />
+    <DxProgressInfo Caption="Text" ProgressCurrent="3" ProgressMax="10" />
+    <DxProgressInfo Caption="Hồ sơ" ProgressCurrent="12" ProgressMax="24" AdditionalCssClass="ms-1" />
+</div>
+
+@code {
+    private double _animated;
+    private System.Timers.Timer? _timer;
+
+    protected override void OnInitialized()
+    {
+        _timer = new System.Timers.Timer(80);
+        _timer.Elapsed += (_, _) =>
+        {
+            _animated += 2;
+            if (_animated > 100)
+                _animated = 0;
+            InvokeAsync(StateHasChanged);
+        };
+        _timer.AutoReset = true;
+        _timer.Start();
+    }
+
+    public void Dispose()
+    {
+        if (_timer is not null)
+        {
+            _timer.Stop();
+            _timer.Dispose();
+        }
+    }
+}

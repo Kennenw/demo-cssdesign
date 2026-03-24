@@ -1,0 +1,45 @@
+@namespace BDBq.Client.Components
+
+@* Progress info dọc: caption (roboto/label/lg/400) + hàng ProgressCurrent / ProgressMax (ngang, 16px). *@
+<div class="@RootClass">
+    <span class="dx-progress-info__label">@Caption</span>
+    <span class="dx-progress-info__values" aria-label="@AriaLabel">
+        <span class="dx-progress-info__current">@FormatNumber(ProgressCurrent)</span>
+        <span class="dx-progress-info__sep">/</span>
+        <span class="dx-progress-info__max">@FormatNumber(ProgressMax)</span>
+    </span>
+</div>
+
+@code {
+    /// <summary>Nhãn trên (Figma: on-surface-2 #9D9DA0).</summary>
+    [Parameter] public string Caption { get; set; } = "Text";
+
+    /// <summary>Giá trị tử (màu vàng).</summary>
+    [Parameter] public double ProgressCurrent { get; set; }
+
+    /// <summary>Giá trị mẫu (chữ đen cùng dấu /).</summary>
+    [Parameter] public double ProgressMax { get; set; }
+
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    /// <summary>Căn trái (vd. cạnh Progress circle), không center như block đứng một mình.</summary>
+    [Parameter] public bool AlignAside { get; set; }
+
+    /// <summary>Bật khi cần số thập phân; mặc định hiển thị số nguyên.</summary>
+    [Parameter] public bool UseDecimal { get; set; }
+
+    [Parameter] public int DecimalPlaces { get; set; } = 1;
+
+    private string RootClass =>
+        string.Join(" ",
+            "dx-progress-info",
+            AlignAside ? "dx-progress-info--aside" : null,
+            AdditionalCssClass).Trim();
+
+    private string AriaLabel => $"{Caption}: {FormatNumber(ProgressCurrent)} trên {FormatNumber(ProgressMax)}";
+
+    private string FormatNumber(double v) =>
+        UseDecimal
+            ? v.ToString($"F{DecimalPlaces}", System.Globalization.CultureInfo.InvariantCulture)
+            : Math.Round(v).ToString(System.Globalization.CultureInfo.InvariantCulture);
+}

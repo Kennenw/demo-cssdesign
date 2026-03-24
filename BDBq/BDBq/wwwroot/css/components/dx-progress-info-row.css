@@ -1,0 +1,50 @@
+/** dx-progress-info-row.css — DxProgressInfoRow; tokens --cmp-progress-info-row-* */
+/* DxProgressInfoRow — hàng ngang: trái / phải space-between, gap spacing-6x */
+.dx-progress-info-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--cmp-progress-info-row-gap);
+    width: var(--cmp-progress-info-row-width);
+    max-width: 100%;
+    height: var(--cmp-progress-info-row-height);
+    min-height: var(--cmp-progress-info-row-height);
+    box-sizing: border-box;
+}
+
+.dx-progress-info-row__left {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    font-family: var(--cmp-progress-info-row-left-font-family);
+    font-size: var(--cmp-progress-info-row-left-font-size);
+    font-weight: var(--cmp-progress-info-row-left-font-weight);
+    line-height: var(--cmp-progress-info-row-left-line-height);
+    letter-spacing: var(--cmp-progress-info-row-left-letter-spacing);
+    color: var(--cmp-progress-info-row-left-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+    text-align: left;
+}
+
+.dx-progress-info-row__right {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    font-family: var(--cmp-progress-info-row-right-font-family);
+    font-size: var(--cmp-progress-info-row-right-font-size);
+    font-weight: var(--cmp-progress-info-row-right-font-weight);
+    line-height: var(--cmp-progress-info-row-right-line-height);
+    letter-spacing: var(--cmp-progress-info-row-right-letter-spacing);
+    color: var(--cmp-progress-info-row-right-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+    text-align: right;
+}
+

@@ -1,0 +1,334 @@
+/** dx-progress-circle.css — tokens --cmp-progress-circle-*; gap vòng–info KPI --cmp-progress-kpi-circle-info-gap */
+/* DxProgressCircle — Figma Progress bar - KPI 3629:1511 type=circle + biến thể sm/md/lg/xl */
+.dx-progress-circle {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    column-gap: var(--spacing-6x);
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Md / Lg / Xl: vòng + info */
+.dx-progress-circle--size-md,
+.dx-progress-circle--size-lg,
+.dx-progress-circle--size-xl {
+    column-gap: var(--spacing-6x);
+}
+
+.dx-progress-circle__ring {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Vòng 44×44 — Md */
+.dx-progress-circle--size-md .dx-progress-circle__circular.mud-progress-circular {
+    width: var(--cmp-progress-circle-ring-size) !important;
+    height: var(--cmp-progress-circle-ring-size) !important;
+    border-radius: var(--cmp-progress-circle-clip-border-radius);
+    overflow: hidden;
+}
+
+.dx-progress-circle--size-md .dx-progress-circle__circular.mud-progress-circular svg {
+    width: var(--cmp-progress-circle-ring-size) !important;
+    height: var(--cmp-progress-circle-ring-size) !important;
+    transform: rotate(var(--cmp-progress-circle-svg-rotate)) !important;
+    transform-origin: var(--transform-origin-center) !important;
+}
+
+/* Md spec (label/%): track opacity 0.2, start angle 0deg */
+.dx-progress-circle--size-md:not(.dx-progress-circle--md-icon) .dx-progress-circle__circular.mud-progress-circular
+    svg circle:first-of-type {
+    stroke-opacity: var(--cmp-progress-circle-track-opacity-faded) !important;
+    stroke-linecap: var(--cmp-progress-circle-stroke-cap);
+}
+
+/* Progress circle KPI (ảnh 1, cột trái): track opacity 1; frame 44×44; start top */
+.dx-progress-circle--kpi.dx-progress-circle--size-md:not(.dx-progress-circle--md-icon)
+    .dx-progress-circle__circular.mud-progress-circular svg circle:first-of-type {
+    stroke-opacity: var(--cmp-progress-circle-track-opacity-solid) !important;
+    stroke-linecap: var(--cmp-progress-circle-stroke-cap);
+}
+
+/* KPI spec: keep frame 44×44 + bo tròn */
+.dx-progress-circle--kpi.dx-progress-circle--size-md:not(.dx-progress-circle--md-icon)
+    .dx-progress-circle__circular.mud-progress-circular {
+    width: var(--cmp-progress-circle-ring-size) !important;
+    height: var(--cmp-progress-circle-ring-size) !important;
+    border-radius: var(--cmp-progress-circle-clip-border-radius);
+    overflow: hidden;
+}
+
+/* Vòng 64×64 — Lg */
+.dx-progress-circle--size-lg .dx-progress-circle__circular.mud-progress-circular {
+    width: var(--cmp-progress-circle-lg-ring-size) !important;
+    height: var(--cmp-progress-circle-lg-ring-size) !important;
+    border-radius: var(--cmp-progress-circle-clip-border-radius);
+    overflow: hidden;
+}
+
+.dx-progress-circle--size-lg .dx-progress-circle__circular.mud-progress-circular svg {
+    width: var(--cmp-progress-circle-lg-ring-size) !important;
+    height: var(--cmp-progress-circle-lg-ring-size) !important;
+    transform: rotate(var(--cmp-progress-circle-svg-rotate)) !important;
+    transform-origin: var(--transform-origin-center) !important;
+}
+
+/* Lg spec: track opacity 1, start angle 0deg */
+.dx-progress-circle--size-lg .dx-progress-circle__circular.mud-progress-circular svg circle:first-of-type {
+    stroke-opacity: var(--cmp-progress-circle-track-opacity-solid) !important;
+    stroke-linecap: var(--cmp-progress-circle-stroke-cap);
+}
+
+/* Vòng 90×90 — Xl */
+.dx-progress-circle--size-xl .dx-progress-circle__circular.mud-progress-circular {
+    width: var(--cmp-progress-circle-xl-ring-size) !important;
+    height: var(--cmp-progress-circle-xl-ring-size) !important;
+    border-radius: var(--cmp-progress-circle-clip-border-radius);
+    overflow: hidden;
+}
+
+.dx-progress-circle--size-xl .dx-progress-circle__circular.mud-progress-circular svg {
+    width: var(--cmp-progress-circle-xl-ring-size) !important;
+    height: var(--cmp-progress-circle-xl-ring-size) !important;
+    transform: rotate(var(--cmp-progress-circle-svg-rotate)) !important;
+    transform-origin: var(--transform-origin-center) !important;
+    border-radius: var(--cmp-progress-circle-clip-border-radius);
+}
+
+/* Xl: giữ màu theme đầy đủ (không làm nhạt track) */
+.dx-progress-circle--size-xl .dx-progress-circle__circular.mud-progress-circular
+    svg circle:first-of-type {
+    stroke-opacity: var(--cmp-progress-circle-track-opacity-solid) !important;
+    stroke-linecap: var(--cmp-progress-circle-stroke-cap) !important;
+}
+
+/* Vòng 24×24 — Sm */
+.dx-progress-circle--size-sm .dx-progress-circle__circular.mud-progress-circular {
+    width: var(--cmp-progress-circle-sm-ring-size) !important;
+    height: var(--cmp-progress-circle-sm-ring-size) !important;
+    border-radius: var(--cmp-progress-circle-clip-border-radius);
+    overflow: hidden;
+}
+
+.dx-progress-circle--size-sm .dx-progress-circle__circular.mud-progress-circular svg {
+    width: var(--cmp-progress-circle-sm-ring-size) !important;
+    height: var(--cmp-progress-circle-sm-ring-size) !important;
+    transform: rotate(var(--cmp-progress-circle-svg-rotate)) !important;
+    transform-origin: var(--transform-origin-center) !important;
+}
+
+/* Sm spec: track opacity 1, start angle 0deg */
+.dx-progress-circle--size-sm .dx-progress-circle__circular.mud-progress-circular svg circle:first-of-type {
+    stroke-opacity: var(--cmp-progress-circle-track-opacity-solid) !important;
+    stroke-linecap: var(--cmp-progress-circle-stroke-cap);
+}
+
+/* Sm — % trái + vòng phải (62×24) */
+.dx-progress-circle--sm-outside .dx-progress-circle__sm-row {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--cmp-progress-circle-sm-row-gap);
+    min-height: var(--cmp-progress-circle-sm-row-height);
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.dx-progress-circle__percent-outside {
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    font-family: var(--cmp-progress-info-label-font-family);
+    font-size: var(--cmp-progress-circle-sm-percent-outside-font-size);
+    font-weight: var(--cmp-progress-circle-sm-percent-outside-font-weight);
+    line-height: var(--cmp-progress-circle-sm-row-height);
+    letter-spacing: var(--typo-letter-spacing-tight);
+    color: var(--cmp-progress-circle-percent-color);
+    white-space: nowrap;
+}
+
+/* Sm — chip 30×14 (hug) trong vòng */
+.dx-progress-circle__percent--chip {
+    font-size: var(--cmp-progress-circle-sm-chip-font-size) !important;
+    line-height: var(--cmp-progress-circle-sm-chip-line-height) !important;
+    min-height: var(--cmp-progress-circle-sm-chip-line-height);
+    max-width: var(--cmp-progress-circle-sm-chip-max-width);
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--cmp-progress-circle-percent-color);
+}
+
+/* Chữ % giữa vòng — md 44×44 (roboto/body/sm/700) — không áp dụng khi .dx-progress-circle--md-icon */
+.dx-progress-circle--size-md:not(.dx-progress-circle--md-icon) .dx-progress-circle__percent {
+    font-family: var(--cmp-progress-info-label-font-family);
+    font-size: var(--cmp-progress-circle-md-percent-font-size);
+    font-weight: var(--cmp-progress-circle-md-percent-font-weight);
+    line-height: var(--cmp-progress-circle-md-percent-line-height);
+    letter-spacing: var(--typo-letter-spacing-tight);
+    color: var(--cmp-progress-circle-percent-color);
+}
+
+/* Md — icon giữa vòng 16×16 (chấm hoặc IconContent) */
+.dx-progress-circle--md-icon .dx-progress-circle__center-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--cmp-progress-circle-md-icon-inner-size);
+    height: var(--cmp-progress-circle-md-icon-inner-size);
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.dx-progress-circle--md-icon .dx-progress-circle__center-icon > * {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.dx-progress-circle__icon-dot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-circle);
+    background-color: var(--cmp-progress-circle-percent-color, var(--cmp-progress-circle-stroke));
+}
+
+/* MdIcon spec: 44×44, rotate(0deg), track opacity 1, border-radius 24px */
+.dx-progress-circle--size-md.dx-progress-circle--md-icon .dx-progress-circle__circular.mud-progress-circular {
+    border-radius: var(--cmp-progress-circle-clip-border-radius);
+    overflow: hidden;
+}
+
+.dx-progress-circle--size-md.dx-progress-circle--md-icon .dx-progress-circle__circular.mud-progress-circular svg {
+    transform: rotate(var(--cmp-progress-circle-svg-rotate)) !important;
+    transform-origin: var(--transform-origin-center) !important;
+}
+
+.dx-progress-circle--size-md.dx-progress-circle--md-icon .dx-progress-circle__circular.mud-progress-circular svg circle:first-of-type {
+    stroke-opacity: var(--cmp-progress-circle-track-opacity-solid) !important;
+    stroke-linecap: var(--cmp-progress-circle-stroke-cap);
+}
+
+/* Chữ % giữa vòng — lg 64×64 (roboto/body/lg/700, khung ~30×24) */
+.dx-progress-circle--size-lg .dx-progress-circle__percent {
+    font-family: var(--cmp-progress-info-label-font-family);
+    font-size: var(--cmp-progress-circle-lg-percent-font-size);
+    font-weight: var(--cmp-progress-circle-lg-percent-font-weight);
+    line-height: var(--cmp-progress-circle-lg-percent-line-height);
+    letter-spacing: var(--typo-letter-spacing-tight);
+    color: var(--cmp-progress-circle-percent-color);
+    max-width: var(--cmp-progress-circle-lg-percent-max-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Chữ % giữa vòng — xl 90×90 (roboto/heading/sm/700, khung ~37×30) */
+.dx-progress-circle--size-xl .dx-progress-circle__percent {
+    font-family: var(--cmp-progress-info-label-font-family);
+    font-size: var(--cmp-progress-circle-xl-percent-font-size);
+    font-weight: var(--cmp-progress-circle-xl-percent-font-weight);
+    line-height: var(--cmp-progress-circle-xl-percent-line-height);
+    letter-spacing: var(--typo-letter-spacing-tight);
+    color: var(--cmp-progress-circle-percent-color);
+    max-width: var(--cmp-progress-circle-xl-percent-max-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.dx-progress-circle__percent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Vòng SVG: track + cung (đè màu Mud — theo hình 3) */
+.dx-progress-circle__circular.mud-progress-circular svg circle:first-of-type {
+    stroke: var(--cmp-progress-circle-track) !important;
+}
+
+.dx-progress-circle__circular.mud-progress-circular svg circle:not(:first-of-type) {
+    stroke: var(--cmp-progress-circle-stroke) !important;
+    stroke-linecap: var(--cmp-progress-circle-stroke-cap);
+}
+
+/* Typography info cạnh vòng */
+.dx-progress-circle .dx-progress-info__label {
+    font-size: var(--cmp-progress-circle-aside-label-font-size);
+    font-weight: var(--cmp-progress-circle-aside-label-font-weight);
+    line-height: var(--cmp-progress-circle-aside-label-line-height);
+}
+
+.dx-progress-circle .dx-progress-info__values {
+    font-size: var(--cmp-progress-circle-aside-values-font-size);
+    font-weight: var(--cmp-progress-circle-aside-values-font-weight);
+    min-height: var(--cmp-progress-circle-aside-values-min-height);
+    height: auto;
+    line-height: var(--cmp-progress-circle-aside-values-line-height);
+}
+
+.dx-progress-circle .dx-progress-info__sep,
+.dx-progress-circle .dx-progress-info__max {
+    font-weight: var(--cmp-progress-circle-aside-values-font-weight);
+}
+
+.dx-progress-circle__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+/* Màu số current trong info + đồng bộ accent (theme) */
+.dx-progress-circle .dx-progress-info__current {
+    color: var(--cmp-progress-circle-accent, var(--cmp-progress-info-value-current-color));
+}
+
+/* Theme — gán biến runtime track/stroke/accent/percent (palette --cmp-progress-circle-*-track|… trong app.tokens.css) */
+.dx-progress-circle--theme-neutral {
+    --cmp-progress-circle-track: var(--cmp-progress-circle-neutral-track);
+    --cmp-progress-circle-stroke: var(--cmp-progress-circle-neutral-stroke);
+    --cmp-progress-circle-accent: var(--cmp-progress-circle-neutral-accent);
+    --cmp-progress-circle-percent-color: var(--cmp-progress-circle-neutral-percent);
+}
+
+.dx-progress-circle--theme-danger {
+    --cmp-progress-circle-track: var(--cmp-progress-circle-danger-track);
+    --cmp-progress-circle-stroke: var(--cmp-progress-circle-danger-stroke);
+    --cmp-progress-circle-accent: var(--cmp-progress-circle-danger-accent);
+    --cmp-progress-circle-percent-color: var(--cmp-progress-circle-danger-percent);
+}
+
+.dx-progress-circle--theme-warning {
+    --cmp-progress-circle-track: var(--cmp-progress-circle-warning-track);
+    --cmp-progress-circle-stroke: var(--cmp-progress-circle-warning-stroke);
+    --cmp-progress-circle-accent: var(--cmp-progress-circle-warning-accent);
+    --cmp-progress-circle-percent-color: var(--cmp-progress-circle-warning-percent);
+}
+
+.dx-progress-circle--theme-success {
+    --cmp-progress-circle-track: var(--cmp-progress-circle-success-track);
+    --cmp-progress-circle-stroke: var(--cmp-progress-circle-success-stroke);
+    --cmp-progress-circle-accent: var(--cmp-progress-circle-success-accent);
+    --cmp-progress-circle-percent-color: var(--cmp-progress-circle-success-percent);
+}
+
+.dx-progress-circle--theme-primary {
+    --cmp-progress-circle-track: var(--cmp-progress-circle-primary-track);
+    --cmp-progress-circle-stroke: var(--cmp-progress-circle-primary-stroke);
+    --cmp-progress-circle-accent: var(--cmp-progress-circle-primary-accent);
+    --cmp-progress-circle-percent-color: var(--cmp-progress-circle-primary-percent);
+}
+

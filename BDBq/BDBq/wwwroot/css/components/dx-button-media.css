@@ -1,0 +1,258 @@
+/**
+ * Button/Media — Figma 3618:6003
+ * add-more: icon slot — FA 6 Pro, weight 900, 40px, line-height 100%, letter-spacing −2%
+ * radius & viền map thẳng về token button/source (không alias trung gian)
+ */
+
+.dx-button-media--add-more {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cmp-button-media-add-row-gap);
+    padding: var(--cmp-button-media-add-padding-y) var(--cmp-button-media-add-padding-x);
+    border-radius: var(--cmp-button-radius-rounded-medium);
+    border-width: var(--cmp-button-border-width);
+    border-style: solid;
+    border-color: var(--cmp-button-secondary-border);
+    background-color: var(--color-surface);
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    text-align: center;
+    transition:
+        background-color var(--motion-duration-short) var(--motion-easing-default),
+        border-color var(--motion-duration-short) var(--motion-easing-default);
+}
+
+.dx-button-media--add-more:hover,
+.dx-button-media--add-more:active {
+    background-color: var(--color-surface);
+    border-color: var(--cmp-button-secondary-border);
+}
+
+.dx-button-media__add-stack {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--cmp-button-media-add-stack-gap);
+}
+
+/* Add-more: mockup — hình tròn 72×72, padding đều spacing-6x, nền xám nhạt (50% thắng radius-12x của ghost+shape-full) */
+.dx-button-media .dx-button-media__add-icon-btn.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost.dx-custom-primary-button--shape-full {
+    border-radius: 50%;
+}
+
+.dx-button-media .dx-button-media__add-icon-btn.dx-custom-primary-button--icon-only {
+    width: var(--cmp-button-media-add-icon-size);
+    height: var(--cmp-button-media-add-icon-size);
+    min-width: var(--cmp-button-media-add-icon-size);
+    min-height: var(--cmp-button-media-add-icon-size);
+    padding: var(--spacing-6x) var(--spacing-6x) var(--spacing-6x) var(--spacing-6x);
+    box-shadow: none;
+}
+
+.dx-button-media .dx-button-media__add-icon-btn.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost {
+    background-color: var(--cmp-button-media-add-icon-bg);
+    color: var(--cmp-button-media-add-icon-color);
+}
+
+.dx-button-media .dx-button-media__add-icon-btn.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost:hover:not(:disabled),
+.dx-button-media .dx-button-media__add-icon-btn.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost.dx-state-hover:not(:disabled) {
+    background-color: var(--cmp-button-media-add-icon-bg-hover);
+    color: var(--cmp-button-media-add-icon-color);
+}
+
+.dx-button-media .dx-button-media__add-icon-btn.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost:active:not(:disabled),
+.dx-button-media .dx-button-media__add-icon-btn.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost.dx-state-active:not(:disabled),
+.dx-button-media .dx-button-media__add-icon-btn.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost:not(.dxbl-disabled):not(:disabled).dxbl-active {
+    background-color: var(--cmp-button-media-add-icon-bg-active);
+    color: var(--cmp-button-media-add-icon-color);
+}
+
+/* Icon trong add-more — Figma: Font Awesome 6 Pro, Solid 900, 40px, leading 100%, −2% */
+.dx-button-media .dx-button-media__add-icon-btn.dx-custom-primary-button--icon-only .dx-custom-primary-button__icon {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    font-family: var(--icon-library);
+    font-weight: var(--icon-weight-solid);
+    font-style: normal;
+    font-size: var(--cmp-button-media-add-icon-fa-size);
+    line-height: 1;
+    letter-spacing: var(--cmp-button-media-add-icon-fa-letter-spacing);
+    text-align: center;
+    vertical-align: middle;
+    leading-trim: none;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+.dx-button-media .dx-button-media__add-icon-btn.dx-custom-primary-button--icon-only .dx-custom-primary-button__icon i {
+    font: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    vertical-align: middle;
+}
+
+.dx-button-media__add-label-trigger {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: var(--cmp-button-font-family);
+    font-size: var(--typo-title-md-font-size);
+    font-weight: var(--typo-title-md-font-weight);
+    line-height: var(--cmp-button-line-height-md);
+    letter-spacing: var(--cmp-button-letter-spacing);
+    color: var(--cmp-button-media-add-text-color);
+    text-align: center;
+}
+
+.dx-button-media__add-label-trigger:focus-visible {
+    outline: var(--cmp-button-border-width) solid var(--cmp-button-outline-border-hover);
+    outline-offset: var(--spacing-2x);
+    border-radius: var(--spacing-1x);
+}
+
+/* Preview tile (image / video) */
+.dx-button-media--preview {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--cmp-button-media-row-gap);
+}
+
+.dx-button-media__frame {
+    position: relative;
+    width: var(--cmp-button-media-preview-size);
+    height: var(--cmp-button-media-preview-size);
+    flex-shrink: 0;
+    border-radius: var(--cmp-button-radius-rounded-medium);
+    border-width: var(--cmp-button-border-width);
+    border-style: solid;
+    border-color: var(--cmp-button-secondary-border);
+    overflow: hidden;
+    background-color: var(--color-outline-2);
+}
+
+.dx-button-media__thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Placeholder caro (image / video khi chưa có ảnh) */
+.dx-button-media__thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    background-color: var(--cmp-button-media-placeholder-bg);
+    background-image:
+        linear-gradient(45deg, var(--cmp-button-media-placeholder-cell) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--cmp-button-media-placeholder-cell) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--cmp-button-media-placeholder-cell) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--cmp-button-media-placeholder-cell) 75%);
+    background-size: var(--cmp-button-media-placeholder-cell-size) var(--cmp-button-media-placeholder-cell-size);
+    background-position:
+        0 0,
+        0 var(--cmp-button-media-placeholder-offset-a),
+        var(--cmp-button-media-placeholder-offset-a) var(--cmp-button-media-placeholder-offset-b),
+        var(--cmp-button-media-placeholder-offset-b) 0;
+}
+
+/* Action — layout_ID02MH: absolute top-right, padding 12px */
+.dx-button-media__action {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: var(--cmp-button-media-overlay-padding);
+}
+
+/* Info chip — layout_9A1Q3K: absolute, top 152px, padding 12px */
+.dx-button-media__info {
+    position: absolute;
+    left: 0;
+    top: var(--cmp-button-media-info-top);
+    padding: var(--cmp-button-media-overlay-padding);
+}
+
+/* Play — layout_D0QOF4 @ 78,78 on 200×200 frame */
+.dx-button-media__play {
+    position: absolute;
+    left: var(--cmp-button-media-play-inset);
+    top: var(--cmp-button-media-play-inset);
+}
+
+/* Play: nút tròn, nền xám mờ + icon play sáng (mẫu video) */
+.dx-button-media__play .dx-button-media__play-btn.dx-custom-primary-button--primary {
+    background-color: var(--cmp-button-media-play-scrim);
+    color: var(--color-surface);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.dx-button-media__play .dx-button-media__play-btn.dx-custom-primary-button--primary:hover:not(:disabled) {
+    background-color: var(--cmp-button-media-play-scrim-hover);
+}
+
+.dx-button-media__play .dx-button-media__play-btn.dx-custom-primary-button--primary:active:not(:disabled) {
+    background-color: var(--cmp-button-media-play-scrim-active);
+}
+
+/* Badge image: Success + check — giữ token badge; có thể tinh chỉnh qua dx-badge */
+
+.dx-button-media__badge-video.badge.dx-badge {
+    background-color: var(--cmp-button-media-badge-video-bg) !important;
+    color: var(--cmp-button-media-badge-video-fg) !important;
+    border: none !important;
+}
+
+.dx-button-media__badge-image.badge.dx-badge {
+    box-sizing: border-box;
+    display: inline-flex !important;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    width: var(--cmp-button-media-badge-image-width);
+    height: var(--cmp-button-media-badge-image-height);
+    min-width: var(--cmp-button-media-badge-image-width);
+    min-height: var(--cmp-button-media-badge-image-height);
+    padding: var(--cmp-button-media-badge-image-padding-y) var(--cmp-button-media-badge-image-padding-x);
+    gap: var(--cmp-button-media-badge-image-gap);
+    border: none !important;
+    border-radius: var(--cmp-button-media-badge-image-radius) !important;
+    background-color: var(--cmp-button-media-badge-image-bg) !important;
+    color: var(--cmp-button-media-badge-image-fg) !important;
+    font-family: var(--cmp-button-media-badge-image-font-family);
+    font-weight: var(--cmp-button-media-badge-image-font-weight);
+    font-style: normal;
+    font-size: var(--cmp-button-media-badge-image-font-size);
+    line-height: var(--cmp-button-media-badge-image-line-height);
+    letter-spacing: var(--cmp-button-media-badge-image-letter-spacing);
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.dx-button-media__badge-image.badge.dx-badge i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: inherit !important;
+    font: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    vertical-align: middle;
+}

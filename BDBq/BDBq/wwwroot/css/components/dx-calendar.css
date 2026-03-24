@@ -1,0 +1,1212 @@
+/**
+ * DxCalendar — lịch tháng; màu/spacing qua --cmp-calendar-* (app.tokens.css).
+ */
+.dx-calendar {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--cmp-calendar-gap);
+    font-family: var(--cmp-calendar-font-family);
+    color: var(--cmp-calendar-cell-color);
+    background-color: var(--cmp-calendar-bg);
+    border: var(--cmp-calendar-border);
+    border-radius: var(--cmp-calendar-radius);
+    box-shadow: var(--cmp-calendar-shadow);
+}
+
+/* Khớp khung Figma: toàn widget ~ width header (300) */
+.dx-calendar.dx-calendar--devexpress {
+  box-sizing: border-box;
+  width: var(--cmp-calendar-header-width);
+  height: 100%;
+  max-width: 100%;
+}
+
+.dx-calendar__header {
+  box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cmp-calendar-header-gap);
+  width: var(--cmp-calendar-header-width);
+  min-height: var(--cmp-calendar-header-height);
+}
+
+.dx-calendar__title {
+    flex: 1;
+    margin: 0;
+  font-family: var(--cmp-calendar-title-font-family);
+    font-size: var(--cmp-calendar-title-font-size);
+    font-weight: var(--cmp-calendar-title-font-weight);
+  font-style: normal;
+    line-height: var(--cmp-calendar-title-line-height);
+    color: var(--cmp-calendar-title-color);
+  letter-spacing: var(--cmp-calendar-title-letter-spacing);
+  text-align: var(--cmp-calendar-title-text-align);
+}
+
+.dx-calendar__nav {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--cmp-calendar-nav-size);
+    height: var(--cmp-calendar-nav-size);
+    padding: 0;
+    margin: 0;
+    color: var(--cmp-calendar-nav-color);
+    background: transparent;
+    border: none;
+    border-radius: var(--cmp-calendar-nav-radius);
+    cursor: pointer;
+  transition: background-color var(--motion-duration-short)
+    var(--motion-easing-default);
+}
+
+.dx-calendar__nav:hover:not(:disabled) {
+    background-color: var(--cmp-calendar-nav-bg-hover);
+}
+
+.dx-calendar__nav:disabled {
+    cursor: not-allowed;
+    opacity: var(--cmp-calendar-cell-disabled-opacity);
+}
+
+.dx-calendar__nav i {
+    font-size: var(--cmp-calendar-nav-icon-size);
+    line-height: 1;
+}
+
+.dx-calendar__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, var(--cmp-calendar-cell-size));
+    gap: 0;
+    justify-content: center;
+}
+
+.dx-calendar__weekday {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--cmp-calendar-cell-size);
+    height: var(--cmp-calendar-cell-size);
+    font-size: var(--cmp-calendar-weekday-font-size);
+    font-weight: var(--cmp-calendar-weekday-font-weight);
+    line-height: 1.2;
+    color: var(--cmp-calendar-weekday-color);
+    letter-spacing: var(--typo-letter-spacing-tight);
+    padding-block: var(--cmp-calendar-weekday-padding-block);
+    text-align: center;
+    user-select: none;
+}
+
+.dx-calendar__grid {
+    display: flex;
+    flex-direction: column;
+  gap: var(--cmp-calendar-dx-table-row-gap);
+    align-items: center;
+}
+
+.dx-calendar__row {
+    display: grid;
+    grid-template-columns: repeat(7, var(--cmp-calendar-cell-size));
+    gap: 0;
+}
+
+.dx-calendar__cell {
+    box-sizing: border-box;
+    width: var(--cmp-calendar-cell-size);
+    height: var(--cmp-calendar-cell-size);
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: var(--cmp-calendar-cell-font-size);
+    font-weight: var(--cmp-calendar-cell-font-weight);
+    line-height: 1;
+    letter-spacing: var(--typo-letter-spacing-tight);
+    color: var(--cmp-calendar-cell-color);
+    background: transparent;
+    border: none;
+    border-radius: var(--cmp-calendar-cell-radius);
+    cursor: pointer;
+    transition:
+        background-color var(--motion-duration-short) var(--motion-easing-default),
+        color var(--motion-duration-short) var(--motion-easing-default),
+        box-shadow var(--motion-duration-short) var(--motion-easing-default);
+}
+
+.dx-calendar__cell:hover:not(:disabled):not(.dx-calendar__cell--selected) {
+    background-color: var(--cmp-calendar-cell-bg-hover);
+}
+
+.dx-calendar__cell--outside {
+    color: var(--cmp-calendar-cell-outside-color);
+}
+
+.dx-calendar__cell--today:not(.dx-calendar__cell--selected) {
+    box-shadow: var(--cmp-calendar-cell-today-ring);
+}
+
+.dx-calendar__cell--selected {
+    color: var(--cmp-calendar-cell-selected-color);
+    background-color: var(--cmp-calendar-cell-selected-bg);
+}
+
+.dx-calendar__cell--selected:hover:not(:disabled) {
+    background-color: var(--cmp-calendar-cell-selected-bg);
+    filter: brightness(0.95);
+}
+
+.dx-calendar__cell:disabled {
+    cursor: not-allowed;
+    opacity: var(--cmp-calendar-cell-disabled-opacity);
+}
+
+.dx-calendar__cell:focus-visible {
+  outline: var(--cmp-focus-outline-width) solid var(--color-primary);
+  outline-offset: var(--cmp-focus-outline-offset);
+}
+
+/* DevExpress mapping */
+.dx-calendar--devexpress :is(.dxbl-calendar, .dxbs-calendar) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--cmp-calendar-font-family);
+  color: var(--cmp-calendar-cell-color);
+  background-color: var(--cmp-calendar-bg);
+  border: var(--cmp-calendar-border);
+  border-radius: var(--cmp-calendar-radius);
+  box-shadow: var(--cmp-calendar-shadow);
+}
+
+/*
+ * Header mockup: 300×48 — trái “Tháng Năm” + caret; phải < > (vạch chấm giữa).
+ * DOM DevExpress hay là [prev][title][next] → order title −1; title flex:1 → khoảng giữa như space-between.
+ */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header) {
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: var(--cmp-calendar-header-height);
+  gap: 0;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  :is(
+    .dxbl-calendar-header-title-btn,
+    .dxbs-calendar-header-title-btn,
+    [class*="calendar-header-title-btn"]
+  ) {
+  order: -1;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--cmp-calendar-title-caret-gap);
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding-inline: 0;
+  font-family: var(--cmp-calendar-title-font-family);
+  font-size: var(--cmp-calendar-title-font-size);
+  font-weight: var(--cmp-calendar-title-font-weight);
+  font-style: normal;
+  line-height: var(--cmp-calendar-title-line-height);
+  color: var(--cmp-calendar-title-color);
+  letter-spacing: var(--cmp-calendar-title-letter-spacing);
+  text-align: var(--cmp-calendar-title-text-align);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  border-radius: var(--cmp-calendar-nav-radius);
+  transition: background-color var(--motion-duration-short)
+    var(--motion-easing-default);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  :is(
+    .dxbl-calendar-header-title-btn,
+    .dxbs-calendar-header-title-btn,
+    [class*="calendar-header-title-btn"]
+  ):hover {
+  background-color: var(--cmp-calendar-nav-bg-hover);
+}
+
+/* Caret tam giác (khi title chưa có SVG icon) */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  :is(
+    .dxbl-calendar-header-title-btn,
+    .dxbs-calendar-header-title-btn,
+    [class*="calendar-header-title-btn"]
+  ):not(:has(svg))::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  border-left: var(--cmp-calendar-title-caret-border-side) solid transparent;
+  border-right: var(--cmp-calendar-title-caret-border-side) solid transparent;
+  border-top: var(--cmp-calendar-title-caret-border-top) solid currentColor;
+  opacity: 1;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > [class*="calendar-header-previous-"]
+  ~ [class*="calendar-header-previous-"] {
+  margin-left: var(--cmp-calendar-header-nav-inner-gap);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > [class*="calendar-header-next-"] {
+  margin-left: var(--cmp-calendar-header-nav-inner-gap);
+  padding-left: var(--cmp-calendar-header-nav-inner-gap);
+  border-left: var(--cmp-calendar-header-nav-divider);
+}
+
+/* Chỉ ở tab chọn ngày (view="0") thì ẩn nút lùi/tiến năm */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar):has(
+    :is(.dxbl-calendar-content, .dxbs-calendar-content)[view="0"]
+  )
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  [class*="calendar-header-previous-year-btn"],
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar):has(
+    :is(.dxbl-calendar-content, .dxbs-calendar-content)[view="0"]
+  )
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  [class*="calendar-header-next-year-btn"] {
+  display: none !important;
+}
+
+/* Ẩn cột số tuần (dxbl-calendar-week-number) */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  [class*="calendar-week-number"] {
+  display: none !important;
+}
+
+/* Legacy class nếu markup dùng .dxbl-calendar-title */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-title, .dxbs-calendar-title) {
+  font-family: var(--cmp-calendar-title-font-family);
+  font-size: var(--cmp-calendar-title-font-size);
+  font-weight: var(--cmp-calendar-title-font-weight);
+  font-style: normal;
+  line-height: var(--cmp-calendar-title-line-height);
+  color: var(--cmp-calendar-title-color);
+  letter-spacing: var(--cmp-calendar-title-letter-spacing);
+  text-align: var(--cmp-calendar-title-text-align);
+}
+
+/* Nút prev/next: hit 32×32, chevron mảnh (SVG DevExpress) */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is(
+    [class*="calendar-header-previous-"],
+    [class*="calendar-header-next-"]
+  ) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--cmp-calendar-nav-size);
+  height: var(--cmp-calendar-nav-size);
+  min-width: var(--cmp-calendar-nav-size);
+  min-height: var(--cmp-calendar-nav-size);
+  padding: 0;
+  color: var(--cmp-calendar-nav-color);
+  background: transparent;
+  border: none;
+  border-radius: var(--cmp-calendar-nav-radius);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-short)
+    var(--motion-easing-default);
+}
+
+.dxbl-calendar:not(.dxbl-disabled):not(:disabled)
+  .dxbl-calendar-content
+  > table
+  > tbody
+  > tr:not(.dxbl-calendar-days-of-week)
+  td:not(.dxbl-calendar-disabled-item):not(.dxbl-calendar-week-number)
+  .dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is(
+    [class*="calendar-header-previous-"],
+    [class*="calendar-header-next-"]
+  ):hover:not(:disabled) {
+  background-color: var(--cmp-calendar-nav-bg-hover);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is([class*="calendar-header-previous-"], [class*="calendar-header-next-"])
+  :is(svg) {
+  width: var(--cmp-calendar-nav-icon-size);
+  height: var(--cmp-calendar-nav-icon-size);
+  flex-shrink: 0;
+  color: inherit;
+  fill: currentColor;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is(
+    [class*="calendar-header-previous-"],
+    [class*="calendar-header-next-"]
+  ):focus-visible {
+  outline: var(--cmp-focus-outline-width) solid var(--color-primary);
+  outline-offset: var(--cmp-focus-outline-offset);
+}
+
+/* Lưới ngày căn giữa trong cùng khung 300px */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(
+    .dxbl-calendar-data-table-container-wrapper,
+    .dxbs-calendar-data-table-container-wrapper
+  ) {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Hàng lịch: cách nhau 4px; mỗi hàng width 300 height 40 justify-content space-between */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content)[view="0"]
+  > table {
+  box-sizing: border-box;
+  width: var(--cmp-calendar-dx-row-bar-width);
+  max-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  opacity: var(--cmp-calendar-dx-row-opacity);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content)[view="0"]
+  > table
+  > tbody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cmp-calendar-dx-table-row-gap);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: var(--cmp-calendar-dx-row-opacity);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content)[view="0"]
+  > table
+  > tbody
+  > tr {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+  width: var(--cmp-calendar-dx-row-bar-width);
+  max-width: 100%;
+  height: var(--cmp-calendar-dx-row-bar-height);
+  min-height: var(--cmp-calendar-dx-row-bar-height);
+  margin: 0;
+  padding: 0;
+  justify-content: space-between;
+  align-items: center;
+  opacity: var(--cmp-calendar-dx-row-opacity);
+  transform: rotate(0deg);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content)[view="0"]
+  > table
+  > tbody
+  > tr
+  > :is(th, td) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: var(--cmp-calendar-dx-day-hit-size);
+  height: var(--cmp-calendar-dx-day-hit-size);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  vertical-align: unset;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-btn, .btn, button) {
+  border-radius: var(--cmp-calendar-cell-radius);
+  letter-spacing: var(--typo-letter-spacing-tight);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-day, td) {
+  width: var(--cmp-calendar-dx-day-hit-size);
+  height: var(--cmp-calendar-dx-day-hit-size);
+  font-size: var(--cmp-calendar-cell-font-size);
+  font-weight: var(--cmp-calendar-cell-font-weight);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-day.dx-state-hover, td button:hover:not(:disabled)) {
+  background-color: var(--cmp-calendar-cell-bg-hover);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-selected-day, td[aria-selected="true"] button) {
+  color: var(--cmp-calendar-cell-selected-color);
+  background-color: var(--cmp-calendar-cell-selected-bg);
+}
+
+.dxbl-calendar-day
+  .dxbl-calendar-today
+  .dxbl-calendar-selected-item
+  .dxbl-calendar-cell {
+  background: var(--cmp-calendar-cell-selected-bg);
+  width: var(--cmp-calendar-dx-day-hit-size);
+  height: var(--cmp-calendar-dx-day-hit-size);
+  border-radius: var(--radius-5x);
+  opacity: var(--cmp-calendar-dx-row-opacity);
+}
+
+.dxbl-calendar .dxbl-calendar-content[view="0"] > table > tbody > tr > th {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+  line-height: var(--cmp-calendar-title-line-height);
+  letter-spacing: var(--typo-letter-spacing-tight);
+  text-align: center;
+  color: var(--cmp-calendar-dx-weekday-color);
+}
+
+.dxbl-calendar .dxbl-calendar-content[view="0"] > table > tbody > tr > td > a {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+  line-height: var(--cmp-calendar-title-line-height);
+  letter-spacing: var(--typo-letter-spacing-tight);
+  text-align: center;
+  color: var(--cmp-calendar-dx-day-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dxbl-calendar
+  .dxbl-calendar-content
+  .dxbl-calendar-day.dxbl-calendar-not-current-view
+  > a {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+  line-height: var(--cmp-calendar-title-line-height);
+  letter-spacing: var(--typo-letter-spacing-tight);
+  text-align: center;
+  color: var(--cmp-calendar-dx-weekday-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dxbl-calendar .dxbl-calendar-content .dxbl-calendar-day > a {
+  width: var(--cmp-calendar-dx-day-hit-size);
+  height: var(--cmp-calendar-dx-day-hit-size);
+  border-radius: var(--radius-5x);
+  opacity: var(--cmp-calendar-dx-row-opacity);
+  font-weight: var(--typo-weight-regular);
+  font-size: var(--typo-body-md-font-size);
+  line-height: var(--typo-body-md-line-height);
+  letter-spacing: var(--typo-letter-spacing-tight);
+  text-align: center;
+  color: var(--color-primary-on-primary);
+}
+
+.dxbl-calendar:not(.dxbl-disabled):not(:disabled)
+  .dxbl-calendar-content
+  > table
+  > tbody
+  > tr:not(.dxbl-calendar-days-of-week)
+  td:not(.dxbl-calendar-disabled-item):not(.dxbl-calendar-week-number):not(
+    .dxbl-disabled
+  ):not(:disabled)
+  > a:hover {
+  border-radius: var(--radius-10x) !important;
+}
+
+.dxbl-calendar
+  .dxbl-calendar-content
+  .dxbl-calendar-day.dxbl-calendar-today
+  > a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cmp-calendar-dx-day-hit-size);
+  height: var(--cmp-calendar-dx-day-hit-size);
+  opacity: 1;
+  border-radius: var(--radius-10x);
+  border: var(--cmp-calendar-dx-today-border) !important;
+  background: var(--cmp-calendar-dx-day-color);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  line-height: 150%;
+  letter-spacing: var(--typo-letter-spacing-tight);
+  text-align: center;
+  vertical-align: middle;
+  color: var(--color-on-primary);
+}
+
+.dxbl-calendar
+  .dxbl-calendar-content
+  .dxbl-calendar-day.dxbl-calendar-selected-item
+  > a,
+.dxbl-calendar
+  .dxbl-calendar-content
+  .dxbl-calendar-day.dxbl-calendar-selected-range
+  > a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cmp-calendar-dx-day-hit-size);
+  height: var(--cmp-calendar-dx-day-hit-size);
+  opacity: 1;
+  border-radius: var(--radius-10x);
+  background: var(--color-navy-60) !important;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+  line-height: var(--cmp-calendar-title-line-height);
+  letter-spacing: var(--typo-letter-spacing-tight);
+  text-align: center;
+  color: var(--color-white-100) !important;
+}
+
+.dxbl-calendar
+  .dxbl-calendar-content
+  .dxbl-calendar-day.dxbl-calendar-not-current-view
+  > a {
+  background: transparent !important;
+}
+
+.dxbl-calendar
+  .dxbl-calendar-content
+  .dxbl-calendar-day.dxbl-calendar-selected-item[data-selected]:not(
+    .dxbl-calendar-today
+  )
+  > a,
+.dxbl-calendar
+  .dxbl-calendar-content
+  .dxbl-calendar-day.dxbl-calendar-selected-range:not(.dxbl-calendar-today)
+  > a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cmp-calendar-dx-day-hit-size);
+  height: var(--cmp-calendar-dx-day-hit-size);
+  opacity: 1;
+  border-radius: var(--radius-10x);
+  background: var(--color-navy-60) !important;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+  line-height: var(--cmp-calendar-title-line-height);
+  letter-spacing: var(--typo-letter-spacing-tight);
+  text-align: center;
+  color: var(--color-white-100) !important;
+}
+
+.dxbl-calendar-week-row
+  .dxbl-calendar:not(.dxbl-disabled):not(:disabled)
+  .dxbl-calendar-content
+  > table
+  > tbody
+  > tr:not(.dxbl-calendar-days-of-week)
+  td:not(.dxbl-calendar-disabled-item):not(.dxbl-calendar-week-number) {
+  width: var(--cmp-calendar-dx-row-bar-width);
+  height: var(--cmp-calendar-dx-row-bar-height);
+  display: flex;
+  justify-content: space-between;
+  opacity: 1;
+}
+
+.dxbl-calendar .dxbl-calendar-content .dxbl-calendar-century-row,
+.dxbl-calendar .dxbl-calendar-content .dxbl-calendar-decade-row,
+.dxbl-calendar .dxbl-calendar-content .dxbl-calendar-week-row,
+.dxbl-calendar .dxbl-calendar-content .dxbl-calendar-year-row {
+  height: var(--cmp-calendar-dx-row-bar-height) !important;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content) {
+  padding: 0;
+}
+
+/* Ẩn footer Today / Clear (bổ sung khi ShowFooter chưa áp dụng; footer có thể là con trực tiếp của .dx-calendar hoặc trong .dxbl-calendar) */
+.dx-calendar--devexpress
+  > :is(
+    [class*="dxbl-calendar-footer"],
+    [class*="dxbs-calendar-footer"],
+    [class*="calendar-footer"]
+  ),
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(
+    [class*="dxbl-calendar-footer"],
+    [class*="dxbs-calendar-footer"],
+    [class*="calendar-footer"]
+  ) {
+  display: var(--cmp-calendar-dx-footer-display) !important;
+}
+
+.dxbl-calendar
+  .dxbl-calendar-content[view="0"]
+  > table
+  > tbody
+  > tr
+  > td:first-child {
+  display: none;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is(
+    [class*="calendar-header-previous-"],
+    [class*="calendar-header-next-"]
+  ) {
+  width: var(--cmp-calendar-dx-nav-hit-size);
+  height: var(--cmp-calendar-dx-nav-hit-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4x);
+  opacity: 1;
+  border-radius: var(--radius-4x);
+  padding: var(--spacing-6x);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is([class*="calendar-header-previous-"], [class*="calendar-header-next-"])
+  :is(svg) {
+  width: var(--cmp-calendar-dx-nav-icon-size);
+  height: var(--cmp-calendar-dx-nav-icon-size);
+  font-weight: var(--font-weight-light);
+  font-size: var(--cmp-calendar-dx-nav-icon-size);
+  opacity: 1;
+  line-height: 1; /* 100% */
+  letter-spacing: var(--typo-letter-spacing-tight); /* -2% */
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cmp-calendar-title-color);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is([class*="calendar-header-previous-"], [class*="calendar-header-next-"])
+  :is(svg)
+  :hover {
+  color: var(--color-primary-hover);
+  width: var(--cmp-calendar-dx-nav-icon-size);
+  height: var(--cmp-calendar-dx-nav-icon-size);
+  font-weight: var(--font-weight-light); /* Light */
+  font-size: var(--cmp-calendar-dx-nav-icon-size);
+  opacity: 1;
+  line-height: 1; /* 100% */
+  letter-spacing: var(--typo-letter-spacing-tight); /* -2% */
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is([class*="calendar-header-previous-"], [class*="calendar-header-next-"])
+  :is(svg)
+  :focus {
+  color: var(--color-primary-pressed);
+  width: var(--cmp-calendar-dx-nav-icon-size);
+  height: var(--cmp-calendar-dx-nav-icon-size);
+  font-weight: var(--font-weight-light); /* Light */
+  font-size: var(--cmp-calendar-dx-nav-icon-size);
+  opacity: 1;
+  line-height: 1; /* 100% */
+  letter-spacing: var(--typo-letter-spacing-tight); /* -2% */
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is([class*="calendar-header-previous-"], [class*="calendar-header-next-"])
+  :is(svg)
+  :disabled {
+  color: var(--color-primary-disabled);
+  width: var(--cmp-calendar-dx-nav-icon-size);
+  height: var(--cmp-calendar-dx-nav-icon-size);
+  font-weight: var(--font-weight-light); /* Light */
+  font-size: var(--cmp-calendar-dx-nav-icon-size);
+  opacity: 1;
+  line-height: 1; /* 100% */
+  letter-spacing: var(--typo-letter-spacing-tight); /* -2% */
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header) {
+  justify-content: space-between !important;
+}
+
+.dxbl-calendar .dxbl-calendar-header .dxbl-btn.dxbl-calendar-header-title-btn {
+  gap: var(--spacing-8x);
+  font-weight: var(--font-weight-medium); /* Medium */
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+
+  line-height: var(--cmp-calendar-title-line-height); /* 150% */
+  letter-spacing: var(--typo-letter-spacing-tight); /* -2% */
+
+  text-align: center;
+
+  color: var(--cmp-calendar-dx-day-color);
+}
+
+.dxbl-btn .dxbl-btn-caption {
+  font-weight: var(--font-weight-medium); /* Medium */
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+
+  line-height: var(--cmp-calendar-title-line-height); /* 150% */
+  letter-spacing: var(--typo-letter-spacing-tight); /* -2% */
+
+  text-align: center;
+
+  color: var(--cmp-calendar-dx-day-color);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  :is(
+    .dxbl-calendar-header-title-btn,
+    .dxbs-calendar-header-title-btn,
+    [class*="calendar-header-title-btn"]
+  ):not(:has(svg))::after {
+  font-weight: var(--font-weight-medium); /* Medium */
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+
+  line-height: var(--cmp-calendar-title-line-height); /* 150% */
+  letter-spacing: var(--typo-letter-spacing-tight); /* -2% */
+
+  text-align: center;
+
+  color: var(--cmp-calendar-dx-day-color);
+}
+
+/* Month/Year picker header (view != 0) theo design: mũi tên 2 bên, năm ở giữa */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar):has(
+    :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  )
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header) {
+  width: var(--cmp-calendar-header-width);
+  min-height: var(--cmp-calendar-dx-row-bar-height);
+  height: var(--cmp-calendar-dx-row-bar-height);
+  justify-content: space-between;
+  gap: 0;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar):has(
+    :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  )
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  :is(
+    .dxbl-calendar-header-title-btn,
+    .dxbs-calendar-header-title-btn,
+    [class*="calendar-header-title-btn"]
+  ) {
+  order: 0;
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cmp-calendar-title-font-family);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+  line-height: 150%;
+  letter-spacing: var(--typo-letter-spacing-tight);
+  text-align: center;
+  padding-inline: 0;
+  color: var(--cmp-calendar-dx-day-color);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar):has(
+    :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  )
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  :is(
+    .dxbl-calendar-header-title-btn,
+    .dxbs-calendar-header-title-btn,
+    [class*="calendar-header-title-btn"]
+  ):not(:has(svg))::after {
+  content: none;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar):has(
+    :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  )
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is(
+    [class*="calendar-header-previous-"],
+    [class*="calendar-header-next-"]
+  ) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cmp-calendar-dx-nav-hit-size);
+  height: var(--cmp-calendar-dx-nav-hit-size);
+  min-width: var(--cmp-calendar-dx-nav-hit-size);
+  min-height: var(--cmp-calendar-dx-nav-hit-size);
+  gap: var(--spacing-4x);
+  opacity: 1;
+  border-radius: var(--radius-4x);
+  padding: var(--spacing-6x);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar):has(
+    :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  )
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > [class*="calendar-header-next-"] {
+  margin-left: var(--cmp-calendar-header-nav-inner-gap);
+  padding-left: var(--cmp-calendar-header-nav-inner-gap);
+  border-left: var(--cmp-calendar-header-nav-divider);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar):has(
+    :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  )
+  :is(.dx-app-calendar-header, .dxbl-calendar-header, .dxbs-calendar-header)
+  > :is([class*="calendar-header-previous-"], [class*="calendar-header-next-"])
+  :is(svg, i, .dxbl-image) {
+  width: var(--cmp-calendar-dx-nav-icon-size);
+  height: var(--cmp-calendar-dx-nav-icon-size);
+  font-weight: var(--font-weight-light); /* Light */
+  font-size: var(--cmp-calendar-dx-nav-icon-size);
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: var(--typo-letter-spacing-tight); /* -2% */
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cmp-calendar-title-color);
+}
+
+.dxbl-calendar-days-of-week {
+  border-bottom: 1px solid var(--cmp-calendar-dx-divider-color);
+}
+
+.dxbl-calendar
+  .dxbl-calendar-content
+  .dxbl-calendar-century-row
+  > td.dxbl-calendar-selected-item,
+.dxbl-calendar
+  .dxbl-calendar-content
+  .dxbl-calendar-decade-row
+  > td.dxbl-calendar-selected-item,
+.dxbl-calendar
+  .dxbl-calendar-content
+  .dxbl-calendar-year-row
+  > td.dxbl-calendar-selected-item {
+  gap: var(--spacing-4x);
+
+  opacity: 1;
+
+  border-radius: var(--radius-4x);
+
+  padding: var(--spacing-4x) var(--spacing-6x);
+
+  background: var(--cmp-calendar-dx-month-year-selected-bg);
+}
+
+.dxbl-calendar:not(.dxbl-disabled):not(:disabled)
+  .dxbl-calendar-century-row
+  > td:hover,
+.dxbl-calendar:not(.dxbl-disabled):not(:disabled)
+  .dxbl-calendar-decade-row
+  > td:hover,
+.dxbl-calendar:not(.dxbl-disabled):not(:disabled)
+  .dxbl-calendar-week-row
+  > td:hover,
+.dxbl-calendar:not(.dxbl-disabled):not(:disabled)
+  .dxbl-calendar-year-row
+  > td:hover {
+  color: var(--color-surface-on-reverse-surface);
+}
+
+.dxbl-calendar-cell {
+  font-weight: var(--font-weight-regular); /* Regular */
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+
+  line-height: var(--cmp-calendar-title-line-height); /* 150% */
+  letter-spacing: var(--typo-letter-spacing-tight); /* -2% */
+
+  text-align: center;
+
+  color: var(--cmp-calendar-dx-day-color);
+}
+
+.dxbl-calendar:not(.dxbl-disabled):not(:disabled) .dxbl-calendar-century-row>td:hover, .dxbl-calendar:not(.dxbl-disabled):not(:disabled) .dxbl-calendar-decade-row>td:hover, .dxbl-calendar:not(.dxbl-disabled):not(:disabled) .dxbl-calendar-week-row>td:hover, .dxbl-calendar:not(.dxbl-disabled):not(:disabled) .dxbl-calendar-year-row>td:hover{
+  color: var(--dxbl-calendar-item-hover-bg);
+}
+
+/* Multi-year view: tăng chiều cao và trả lại layout table-cell để không vỡ/chồng chữ */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"]):not([view="1"]):not([view="2"])
+  > table
+  > tbody
+  > tr {
+  height: calc(var(--cmp-calendar-dx-row-bar-height) + var(--spacing-4x));
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"]):not([view="1"]):not([view="2"])
+  :is(
+    .dxbl-calendar-century-row,
+    .dxbl-calendar-decade-row,
+    .dxbl-calendar-year-row,
+    .dxbs-calendar-century-row,
+    .dxbs-calendar-decade-row,
+    .dxbs-calendar-year-row
+  )
+  > td {
+  display: table-cell;
+  height: calc(var(--cmp-calendar-dx-row-bar-height) + var(--spacing-4x));
+  min-height: calc(var(--cmp-calendar-dx-row-bar-height) + var(--spacing-4x));
+  vertical-align: middle;
+  padding-top: var(--spacing-2x);
+  padding-bottom: var(--spacing-2x);
+  line-height: 150%;
+}
+
+/* Month view design: 3-column text grid + selected pill */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content)[view="1"]
+  :is(.dxbl-calendar-year-row, .dxbs-calendar-year-row)
+  > td {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--cmp-calendar-dx-row-bar-height);
+  min-height: var(--cmp-calendar-dx-row-bar-height);
+  padding: 0 var(--spacing-6x);
+  border: 0;
+  border-radius: var(--cmp-calendar-dx-month-year-radius);
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: var(--cmp-calendar-title-font-family);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+  line-height: 150%;
+  letter-spacing: var(--typo-letter-spacing-tight);
+  text-align: center;
+  vertical-align: middle;
+  color: var(--cmp-calendar-dx-day-color) !important;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar):not(.dxbl-disabled):not(:disabled)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content)[view="1"]
+  :is(.dxbl-calendar-year-row, .dxbs-calendar-year-row)
+  > td:hover:not(.dxbl-calendar-selected-item):not(.dxbl-calendar-disabled-item) {
+  background: transparent !important;
+  color: var(--cmp-calendar-dx-day-color) !important;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content)[view="1"]
+  :is(.dxbl-calendar-year-row, .dxbs-calendar-year-row)
+  > td.dxbl-calendar-selected-item {
+  background: var(--cmp-calendar-dx-month-year-selected-bg) !important;
+  border-radius: var(--cmp-calendar-dx-month-year-radius) !important;
+  color: var(--color-surface) !important;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content)[view="1"]
+  :is(.dxbl-calendar-year-row, .dxbs-calendar-year-row)
+  > td.dxbl-calendar-selected-item
+  :is(a, button, span) {
+  color: inherit !important;
+}
+
+/* Year and multi-year tabs (view != 0): same design as month tab */
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  :is(
+    .dxbl-calendar-century-row,
+    .dxbl-calendar-decade-row,
+    .dxbl-calendar-year-row,
+    .dxbs-calendar-century-row,
+    .dxbs-calendar-decade-row,
+    .dxbs-calendar-year-row
+  )
+  > td {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--cmp-calendar-dx-row-bar-height);
+  min-height: var(--cmp-calendar-dx-row-bar-height);
+  padding: 0 var(--spacing-6x);
+  border-radius: var(--cmp-calendar-dx-month-year-radius);
+  border: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--cmp-calendar-dx-day-color) !important;
+  font-family: var(--cmp-calendar-title-font-family);
+  font-size: var(--cmp-calendar-dx-cell-font-size);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  line-height: 150%;
+  letter-spacing: var(--typo-letter-spacing-tight);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  > table
+  > tbody
+  > tr {
+  height: var(--cmp-calendar-dx-row-bar-height);
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  :is(
+    .dxbl-calendar-century-row,
+    .dxbl-calendar-decade-row,
+    .dxbl-calendar-year-row,
+    .dxbs-calendar-century-row,
+    .dxbs-calendar-decade-row,
+    .dxbs-calendar-year-row
+  )
+  > td
+  :is(a, button, span) {
+  color: inherit !important;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar):not(.dxbl-disabled):not(:disabled)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  :is(
+    .dxbl-calendar-century-row,
+    .dxbl-calendar-decade-row,
+    .dxbl-calendar-year-row,
+    .dxbs-calendar-century-row,
+    .dxbs-calendar-decade-row,
+    .dxbs-calendar-year-row
+  )
+  > td:hover:not(.dxbl-calendar-selected-item):not(.dxbl-calendar-disabled-item) {
+  background-color: var(--cmp-calendar-cell-bg-hover) !important;
+  color: var(--cmp-calendar-dx-day-color) !important;
+}
+
+.dx-calendar--devexpress
+  :is(.dxbl-calendar, .dxbs-calendar)
+  :is(.dxbl-calendar-content, .dxbs-calendar-content):not([view="0"])
+  :is(
+    .dxbl-calendar-century-row,
+    .dxbl-calendar-decade-row,
+    .dxbl-calendar-year-row,
+    .dxbs-calendar-century-row,
+    .dxbs-calendar-decade-row,
+    .dxbs-calendar-year-row
+  )
+  > td.dxbl-calendar-selected-item {
+  background: var(--cmp-calendar-dx-month-year-selected-bg) !important;
+  border-radius: var(--cmp-calendar-dx-month-year-radius) !important;
+  color: var(--color-surface) !important;
+}
+
+
+.dxbl-calendar:not(.dxbl-disabled):not(:disabled) .dxbl-calendar-century-row>td:hover, .dxbl-calendar:not(.dxbl-disabled):not(:disabled) .dxbl-calendar-decade-row>td:hover, .dxbl-calendar:not(.dxbl-disabled):not(:disabled) .dxbl-calendar-week-row>td:hover, .dxbl-calendar:not(.dxbl-disabled):not(:disabled) .dxbl-calendar-year-row>td:hover{
+  color: var(--dxbl-calendar-item-hover-bg);
+}

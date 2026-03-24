@@ -1,0 +1,74 @@
+@namespace BDBq.Client.Components
+
+@* Bọc Blazorise Tooltip; style .tooltip qua dx-tooltip.css + --cmp-tooltip-* (legacy --tooltip-*). *@
+<Tooltip Text="@Text"
+         Placement="@Placement"
+         Multiline="@Multiline"
+         Inline="@Inline"
+         ShowDelay="@ShowDelay"
+         HideDelay="@HideDelay"
+         Trigger="@Trigger"
+         ShowArrow="@ShowArrow"
+         ZIndex="@ZIndex"
+         Fade="@Fade"
+         FadeDuration="@FadeDuration"
+         Interactive="@Interactive"
+         AlwaysActive="@AlwaysActive"
+         TriggerTargetId="@TriggerTargetId"
+         AppendTo="@AppendTo"
+         Class="@ComputedClass"
+         @attributes="AdditionalAttributes">
+    @ChildContent
+</Tooltip>
+
+@code {
+    /// <summary>Nội dung tooltip (HTML được phép nếu chuỗi tin cậy — xem tài liệu Blazorise).</summary>
+    [Parameter] public string Text { get; set; } = string.Empty;
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    [Parameter] public TooltipPlacement Placement { get; set; } = TooltipPlacement.Top;
+
+    [Parameter] public bool Multiline { get; set; }
+
+    [Parameter] public bool Inline { get; set; }
+
+    [Parameter] public int? ShowDelay { get; set; }
+
+    [Parameter] public int? HideDelay { get; set; }
+
+    [Parameter] public TooltipTrigger Trigger { get; set; }
+
+    [Parameter] public bool ShowArrow { get; set; } = true;
+
+    [Parameter] public int? ZIndex { get; set; }
+
+    [Parameter] public bool Fade { get; set; }
+
+    [Parameter] public int FadeDuration { get; set; } = 300;
+
+    [Parameter] public bool Interactive { get; set; }
+
+    [Parameter] public bool AlwaysActive { get; set; }
+
+    [Parameter] public string? TriggerTargetId { get; set; }
+
+    [Parameter] public string? AppendTo { get; set; }
+
+    /// <summary>Thêm class trên host Blazorise (ví dụ margin/spacing).</summary>
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string ComputedClass
+    {
+        get
+        {
+            var host = "dx-tooltip-host";
+            return string.IsNullOrWhiteSpace(AdditionalCssClass)
+                ? host
+                : $"{host} {AdditionalCssClass}".Trim();
+        }
+    }
+}

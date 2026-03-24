@@ -1,0 +1,12 @@
+/** dx-links-bootstrap.css — scope trong .dx-links-bootstrap-scope để tránh đè component khác */
+.dx-links-bootstrap-scope a,
+.dx-links-bootstrap-scope .btn-link {
+    color: var(--link-color);
+}
+
+.dx-links-bootstrap-scope .btn-primary {
+    color: var(--btn-bootstrap-primary-fg);
+    background-color: var(--btn-bootstrap-primary-bg);
+    border-color: var(--btn-bootstrap-primary-border);
+}
+

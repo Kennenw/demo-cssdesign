@@ -1,0 +1,160 @@
+/** dx-progress-bar-goal.css — tokens --cmp-progress-goal-* trong app.tokens.css */
+/* DxProgressBarGoal — Figma khung 356×48; radius-12x + outline-2; thanh pill + marker start/end */
+.dx-progress-bar-goal {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--cmp-progress-goal-outer-max-width);
+    padding: var(--cmp-progress-goal-outer-padding);
+    gap: var(--cmp-progress-goal-outer-gap);
+    border-radius: var(--radius-12x);
+    border: var(--border-width-hairline) solid var(--color-outline-2);
+    background-color: var(--cmp-progress-goal-outer-bg);
+}
+
+.dx-progress-bar-goal--bare {
+    padding: 0;
+    gap: 0;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    max-width: none;
+}
+
+.dx-progress-bar-goal__row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--cmp-progress-goal-row-gap);
+    width: 100%;
+    min-width: 0;
+    min-height: var(--cmp-progress-goal-bar-height);
+}
+
+.dx-progress-bar-goal__marker {
+    box-sizing: border-box;
+    width: var(--cmp-progress-goal-marker-size);
+    height: var(--cmp-progress-goal-marker-size);
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dx-progress-bar-goal__marker--start {
+    border-radius: var(--radius-circle);
+    background-color: var(--cmp-progress-goal-marker-start-halo-bg);
+}
+
+.dx-progress-bar-goal__marker--end {
+    border-radius: var(--radius-circle);
+    background-color: var(--cmp-progress-goal-marker-end-halo-bg);
+}
+
+.dx-progress-bar-goal__marker-core {
+    width: var(--cmp-progress-goal-marker-core-size);
+    height: var(--cmp-progress-goal-marker-core-size);
+    border-radius: var(--radius-circle);
+    flex-shrink: 0;
+}
+
+.dx-progress-bar-goal__marker--start .dx-progress-bar-goal__marker-core {
+    background-color: var(--cmp-progress-goal-marker-start-core-bg);
+}
+
+.dx-progress-bar-goal__marker--end .dx-progress-bar-goal__marker-core {
+    background-color: var(--cmp-progress-goal-marker-end-core-bg);
+}
+
+.dx-progress-bar-goal__track {
+    position: relative;
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-width: 0;
+    height: var(--cmp-progress-goal-bar-height);
+    border-radius: var(--radius-pill-full);
+    background-color: var(--cmp-progress-goal-track-bg);
+    border: var(--border-width-hairline) solid var(--cmp-progress-goal-track-border-color);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Indicator = vùng fill kem; chữ căn giữa (phần còn lại sau chấm đầu) */
+.dx-progress-bar-goal__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    max-width: 100%;
+    background-color: var(--cmp-progress-goal-fill-bg);
+    border-radius: inherit;
+    transition: var(--cmp-progress-goal-fill-transition);
+    z-index: var(--cmp-progress-goal-z-fill);
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: stretch;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.dx-progress-bar-goal__indicator {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+    padding: 0 0 0 var(--cmp-progress-goal-indicator-padding-x);
+    box-sizing: border-box;
+}
+
+/* Chấm đầu: vòng ngoài = chiều cao thanh (32×32), core cam */
+.dx-progress-bar-goal__fill .dx-progress-bar-goal__marker--start {
+    width: var(--cmp-progress-goal-marker-in-fill-size);
+    height: var(--cmp-progress-goal-marker-in-fill-size);
+    flex-shrink: 0;
+    align-self: center;
+    margin-left: calc(var(--cmp-progress-goal-indicator-padding-x) * -1);
+}
+
+.dx-progress-bar-goal__fill .dx-progress-bar-goal__marker--start .dx-progress-bar-goal__marker-core {
+    width: var(--cmp-progress-goal-marker-in-fill-core-size);
+    height: var(--cmp-progress-goal-marker-in-fill-core-size);
+}
+
+/* Chip — roboto/label/lg/400; căn giữa trong phần còn lại (flex:1) */
+.dx-progress-bar-goal__chip {
+    margin: 0;
+    padding: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    font-family: var(--cmp-progress-goal-chip-font-family);
+    font-size: var(--cmp-progress-goal-chip-font-size);
+    font-weight: var(--cmp-progress-goal-chip-font-weight);
+    line-height: var(--cmp-progress-goal-chip-line-height);
+    letter-spacing: var(--cmp-progress-goal-chip-letter-spacing);
+    color: var(--cmp-progress-goal-chip-color);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Marker đích — nằm trong track, mép phải pill (mẫu) */
+.dx-progress-bar-goal__track > .dx-progress-bar-goal__marker--end {
+    position: absolute;
+    right: var(--cmp-progress-goal-bar-end-marker-inset);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: var(--cmp-progress-goal-z-marker-end);
+    pointer-events: none;
+}
+

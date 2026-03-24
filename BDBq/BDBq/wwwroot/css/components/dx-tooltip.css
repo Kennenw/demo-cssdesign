@@ -1,0 +1,186 @@
+/**
+ * DxTooltip — token: --cmp-tooltip-* (legacy --tooltip-* trong app.tokens.css).
+ * Nền/chữ: --cmp-tooltip-bg / --cmp-tooltip-color. Mũi tên 12×4 (BS 5.3 + Popper).
+ */
+.tooltip {
+  --bs-tooltip-zindex: var(--cmp-tooltip-z-index);
+  --bs-tooltip-max-width: var(--cmp-tooltip-max-width);
+  --bs-tooltip-padding-x: var(--cmp-tooltip-padding-inline);
+  --bs-tooltip-padding-y: var(--cmp-tooltip-padding-block);
+  --bs-tooltip-margin: var(--cmp-tooltip-margin);
+  --bs-tooltip-font-size: var(--cmp-tooltip-font-size);
+  /* Force exact colors from tokens (avoid Bootstrap defaults) */
+  --bs-tooltip-color: var(--cmp-tooltip-color) !important;
+  --bs-tooltip-bg: var(--cmp-tooltip-bg) !important;
+  --bs-tooltip-border-radius: var(--cmp-tooltip-border-radius);
+  --bs-tooltip-opacity: var(--cmp-tooltip-opacity) !important;
+  --bs-tooltip-arrow-width: var(--cmp-tooltip-arrow-width);
+  --bs-tooltip-arrow-height: var(--cmp-tooltip-arrow-height);
+}
+
+.tooltip[data-type="dx-tooltip"] .tooltip-inner {
+  background-color: var(--cmp-tooltip-bg) !important;
+  color: var(--cmp-tooltip-color) !important;
+}
+
+/* BS đặt text-align: start — giữ layout Popper ổn định */
+.tooltip {
+  font-family: var(--typo-font-family-roboto);
+  text-align: start;
+}
+
+.tooltip.show {
+  opacity: var(--cmp-tooltip-opacity) !important;
+}
+
+.tooltip .tooltip-inner {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  row-gap: var(--cmp-tooltip-row-gap);
+  column-gap: var(--cmp-tooltip-content-gap);
+  min-width: var(--cmp-tooltip-min-width);
+  min-height: var(--cmp-tooltip-min-height);
+  max-width: var(--cmp-tooltip-max-width);
+  width: max-content;
+  padding: var(--cmp-tooltip-padding-block) var(--cmp-tooltip-padding-inline);
+  font-family: var(--typo-font-family-roboto);
+  font-weight: var(--cmp-tooltip-font-weight);
+  font-size: var(--cmp-tooltip-font-size);
+  line-height: var(--cmp-tooltip-line-height);
+  letter-spacing: var(--cmp-tooltip-letter-spacing);
+  text-align: var(--cmp-tooltip-text-align);
+  color: var(--cmp-tooltip-color) !important;
+  background-color: var(--cmp-tooltip-bg) !important;
+  border-radius: var(--cmp-tooltip-border-radius);
+  box-shadow: var(--cmp-tooltip-box-shadow);
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* Khối mũi tên — kích thước theo biến BS */
+.tooltip .tooltip-arrow {
+  display: block;
+  width: var(--bs-tooltip-arrow-width);
+  height: var(--bs-tooltip-arrow-height);
+}
+
+.tooltip .tooltip-arrow::before {
+  position: absolute;
+  content: "";
+  border-style: solid;
+  border-color: transparent;
+}
+
+/* —— Trên: thân phía trên neo, mũi tên dưới cạnh giữa, chỉa xuống —— */
+.tooltip.bs-tooltip-top .tooltip-arrow,
+.tooltip.bs-tooltip-auto[data-popper-placement^="top"] .tooltip-arrow,
+.tooltip[data-popper-placement^="top"] .tooltip-arrow {
+  bottom: calc(-1 * var(--bs-tooltip-arrow-height));
+}
+
+.tooltip.bs-tooltip-top .tooltip-arrow::before,
+.tooltip.bs-tooltip-auto[data-popper-placement^="top"] .tooltip-arrow::before,
+.tooltip[data-popper-placement^="top"] .tooltip-arrow::before {
+  top: var(--cmp-tooltip-arrow-edge-nudge);
+  border-width: var(--bs-tooltip-arrow-height)
+    calc(var(--bs-tooltip-arrow-width) * 0.5) 0;
+  border-top-color: var(--cmp-tooltip-bg) !important;
+}
+
+/* —— Phải (End): thân bên phải neo, mũi tên cạnh trái giữa, chỉa trái —— */
+.tooltip.bs-tooltip-end .tooltip-arrow,
+.tooltip.bs-tooltip-auto[data-popper-placement^="right"] .tooltip-arrow,
+.tooltip[data-popper-placement^="right"] .tooltip-arrow {
+  left: calc(-1 * var(--bs-tooltip-arrow-height));
+  width: var(--bs-tooltip-arrow-height);
+  height: var(--bs-tooltip-arrow-width);
+}
+
+.tooltip.bs-tooltip-end .tooltip-arrow::before,
+.tooltip.bs-tooltip-auto[data-popper-placement^="right"] .tooltip-arrow::before,
+.tooltip[data-popper-placement^="right"] .tooltip-arrow::before {
+  right: var(--cmp-tooltip-arrow-edge-nudge);
+  border-width: calc(var(--bs-tooltip-arrow-width) * 0.5)
+    var(--bs-tooltip-arrow-height) calc(var(--bs-tooltip-arrow-width) * 0.5) 0;
+  border-right-color: var(--cmp-tooltip-bg) !important;
+}
+
+/* —— Dưới: thân dưới neo, mũi tên trên cạnh giữa, chỉa lên —— */
+.tooltip.bs-tooltip-bottom .tooltip-arrow,
+.tooltip.bs-tooltip-auto[data-popper-placement^="bottom"] .tooltip-arrow,
+.tooltip[data-popper-placement^="bottom"] .tooltip-arrow {
+  top: calc(-1 * var(--bs-tooltip-arrow-height));
+}
+
+.tooltip.bs-tooltip-bottom .tooltip-arrow::before,
+.tooltip.bs-tooltip-auto[data-popper-placement^="bottom"]
+  .tooltip-arrow::before,
+.tooltip[data-popper-placement^="bottom"] .tooltip-arrow::before {
+  bottom: var(--cmp-tooltip-arrow-edge-nudge);
+  border-width: 0 calc(var(--bs-tooltip-arrow-width) * 0.5)
+    var(--bs-tooltip-arrow-height);
+  border-bottom-color: var(--cmp-tooltip-bg) !important;
+}
+
+/* —— Trái (Start): thân bên trái neo, mũi tên cạnh phải giữa, chỉa phải —— */
+.tooltip.bs-tooltip-start .tooltip-arrow,
+.tooltip.bs-tooltip-auto[data-popper-placement^="left"] .tooltip-arrow,
+.tooltip[data-popper-placement^="left"] .tooltip-arrow {
+  right: calc(-1 * var(--bs-tooltip-arrow-height));
+  width: var(--bs-tooltip-arrow-height);
+  height: var(--bs-tooltip-arrow-width);
+}
+
+.tooltip.bs-tooltip-start .tooltip-arrow::before,
+.tooltip.bs-tooltip-auto[data-popper-placement^="left"] .tooltip-arrow::before,
+.tooltip[data-popper-placement^="left"] .tooltip-arrow::before {
+  left: var(--cmp-tooltip-arrow-edge-nudge);
+  border-width: calc(var(--bs-tooltip-arrow-width) * 0.5) 0
+    calc(var(--bs-tooltip-arrow-width) * 0.5) var(--bs-tooltip-arrow-height);
+  border-left-color: var(--cmp-tooltip-bg) !important;
+}
+
+/* —— Demo ma trận 2×2 (so với mẫu thiết kế) —— */
+.dx-tooltip-demo-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, var(--cmp-tooltip-demo-matrix-cell-min-height));
+  gap: var(--cmp-tooltip-demo-matrix-gap);
+  max-width: var(--cmp-tooltip-demo-matrix-max-width);
+  margin-inline: auto;
+  padding: var(--cmp-tooltip-demo-matrix-pad);
+}
+
+.dx-tooltip-demo-matrix__cell {
+  display: flex;
+  min-height: var(--cmp-tooltip-demo-matrix-cell-min-height);
+}
+
+.dx-tooltip-demo-matrix__cell--top {
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: var(--cmp-tooltip-demo-matrix-anchor-inset);
+}
+
+.dx-tooltip-demo-matrix__cell--right {
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: var(--cmp-tooltip-demo-matrix-anchor-inset);
+}
+
+.dx-tooltip-demo-matrix__cell--bottom {
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: var(--cmp-tooltip-demo-matrix-anchor-inset);
+}
+
+.dx-tooltip-demo-matrix__cell--left {
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--cmp-tooltip-demo-matrix-anchor-inset);
+}

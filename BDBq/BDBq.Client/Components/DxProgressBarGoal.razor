@@ -1,0 +1,66 @@
+@namespace BDBq.Client.Components
+@using System.Linq
+
+@* Progress bar goal — fill kem: chấm đầu + chữ căn giữa (phần sau chấm); tiến độ 0% vẫn min-width để chấm hiện; chấm tím trong track mép phải. *@
+<div class="@RootClass" style="@CustomVarsStyle">
+    <div class="dx-progress-bar-goal__row">
+        <div class="dx-progress-bar-goal__track">
+            <div class="dx-progress-bar-goal__fill" style="@FillWidthStyle">
+                <div class="dx-progress-bar-goal__indicator">
+                    <div class="dx-progress-bar-goal__marker dx-progress-bar-goal__marker--start" aria-hidden="true">
+                        <span class="dx-progress-bar-goal__marker-core"></span>
+                    </div>
+                    <span class="dx-progress-bar-goal__chip">@Label</span>
+                </div>
+            </div>
+            <div class="dx-progress-bar-goal__marker dx-progress-bar-goal__marker--end" aria-hidden="true">
+                <span class="dx-progress-bar-goal__marker-core"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>Tiến độ (0–<see cref="Max"/>).</summary>
+    [Parameter] public double Value { get; set; }
+
+    [Parameter] public double Max { get; set; } = 100;
+
+    /// <summary>Chữ trong Indicator — căn giữa phần còn lại sau chấm đầu.</summary>
+    [Parameter] public string Label { get; set; } = "Text";
+
+    /// <summary>
+    /// Gỡ khung ngoài (border/padding Figma) — chỉ còn track (dùng nhúng chỗ khác).
+    /// </summary>
+    [Parameter] public bool BareFrame { get; set; }
+
+    /// <summary>Rộng tối đa khung (mặc định token 356px). Ví dụ <c>100%</c>.</summary>
+    [Parameter] public string? OuterMaxWidth { get; set; }
+
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    private string RootClass =>
+        string.Join(" ",
+            new[]
+            {
+                "dx-progress-bar-goal",
+                BareFrame ? "dx-progress-bar-goal--bare" : null,
+                AdditionalCssClass
+            }.Where(static s => !string.IsNullOrWhiteSpace(s)));
+
+    private string? CustomVarsStyle =>
+        string.IsNullOrWhiteSpace(OuterMaxWidth) ? null : $"--cmp-progress-goal-outer-max-width:{OuterMaxWidth};";
+
+    private string FillWidthStyle
+    {
+        get
+        {
+            var pct = Max <= 0 ? 0 : Math.Clamp(Value / Max * 100.0, 0, 100);
+            var w = pct.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+            // Chưa có tiến độ: min-width theo token cmp (alias --progress-goal-fill-min-when-empty)
+            if (pct <= 0)
+                return $"width:{w}%;min-width:var(--cmp-progress-goal-fill-min-when-empty);";
+            return $"width:{w}%;";
+        }
+    }
+}

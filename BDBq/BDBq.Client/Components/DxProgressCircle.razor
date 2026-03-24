@@ -1,0 +1,236 @@
+@namespace BDBq.Client.Components
+@using System.Linq
+
+@*
+  Progress circle (Figma ảnh 2 — biến thể vòng; trong KPI ảnh 1 là cột trái).
+  MudProgressCircular + (tuỳ size) DxProgressInfo hoặc layout sm.
+  Md: 44×44 + info; chữ % — roboto/body/sm/700 (12px, lh 150%).
+  MdIcon: 44×44 + info; icon giữa khung 16×16 (mặc định chấm tròn đồng màu cung), stroke 4px.
+  Lg: 64×64 + info; chữ % — roboto/body/lg/700 (16px, lh 150%, khung ~30×24).
+  Xl: 90×90 + info; chữ % — roboto/heading/sm/700 (20px, lh 150%, khung ~37×30); stroke 8px.
+  Sm (3 mẫu): % trái + vòng 24px; chip 30×14; chỉ vòng 24×24.
+
+  Tham số: CircleSize / CircleTheme / AsideCaption / ProgressCurrent / ProgressMax — phân biệt với DxProgressLine (Line*).
+*@
+<div class="@RootClass" style="@WidthStyle">
+    @if (IsMdLgOrXlSize)
+    {
+        <div class="dx-progress-circle__ring">
+            <MudProgressCircular Class="dx-progress-circle__circular"
+                                 Value="@CirclePercent"
+                                 Min="0"
+                                 Max="100"
+                                 Color="@CircleMudColor"
+                                 Size="@MudCircularSize"
+                                 StrokeWidth="@MdLgXlStrokeWidth"
+                                 Rounded="true"
+                                 Indeterminate="@Indeterminate">
+                @if (CircleSize == ProgressCircleSize.MdIcon)
+                {
+                    <div class="dx-progress-circle__center-icon">
+                        @if (CenterIconContent is not null)
+                        {
+                            @CenterIconContent
+                        }
+                        else
+                        {
+                            <span class="dx-progress-circle__icon-dot" aria-hidden="true"></span>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="dx-progress-circle__percent">@PercentText</div>
+                }
+            </MudProgressCircular>
+        </div>
+        @if (ShowAside)
+        {
+            <div class="dx-progress-circle__aside">
+                <DxProgressInfo Caption="@AsideCaption"
+                                ProgressCurrent="@ProgressCurrent"
+                                ProgressMax="@DisplayMax"
+                                AlignAside="true"
+                                UseDecimal="@UseDecimal"
+                                DecimalPlaces="@DecimalPlaces"
+                                AdditionalCssClass="dx-progress-circle__info" />
+            </div>
+        }
+    }
+    else if (CircleSize == ProgressCircleSize.SmPercentOutside)
+    {
+        <div class="dx-progress-circle__sm-row">
+            <span class="dx-progress-circle__percent-outside">@PercentText</span>
+            <div class="dx-progress-circle__ring">
+                <MudProgressCircular Class="dx-progress-circle__circular"
+                                     Value="@CirclePercent"
+                                     Min="0"
+                                     Max="100"
+                                     Color="@CircleMudColor"
+                                     Size="MudBlazor.Size.Small"
+                                     StrokeWidth="@SmStrokeWidth"
+                                     Rounded="true"
+                                     Indeterminate="@Indeterminate" />
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="dx-progress-circle__ring">
+            <MudProgressCircular Class="dx-progress-circle__circular"
+                                 Value="@CirclePercent"
+                                 Min="0"
+                                 Max="100"
+                                 Color="@CircleMudColor"
+                                 Size="MudBlazor.Size.Small"
+                                 StrokeWidth="@SmStrokeWidth"
+                                 Rounded="true"
+                                 Indeterminate="@Indeterminate">
+                @if (CircleSize == ProgressCircleSize.SmPercentChip)
+                {
+                    <div class="dx-progress-circle__percent dx-progress-circle__percent--chip">@PercentText</div>
+                }
+            </MudProgressCircular>
+        </div>
+    }
+</div>
+
+@code {
+    /// <summary>Theme màu vòng (mockup: xám / đỏ / cam / teal / primary).</summary>
+    public enum ProgressCircleTheme
+    {
+        Neutral,
+        Danger,
+        Warning,
+        Success,
+        Primary
+    }
+
+    /// <summary>
+    /// <see cref="Md"/>: 44×44 + DxProgressInfo (mặc định); chữ % giữa vòng.
+    /// <see cref="MdIcon"/>: 44×44 + DxProgressInfo; icon giữa khung 16×16 (Figma), tùy <see cref="CenterIconContent"/>.
+    /// <see cref="Lg"/>: 64×64 + DxProgressInfo; chữ % roboto/body/lg/700.
+    /// <see cref="Xl"/>: 90×90 + DxProgressInfo; chữ % roboto/heading/sm/700.
+    /// Sm — 3 mẫu: <see cref="SmPercentOutside"/>, <see cref="SmPercentChip"/>, <see cref="SmRingOnly"/>.
+    /// </summary>
+    public enum ProgressCircleSize
+    {
+        Md,
+        MdIcon,
+        Lg,
+        Xl,
+        SmPercentOutside,
+        SmPercentChip,
+        SmRingOnly
+    }
+
+    [Parameter] public ProgressCircleTheme CircleTheme { get; set; } = ProgressCircleTheme.Neutral;
+
+    [Parameter] public ProgressCircleSize CircleSize { get; set; } = ProgressCircleSize.Md;
+
+    /// <summary>
+    /// Hiển thị cột <c>.dx-progress-circle__aside</c> (DxProgressInfo) cạnh vòng.
+    /// Dùng cho Progress circle KPI (ảnh 1 cột trái). Progress circle (ảnh 2) thường tắt.
+    /// </summary>
+    [Parameter] public bool ShowAside { get; set; }
+
+    /// <summary>Nhãn cột phải (DxProgressInfo) khi layout Md/Lg/Xl/MdIcon.</summary>
+    [Parameter] public string AsideCaption { get; set; } = "Text";
+
+    /// <summary>Giá trị tử (hiển thị trong info và tính % vòng).</summary>
+    [Parameter] public double ProgressCurrent { get; set; }
+
+    /// <summary>Mẫu (mặc định 100). ≤ 0 được coi là 100.</summary>
+    [Parameter] public double ProgressMax { get; set; } = 100;
+
+    [Parameter] public bool Indeterminate { get; set; }
+
+    [Parameter] public bool UseDecimal { get; set; }
+
+    [Parameter] public int DecimalPlaces { get; set; } = 1;
+
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    [Parameter] public string? Width { get; set; }
+
+    /// <summary>Icon giữa vòng khi <see cref="CircleSize"/> = <see cref="ProgressCircleSize.MdIcon"/>; null = chấm tròn 16×16 (Figma).</summary>
+    [Parameter] public RenderFragment? CenterIconContent { get; set; }
+
+    private bool IsMdLgOrXlSize =>
+        CircleSize is ProgressCircleSize.Md or ProgressCircleSize.MdIcon or ProgressCircleSize.Lg or ProgressCircleSize.Xl;
+
+    private MudBlazor.Size MudCircularSize =>
+        CircleSize is ProgressCircleSize.Lg or ProgressCircleSize.Xl ? MudBlazor.Size.Large : MudBlazor.Size.Medium;
+
+    private int MdLgXlStrokeWidth => CircleSize switch
+    {
+        ProgressCircleSize.Xl => 8,
+        ProgressCircleSize.Lg => 6,
+        ProgressCircleSize.MdIcon => 4,
+        _ => 4
+    };
+
+    private int SmStrokeWidth => 3;
+
+    private string RootClass =>
+        string.Join(" ",
+            new string?[]
+            {
+                "dx-progress-circle",
+                ShowAside ? "dx-progress-circle--kpi" : null,
+                "dx-progress-kpi--circle",
+                SizeModifierClass,
+                ThemeClass,
+                AdditionalCssClass
+            }.Where(static s => !string.IsNullOrWhiteSpace(s)));
+
+    private string SizeModifierClass => CircleSize switch
+    {
+        ProgressCircleSize.MdIcon => "dx-progress-circle--size-md dx-progress-circle--md-icon",
+        ProgressCircleSize.Lg => "dx-progress-circle--size-lg",
+        ProgressCircleSize.Xl => "dx-progress-circle--size-xl",
+        ProgressCircleSize.SmPercentOutside => "dx-progress-circle--size-sm dx-progress-circle--sm-outside",
+        ProgressCircleSize.SmPercentChip => "dx-progress-circle--size-sm dx-progress-circle--sm-chip",
+        ProgressCircleSize.SmRingOnly => "dx-progress-circle--size-sm dx-progress-circle--sm-ring-only",
+        _ => "dx-progress-circle--size-md"
+    };
+
+    private string ThemeClass => CircleTheme switch
+    {
+        ProgressCircleTheme.Danger => "dx-progress-circle--theme-danger",
+        ProgressCircleTheme.Warning => "dx-progress-circle--theme-warning",
+        ProgressCircleTheme.Success => "dx-progress-circle--theme-success",
+        ProgressCircleTheme.Primary => "dx-progress-circle--theme-primary",
+        _ => "dx-progress-circle--theme-neutral"
+    };
+
+    private string? WidthStyle =>
+        string.IsNullOrWhiteSpace(Width) ? null : $"width:{Width};";
+
+    private double DisplayMax => ProgressMax <= 0 ? 100 : ProgressMax;
+
+    private double CirclePercent
+    {
+        get
+        {
+            if (Indeterminate)
+                return 0;
+            var m = DisplayMax;
+            if (m <= 0)
+                return 0;
+            return Math.Clamp(ProgressCurrent / m * 100.0, 0, 100);
+        }
+    }
+
+    private string PercentText => $"{(int)Math.Round(CirclePercent)}%";
+
+    private MudBlazor.Color CircleMudColor =>
+        CircleTheme switch
+        {
+            ProgressCircleTheme.Danger => MudBlazor.Color.Error,
+            ProgressCircleTheme.Warning => MudBlazor.Color.Warning,
+            ProgressCircleTheme.Success => MudBlazor.Color.Success,
+            ProgressCircleTheme.Primary => MudBlazor.Color.Primary,
+            _ => MudBlazor.Color.Default
+        };
+}

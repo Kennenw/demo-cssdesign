@@ -1,0 +1,133 @@
+@namespace BDBq.Client.Components
+
+@if (Variant == MediaVariant.AddMore)
+{
+    <div class="@($"{RootClass} dx-button-media--add-more {AdditionalCssClass}".Trim())"
+         role="group"
+         aria-label="@AddAriaLabel">
+        <span class="dx-button-media__add-stack">
+            <DxPrimaryButton IconOnly="true"
+                             Shape="DxPrimaryButton.ButtonShape.RoundedFull"
+                             Size="DxPrimaryButton.ButtonSize.Md"
+                             Color="DxPrimaryButton.ButtonColor.Ghost"
+                             OnClick="OnAddClick"
+                             AdditionalCssClass="dx-button-media__add-icon-btn">
+                <LeftIcon>
+                    @if (AddIcon is not null)
+                    {
+                        @AddIcon
+                    }
+                    else
+                    {
+                        <i class="fa-solid fa-circle" aria-hidden="true"></i>
+                    }
+                </LeftIcon>
+            </DxPrimaryButton>
+            <button type="button"
+                    class="dx-button-media__add-label-trigger"
+                    @onclick="@OnAddClick">
+                @AddLabel
+            </button>
+        </span>
+    </div>
+}
+else
+{
+    <div class="@($"{RootClass} dx-button-media--preview {AdditionalCssClass}".Trim())" role="group" aria-label="@PreviewAriaLabel">
+        <div class="dx-button-media__frame">
+            @if (!string.IsNullOrWhiteSpace(ImageUrl))
+            {
+                <img class="dx-button-media__thumb" src="@ImageUrl" alt="@ImageAlt" loading="lazy" />
+            }
+            else
+            {
+                <div class="dx-button-media__thumb-placeholder" aria-hidden="true"></div>
+            }
+
+            @if (Variant == MediaVariant.Video)
+            {
+                <div class="dx-button-media__play" title="@PlayAriaLabel">
+                    <DxPrimaryButton IconOnly="true"
+                                     Size="DxPrimaryButton.ButtonSize.Md"
+                                     Color="DxPrimaryButton.ButtonColor.Primary"
+                                     Shape="DxPrimaryButton.ButtonShape.RoundedFull"
+                                     AdditionalCssClass="dx-button-media__play-btn"
+                                     OnClick="OnPlayClick">
+                        <LeftIcon><span class="fa fa-play" aria-hidden="true"></span></LeftIcon>
+                    </DxPrimaryButton>
+                </div>
+            }
+
+            <div class="dx-button-media__action" title="@MenuAriaLabel">
+                <DxPrimaryButton IconOnly="true"
+                                 Size="DxPrimaryButton.ButtonSize.Sm"
+                                 Color="DxPrimaryButton.ButtonColor.Secondary"
+                                 OnClick="OnMenuClick">
+                    <LeftIcon><span class="fa fa-ellipsis-h" aria-hidden="true"></span></LeftIcon>
+                </DxPrimaryButton>
+            </div>
+
+            <div class="dx-button-media__info">
+                @if (InfoContent is not null)
+                {
+                    @InfoContent
+                }
+                else if (Variant == MediaVariant.Video)
+                {
+                    <DxBadge Color="DxBadge.BadgeColor.Gray"
+                             Size="DxBadge.BadgeSize.Md"
+                             AdditionalCssClass="dx-button-media__badge-video">@InfoLabel</DxBadge>
+                }
+                else
+                {
+                    <DxBadge Color="DxBadge.BadgeColor.Success"
+                             IconCssClass="fa fa-check"
+                             Size="DxBadge.BadgeSize.Md"
+                             AdditionalCssClass="dx-button-media__badge-image">@InfoLabel</DxBadge>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    /// <summary>Figma 3618:6003 — add-more (icon-only tròn 72px, chấm + nhãn); image+data | video+data. Token: --cmp-button-media-add-icon-*.</summary>
+    public enum MediaVariant
+    {
+        AddMore,
+        Image,
+        Video
+    }
+
+    [Parameter] public MediaVariant Variant { get; set; } = MediaVariant.AddMore;
+
+    [Parameter] public string AddLabel { get; set; } = "Add more";
+
+    [Parameter] public string? ImageUrl { get; set; }
+
+    [Parameter] public string ImageAlt { get; set; } = "";
+
+    [Parameter] public string InfoLabel { get; set; } = "Text";
+
+    [Parameter] public RenderFragment? AddIcon { get; set; }
+
+    [Parameter] public RenderFragment? InfoContent { get; set; }
+
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    [Parameter] public string AddAriaLabel { get; set; } = "Add more";
+
+    [Parameter] public string PreviewAriaLabel { get; set; } = "Media preview";
+
+    [Parameter] public string MenuAriaLabel { get; set; } = "More options";
+
+    [Parameter] public string PlayAriaLabel { get; set; } = "Play video";
+
+    [Parameter] public EventCallback<MouseEventArgs> OnAddClick { get; set; }
+
+    [Parameter] public EventCallback<MouseEventArgs> OnMenuClick { get; set; }
+
+    [Parameter] public EventCallback<MouseEventArgs> OnPlayClick { get; set; }
+
+    private const string RootClass = "dx-button-media";
+}

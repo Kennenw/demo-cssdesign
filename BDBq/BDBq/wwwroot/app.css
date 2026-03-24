@@ -1,0 +1,22 @@
+/**
+ * Entry CSS — chỉ @import.
+ * Thứ tự: xspire-tokens (HQSOFT Design System) → app.tokens → global → component.
+ */
+@import url('css/tokens/xspire-tokens.css');
+@import url('css/tokens/app.tokens.css');
+@import url('css/global/app-base.css');
+@import url('css/components/dx-mud-progress-bar.css');
+@import url('css/components/dx-progress-info.css');
+@import url('css/components/dx-progress-circle.css');
+@import url('css/components/dx-progress-info-row.css');
+@import url('css/components/dx-progress-line.css');
+@import url('css/components/dx-progress-bar-count.css');
+@import url('css/components/dx-progress-bar-goal.css');
+@import url('css/components/dx-links-bootstrap.css');
+@import url('css/components/dx-custom-primary-button.css');
+@import url('css/components/dx-button-group-segmented.css');
+@import url('css/components/dx-button-media.css');
+@import url('css/components/dx-badge.css');
+@import url('css/components/dx-notification.css');
+@import url('css/components/dx-tooltip.css');
+@import url('css/components/dx-calendar.css');

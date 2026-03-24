@@ -1,0 +1,439 @@
+/**
+ * Button — Figma 7307:489; số liệu đồng bộ YAML (agent-tools dump): layout_TU23BT / EK232F / 5THTEF,
+ * fill_*, stroke_*, borderRadius từng variant, elevation-bottom-1.
+ * Types: primary, secondary, outline, ghost | Sizes: md, sm, xs | Shape: RoundedMedium (--radius-6x) | RoundedFull (--radius-12x).
+ */
+
+.dx-custom-primary-button {
+    box-sizing: border-box;
+    font-family: var(--cmp-button-font-family);
+    letter-spacing: var(--cmp-button-letter-spacing);
+    vertical-align: middle;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cmp-button-gap);
+    border-style: solid;
+    border-width: var(--cmp-button-border-width);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        background-color var(--motion-duration-short) var(--motion-easing-default),
+        color var(--motion-duration-short) var(--motion-easing-default),
+        border-color var(--motion-duration-short) var(--motion-easing-default),
+        box-shadow var(--motion-duration-short) var(--motion-easing-default);
+}
+
+.dx-custom-primary-button:focus-visible {
+    outline: var(--cmp-button-border-width) solid var(--cmp-button-outline-border-hover);
+    outline-offset: var(--spacing-2x);
+}
+
+/* --- Sizes (Figma: md layout_TU23BT, sm layout_EK232F, xs layout_5THTEF) --- */
+
+.dx-custom-primary-button--md {
+    padding: var(--cmp-button-padding-y-md) var(--cmp-button-padding-x-md);
+    min-height: var(--cmp-button-min-height-md);
+    border-radius: var(--radius-6x);
+}
+
+.dx-custom-primary-button--sm {
+    padding: var(--cmp-button-padding-y-sm) var(--cmp-button-padding-x-sm);
+    min-height: var(--cmp-button-min-height-sm);
+    border-radius: var(--spacing-4x);
+}
+
+.dx-custom-primary-button--xs {
+    padding: var(--cmp-button-padding-y-xs) var(--cmp-button-padding-x-xs);
+    min-height: var(--cmp-button-min-height-xs);
+    border-radius: var(--spacing-4x);
+}
+
+/* Label — YAML roboto/title/md/500 (16/500) & roboto/title/sm/500 (14/500); line box layout_HKNJL0 20px / CVFCB9 16px; màu fill theo type */
+.dx-custom-primary-button--md .dx-custom-primary-button__label {
+    letter-spacing: var(--typo-letter-spacing-tight);
+    text-align: center;
+    vertical-align: middle;
+    font-size: var(--typo-title-md-font-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--cmp-button-line-height-md);
+}
+
+.dx-custom-primary-button--sm .dx-custom-primary-button__label,
+.dx-custom-primary-button--xs .dx-custom-primary-button__label {
+    font-size: var(--typo-title-sm-font-size);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--typo-letter-spacing-tight);
+    text-align: center;
+    vertical-align: middle;
+    line-height: var(--cmp-button-line-height-sm-xs);
+}
+
+.dx-custom-primary-button--primary .dx-custom-primary-button__label {
+    color: var(--cmp-button-primary-fg);
+}
+
+.dx-custom-primary-button--primary:disabled .dx-custom-primary-button__label {
+    color: var(--cmp-button-primary-fg-disabled);
+}
+
+.dx-custom-primary-button--secondary .dx-custom-primary-button__label {
+    color: var(--cmp-button-secondary-fg-default);
+}
+
+.dx-custom-primary-button--outline .dx-custom-primary-button__label {
+    color: var(--cmp-button-outline-fg-default);
+}
+
+.dx-custom-primary-button--ghost .dx-custom-primary-button__label {
+    color: var(--cmp-button-ghost-fg-default);
+    text-decoration: none;
+}
+
+.dx-custom-primary-button--secondary:disabled .dx-custom-primary-button__label {
+    color: var(--cmp-button-secondary-fg-disabled);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--outline:hover:not(:disabled) .dx-custom-primary-button__label,
+.dx-custom-primary-button.dx-custom-primary-button--outline.dx-state-hover:not(:disabled) .dx-custom-primary-button__label {
+    color: var(--cmp-button-outline-fg-hover);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--outline:active:not(:disabled) .dx-custom-primary-button__label,
+.dx-custom-primary-button.dx-custom-primary-button--outline.dx-state-active:not(:disabled) .dx-custom-primary-button__label {
+    color: var(--cmp-button-outline-fg-pressed);
+}
+
+.dx-custom-primary-button--outline:disabled .dx-custom-primary-button__label {
+    color: var(--cmp-button-outline-fg-disabled);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--ghost:hover:not(:disabled) .dx-custom-primary-button__label,
+.dx-custom-primary-button.dx-custom-primary-button--ghost.dx-state-hover:not(:disabled) .dx-custom-primary-button__label {
+    color: var(--cmp-button-ghost-fg-hover);
+    text-decoration: none;
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--ghost:active:not(:disabled) .dx-custom-primary-button__label,
+.dx-custom-primary-button.dx-custom-primary-button--ghost.dx-state-active:not(:disabled) .dx-custom-primary-button__label {
+    color: var(--cmp-button-ghost-fg-pressed);
+    text-decoration: none;
+}
+
+.dx-custom-primary-button--ghost:disabled .dx-custom-primary-button__label {
+    color: var(--cmp-button-ghost-fg-disabled);
+    text-decoration: none;
+}
+
+/* Ghost — label đậm (mockup); đứng sau rule size md/sm nên ghi đè 500 → 700 */
+.dx-custom-primary-button--ghost .dx-custom-primary-button__label {
+    font-weight: var(--cmp-button-ghost-label-font-weight);
+    text-decoration: none;
+}
+
+/* Shape RoundedFull — radius-12x mọi size; không ghost */
+.dx-custom-primary-button--shape-full:not(.dx-custom-primary-button--ghost).dx-custom-primary-button--md,
+.dx-custom-primary-button--shape-full:not(.dx-custom-primary-button--ghost).dx-custom-primary-button--sm,
+.dx-custom-primary-button--shape-full:not(.dx-custom-primary-button--ghost).dx-custom-primary-button--xs {
+    border-radius: var(--cmp-button-radius-rounded-full);
+}
+
+/* DevExpress .dxbl-btn có thể ghi đè radius theo skin, nên khóa lại theo token size/shape */
+.dxbl-btn.dx-custom-primary-button.dx-custom-primary-button--md {
+    border-radius: var(--radius-6x) !important;
+}
+
+.dxbl-btn.dx-custom-primary-button.dx-custom-primary-button--sm,
+.dxbl-btn.dx-custom-primary-button.dx-custom-primary-button--xs {
+    border-radius: var(--spacing-4x) !important;
+}
+
+.dxbl-btn.dx-custom-primary-button.dx-custom-primary-button--ghost {
+    border-radius: var(--cmp-button-radius-ghost) !important;
+}
+
+.dxbl-btn.dx-custom-primary-button.dx-custom-primary-button--shape-full:not(.dx-custom-primary-button--ghost) {
+    border-radius: var(--cmp-button-radius-rounded-full) !important;
+}
+
+/* Icon-only — YAML frame padding = §4.2 spacing đều bốn phía; ô 44|32|24; border 0; secondary/outline dùng ring (box-shadow) */
+.dx-custom-primary-button--icon-only {
+    gap: 0;
+    border-width: 0;
+}
+
+.dx-custom-primary-button--icon-only.dx-custom-primary-button--md {
+    padding: var(--spacing-6x) var(--spacing-6x) var(--spacing-6x) var(--spacing-6x);
+    min-width: var(--cmp-button-min-height-md);
+    width: var(--cmp-button-min-height-md);
+    min-height: var(--cmp-button-min-height-md);
+    height: var(--cmp-button-min-height-md);
+}
+
+.dx-custom-primary-button--icon-only.dx-custom-primary-button--sm {
+    padding: var(--spacing-4x) var(--spacing-4x) var(--spacing-4x) var(--spacing-4x);
+    min-width: var(--cmp-button-min-height-sm);
+    width: var(--cmp-button-min-height-sm);
+    min-height: var(--cmp-button-min-height-sm);
+    height: var(--cmp-button-min-height-sm);
+}
+
+.dx-custom-primary-button--icon-only.dx-custom-primary-button--xs {
+    padding: var(--spacing-2x) var(--spacing-2x) var(--spacing-2x) var(--spacing-2x);
+    min-width: var(--cmp-button-min-height-xs);
+    width: var(--cmp-button-min-height-xs);
+    min-height: var(--cmp-button-min-height-xs);
+    height: var(--cmp-button-min-height-xs);
+}
+
+/* --- Primary — 4 trạng thái: enabled / hover / pressed / disabled (nền + chữ/icon mờ khi disabled) --- */
+
+.dx-custom-primary-button.dx-custom-primary-button--primary {
+    border-width: 0;
+    border-color: transparent;
+    border-color: transparent;
+    background-color: var(--cmp-button-primary-bg-default);
+    color: var(--cmp-button-primary-fg);
+    box-shadow: var(--elevation-bottom-1);
+    --dxbl-btn-active-bg: var(--cmp-button-primary-bg-pressed);
+    --dxbl-btn-active-border-color: transparent;
+    --dxbl-btn-active-color: var(--cmp-button-primary-fg);
+}
+
+.dx-custom-primary-button--primary:hover:not(:disabled) {
+    background-color: var(--cmp-button-primary-bg-hover);
+}
+
+.dx-custom-primary-button--primary:active:not(:disabled) {
+    background-color: var(--cmp-button-primary-bg-pressed);
+    border-color: transparent;
+    color: var(--cmp-button-primary-fg);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--primary:not(.dxbl-disabled):not(:disabled).dxbl-active,
+.dx-custom-primary-button.dx-custom-primary-button--primary:not(.dxbl-disabled):not(:disabled):active {
+    background-color: var(--cmp-button-primary-bg-pressed);
+    border-color: transparent;
+    color: var(--cmp-button-primary-fg);
+}
+
+.dx-custom-primary-button--primary:disabled {
+    background-color: var(--cmp-button-primary-bg-disabled);
+    color: var(--cmp-button-primary-fg-disabled);
+    box-shadow: var(--elevation-bottom-1);
+    cursor: not-allowed;
+}
+
+/* Figma 7307:678 — sm + text-and-icon disabled: nền fill_AQMDWW (khác md/xs fill_WITTHR) */
+.dx-custom-primary-button--primary.dx-custom-primary-button--sm:disabled:not(.dx-custom-primary-button--icon-only) {
+    background-color: var(--cmp-button-primary-bg-disabled-sm-text);
+}
+
+/* --- Secondary — enabled / hover / pressed / disabled (viền + chữ mờ khi disabled) --- */
+
+.dx-custom-primary-button.dx-custom-primary-button--secondary {
+    border-width: var(--cmp-button-border-width);
+    border-style: solid;
+    background-color: var(--cmp-button-secondary-bg-default);
+    border-color: var(--cmp-button-secondary-border);
+    color: var(--cmp-button-secondary-fg-default);
+    box-shadow: var(--elevation-bottom-1);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--secondary:hover:not(:disabled),
+.dx-custom-primary-button.dx-custom-primary-button--secondary.dx-state-hover:not(:disabled) {
+    background-color: var(--cmp-button-secondary-bg-hover);
+    border-color: var(--cmp-button-secondary-border);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--secondary:active:not(:disabled),
+.dx-custom-primary-button.dx-custom-primary-button--secondary.dx-state-active:not(:disabled) {
+    background-color: var(--cmp-button-secondary-bg-pressed);
+    border-color: var(--cmp-button-secondary-border);
+}
+
+.dx-custom-primary-button--secondary:disabled {
+    background-color: var(--cmp-button-secondary-bg-disabled);
+    border-color: var(--cmp-button-secondary-border-disabled);
+    color: var(--cmp-button-secondary-fg-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* --- Outline — enabled / hover / pressed / disabled (nền tint khi hover & pressed) --- */
+
+.dx-custom-primary-button.dx-custom-primary-button--outline {
+    border-width: var(--cmp-button-border-width);
+    border-style: solid;
+    background-color: transparent;
+    border-color: var(--cmp-button-outline-border-default);
+    color: var(--cmp-button-outline-fg-default);
+    box-shadow: none;
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--outline:hover:not(:disabled),
+.dx-custom-primary-button.dx-custom-primary-button--outline.dx-state-hover:not(:disabled) {
+    background-color: transparent;
+    border-color: var(--cmp-button-outline-border-hover);
+    color: var(--cmp-button-outline-fg-hover);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--outline:active:not(:disabled),
+.dx-custom-primary-button.dx-custom-primary-button--outline.dx-state-active:not(:disabled) {
+    background-color: transparent !important;
+    border-color: var(--cmp-button-outline-border-pressed) !important;
+    color: var(--cmp-button-outline-fg-pressed);
+}
+
+.dx-custom-primary-button--outline:disabled {
+    background-color: transparent;
+    border-color: var(--cmp-button-outline-border-disabled);
+    color: var(--cmp-button-outline-fg-disabled);
+    cursor: not-allowed;
+}
+
+/* --- Ghost — enabled / hover / pressed / disabled (trong suốt, không viền; màu chữ + icon theo state) --- */
+
+.dx-custom-primary-button.dx-custom-primary-button--ghost {
+    border-width: 0;
+    border-style: solid;
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--cmp-button-ghost-fg-default);
+    box-shadow: none;
+    border-radius: var(--cmp-button-radius-ghost);
+    text-decoration: none;
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--ghost:hover:not(:disabled),
+.dx-custom-primary-button.dx-custom-primary-button--ghost.dx-state-hover:not(:disabled) {
+    background-color: transparent;
+    color: var(--cmp-button-ghost-fg-hover);
+    text-decoration: none;
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--ghost:active:not(:disabled),
+.dx-custom-primary-button.dx-custom-primary-button--ghost.dx-state-active:not(:disabled) {
+    background-color: transparent;
+    color: var(--cmp-button-ghost-fg-pressed);
+    text-decoration: none;
+}
+
+.dx-custom-primary-button--ghost:disabled {
+    background-color: transparent;
+    color: var(--cmp-button-ghost-fg-disabled);
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+/* Icon-only + secondary/outline — viền 1px ngoài padding (Figma stroke), không dùng border-width */
+.dx-custom-primary-button--icon-only.dx-custom-primary-button--secondary:not(:disabled) {
+    box-shadow:
+        0 0 0 var(--cmp-button-icon-only-ring-width) var(--cmp-button-secondary-border),
+        var(--elevation-bottom-1);
+}
+
+.dx-custom-primary-button--icon-only.dx-custom-primary-button--secondary:disabled {
+    box-shadow: 0 0 0 var(--cmp-button-icon-only-ring-width) var(--cmp-button-secondary-border-disabled);
+}
+
+.dx-custom-primary-button--icon-only.dx-custom-primary-button--outline {
+    box-shadow: 0 0 0 var(--cmp-button-icon-only-ring-width) var(--cmp-button-outline-border-default);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--outline:hover:not(:disabled),
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--outline.dx-state-hover:not(:disabled) {
+    box-shadow: 0 0 0 var(--cmp-button-icon-only-ring-width) var(--cmp-button-outline-border-hover);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--outline:active:not(:disabled),
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--outline.dx-state-active:not(:disabled) {
+    box-shadow: 0 0 0 var(--cmp-button-icon-only-ring-width) var(--cmp-button-outline-border-pressed);
+}
+
+.dx-custom-primary-button--icon-only.dx-custom-primary-button--outline:disabled {
+    box-shadow: 0 0 0 var(--cmp-button-icon-only-ring-width) var(--cmp-button-outline-border-disabled);
+}
+
+/* Icon slots — layout_P4DRUM (md 20×20) / layout_VU52A2 (sm|xs 16×16); glyph icon-font/sm|xs/300; màu theo chữ (currentColor) */
+.dx-custom-primary-button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    vertical-align: middle;
+    color: currentColor;
+    font-family: var(--cmp-button-icon-font-family);
+    font-weight: var(--cmp-button-icon-font-weight);
+    letter-spacing: var(--cmp-button-letter-spacing);
+    line-height: var(--cmp-button-icon-line-height);
+}
+
+.dx-custom-primary-button--md .dx-custom-primary-button__icon {
+    width: var(--cmp-button-icon-slot-md);
+    height: var(--cmp-button-icon-slot-md);
+    font-size: var(--cmp-button-icon-font-size-md);
+}
+
+.dx-custom-primary-button--sm .dx-custom-primary-button__icon,
+.dx-custom-primary-button--xs .dx-custom-primary-button__icon {
+    width: var(--cmp-button-icon-slot-sm-xs);
+    height: var(--cmp-button-icon-slot-sm-xs);
+    font-size: var(--cmp-button-icon-font-size-sm-xs);
+}
+
+/* Icon-only — glyph căn slot YAML (layout_0TZGXI); FA 6 Pro / 300 / −2% như icon-font sm|xs */
+.dx-custom-primary-button--icon-only .dx-custom-primary-button__icon {
+    text-align: center;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+}
+
+.dx-custom-primary-button--icon-only.dx-custom-primary-button--md .dx-custom-primary-button__icon {
+    font-family: var(--cmp-button-icon-font-family);
+    font-weight: var(--icon-font-sm-300-weight);
+    font-style: normal; /* FA Light is represented by font-weight 300 */
+    font-size: var(--cmp-button-icon-font-size-md);
+    line-height: 100%;
+    letter-spacing: var(--cmp-button-letter-spacing);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.dx-custom-primary-button--icon-only.dx-custom-primary-button--sm .dx-custom-primary-button__icon,
+.dx-custom-primary-button--icon-only.dx-custom-primary-button--xs .dx-custom-primary-button__icon {
+    font-family: var(--cmp-button-icon-font-family);
+    font-weight: var(--icon-font-xs-300-weight);
+    font-style: normal; /* FA Light is represented by font-weight 300 */
+    font-size: var(--cmp-button-icon-font-size-sm-xs);
+    line-height: 100%;
+    letter-spacing: var(--cmp-button-letter-spacing);
+    text-align: center;
+    vertical-align: middle;
+}
+
+/*
+ * Icon-only — border-radius cuối cascade: RoundedMedium radius-6x | RoundedFull radius-12x | ghost mặc định radius-4x.
+ */
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost {
+    border-radius: var(--cmp-button-radius-ghost);
+}
+
+/* Ghost + RoundedFull + icon-only — pill (trước đây shape-full bị :not(ghost) bỏ sót) */
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost.dx-custom-primary-button--shape-full.dx-custom-primary-button--md,
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost.dx-custom-primary-button--shape-full.dx-custom-primary-button--sm,
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--ghost.dx-custom-primary-button--shape-full.dx-custom-primary-button--xs {
+    border-radius: var(--cmp-button-radius-rounded-full);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--icon-only:not(.dx-custom-primary-button--ghost).dx-custom-primary-button--md,
+.dx-custom-primary-button.dx-custom-primary-button--icon-only:not(.dx-custom-primary-button--ghost).dx-custom-primary-button--sm,
+.dx-custom-primary-button.dx-custom-primary-button--icon-only:not(.dx-custom-primary-button--ghost).dx-custom-primary-button--xs {
+    border-radius: var(--radius-4x);
+}
+
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--shape-full:not(.dx-custom-primary-button--ghost).dx-custom-primary-button--md,
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--shape-full:not(.dx-custom-primary-button--ghost).dx-custom-primary-button--sm,
+.dx-custom-primary-button.dx-custom-primary-button--icon-only.dx-custom-primary-button--shape-full:not(.dx-custom-primary-button--ghost).dx-custom-primary-button--xs {
+    border-radius: var(--cmp-button-radius-rounded-full);
+}

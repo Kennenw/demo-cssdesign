@@ -1,0 +1,167 @@
+@using BDBq.Client.Components
+@page "/button-demo"
+@rendermode InteractiveWebAssembly
+
+<h1>Button Demo</h1>
+
+<p>Demo <code>DxPrimaryButton</code> — Figma 7307:489: type, size, shape, text+icon / icon-only.</p>
+<p>Demo <code>DxCustomButtonGroup</code> — Figma 3618:5330: hàng nút, khoảng cách 12px (quantity 2…10 trong file).</p>
+
+<h3>Type (md)</h3>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Primary" OnClick="@LogClick">Primary</DxPrimaryButton>
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Secondary" OnClick="@LogClick">Secondary</DxPrimaryButton>
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Outline" OnClick="@LogClick">Outline</DxPrimaryButton>
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Ghost" OnClick="@LogClick">Ghost</DxPrimaryButton>
+</div>
+
+<h3 class="mt-4">Disabled (md)</h3>
+<p class="text-muted small">Trạng thái disabled theo token <code>:disabled</code> — primary sm + text có nền riêng (7307:678).</p>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <DxPrimaryButton Enabled="false" Color="DxPrimaryButton.ButtonColor.Primary" OnClick="@LogClick">Primary</DxPrimaryButton>
+    <DxPrimaryButton Enabled="false" Color="DxPrimaryButton.ButtonColor.Secondary" OnClick="@LogClick">Secondary</DxPrimaryButton>
+    <DxPrimaryButton Enabled="false" Color="DxPrimaryButton.ButtonColor.Outline" OnClick="@LogClick">Outline</DxPrimaryButton>
+    <DxPrimaryButton Enabled="false" Color="DxPrimaryButton.ButtonColor.Ghost" OnClick="@LogClick">Ghost</DxPrimaryButton>
+</div>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <DxPrimaryButton Enabled="false" OnClick="@LogClick">
+        <ChildContent>Leading</ChildContent>
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+    </DxPrimaryButton>
+    <DxPrimaryButton Enabled="false" IconOnly="true" Size="DxPrimaryButton.ButtonSize.Md" OnClick="@LogClick">
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+    </DxPrimaryButton>
+    <DxPrimaryButton Enabled="false"
+                     IconOnly="true"
+                     Shape="DxPrimaryButton.ButtonShape.RoundedFull"
+                     Color="DxPrimaryButton.ButtonColor.Secondary"
+                     OnClick="@LogClick">
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+    </DxPrimaryButton>
+</div>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <DxPrimaryButton Enabled="false" Size="DxPrimaryButton.ButtonSize.Sm" OnClick="@LogClick">Primary sm + text</DxPrimaryButton>
+</div>
+
+<h3 class="mt-4">Size (primary)</h3>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Md" OnClick="@LogClick">Md</DxPrimaryButton>
+    <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Sm" OnClick="@LogClick">Sm</DxPrimaryButton>
+    <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Xs" OnClick="@LogClick">Xs</DxPrimaryButton>
+</div>
+
+<h3 class="mt-4">Shape — rounded-full (primary / secondary / outline)</h3>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <DxPrimaryButton Shape="DxPrimaryButton.ButtonShape.RoundedFull" OnClick="@LogClick">Primary pill</DxPrimaryButton>
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Secondary"
+                     Shape="DxPrimaryButton.ButtonShape.RoundedFull"
+                     OnClick="@LogClick">Secondary pill</DxPrimaryButton>
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Outline"
+                     Shape="DxPrimaryButton.ButtonShape.RoundedFull"
+                     OnClick="@LogClick">Outline pill</DxPrimaryButton>
+</div>
+
+<h3 class="mt-4">Ghost + RoundedFull (shape bị bỏ qua — vẫn bo ghost)</h3>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Ghost"
+                     Shape="DxPrimaryButton.ButtonShape.RoundedFull"
+                     OnClick="@LogClick">Ghost (medium radius)</DxPrimaryButton>
+</div>
+
+<h3 class="mt-4">Text + icon</h3>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <DxPrimaryButton OnClick="@LogClick">
+        <ChildContent>Leading</ChildContent>
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+    </DxPrimaryButton>
+    <DxPrimaryButton OnClick="@LogClick">
+        <ChildContent>Trailing</ChildContent>
+        <RightIcon><span aria-hidden="true">◯</span></RightIcon>
+    </DxPrimaryButton>
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Outline" OnClick="@LogClick">
+        <ChildContent>Both</ChildContent>
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+        <RightIcon><span aria-hidden="true">◯</span></RightIcon>
+    </DxPrimaryButton>
+</div>
+
+<h3 class="mt-4">Icon-only (vuông theo size)</h3>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <DxPrimaryButton IconOnly="true" Size="DxPrimaryButton.ButtonSize.Md" OnClick="@LogClick">
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+    </DxPrimaryButton>
+    <DxPrimaryButton IconOnly="true" Size="DxPrimaryButton.ButtonSize.Sm" OnClick="@LogClick">
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+    </DxPrimaryButton>
+    <DxPrimaryButton IconOnly="true" Size="DxPrimaryButton.ButtonSize.Xs" OnClick="@LogClick">
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+    </DxPrimaryButton>
+</div>
+
+<h3 class="mt-4">Icon-only + rounded-full (tròn)</h3>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <DxPrimaryButton IconOnly="true"
+                     Shape="DxPrimaryButton.ButtonShape.RoundedFull"
+                     OnClick="@LogClick">
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+    </DxPrimaryButton>
+    <DxPrimaryButton IconOnly="true"
+                     Color="DxPrimaryButton.ButtonColor.Secondary"
+                     Shape="DxPrimaryButton.ButtonShape.RoundedFull"
+                     OnClick="@LogClick">
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+    </DxPrimaryButton>
+    <DxPrimaryButton IconOnly="true"
+                     Color="DxPrimaryButton.ButtonColor.Outline"
+                     Shape="DxPrimaryButton.ButtonShape.RoundedFull"
+                     OnClick="@LogClick">
+        <LeftIcon><span aria-hidden="true">◯</span></LeftIcon>
+    </DxPrimaryButton>
+</div>
+
+<h3 class="mt-4">Button group — quantity=3 (primary md)</h3>
+<DxCustomButtonGroup AdditionalCssClass="mb-3">
+    <DxPrimaryButton OnClick="@LogClick">Text</DxPrimaryButton>
+    <DxPrimaryButton OnClick="@LogClick">Text</DxPrimaryButton>
+    <DxPrimaryButton OnClick="@LogClick">Text</DxPrimaryButton>
+</DxCustomButtonGroup>
+
+<h3 class="mt-4">Button group — quantity=2 (ghost md, card action)</h3>
+<DxCustomButtonGroup AdditionalCssClass="mb-3">
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Ghost" OnClick="@LogClick">Text</DxPrimaryButton>
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Ghost" OnClick="@LogClick">Text</DxPrimaryButton>
+</DxCustomButtonGroup>
+
+<h3 class="mt-4">Button group — hỗn hợp type</h3>
+<DxCustomButtonGroup AdditionalCssClass="mb-3">
+    <DxPrimaryButton OnClick="@LogClick">Primary</DxPrimaryButton>
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Secondary" OnClick="@LogClick">Secondary</DxPrimaryButton>
+    <DxPrimaryButton Color="DxPrimaryButton.ButtonColor.Outline" OnClick="@LogClick">Outline</DxPrimaryButton>
+</DxCustomButtonGroup>
+
+<h3 class="mt-4">Button/Media (3618:6003)</h3>
+<p class="text-muted small">add-more · image (caro + menu + Success+check) · video (caro + play tròn + menu + pill xám mờ)</p>
+<div class="mb-3 d-flex flex-column gap-4 align-items-start">
+    <DxButtonMedia Variant="DxButtonMedia.MediaVariant.AddMore" OnAddClick="@LogClick" />
+    <DxButtonMedia Variant="DxButtonMedia.MediaVariant.Image"
+                   ImageAlt="Placeholder"
+                   InfoLabel="Text"
+                   OnMenuClick="@LogClick" />
+    <DxButtonMedia Variant="DxButtonMedia.MediaVariant.Video"
+                   ImageAlt="Placeholder video"
+                   InfoLabel="Text"
+                   OnMenuClick="@LogClick"
+                   OnPlayClick="@LogClick" />
+</div>
+
+<p class="mt-4"><strong>Log:</strong> @message</p>
+
+@code {
+    private string message = "Chưa có click.";
+
+    private Task LogClick(MouseEventArgs _)
+    {
+        message = $"Click lúc {DateTime.Now:HH:mm:ss}";
+        return Task.CompletedTask;
+    }
+}

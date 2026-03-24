@@ -1,0 +1,74 @@
+@using Blazorise
+@namespace BDBq.Client.Components
+
+<Badge class="@ComputedClass">
+    @if (IsDot)
+    {
+        @if (!string.IsNullOrWhiteSpace(IconCssClass))
+        {
+            <i class="@IconCssClass"></i>
+        }
+        else
+        {
+            <span class="dx-badge__dot-inner" aria-hidden="true"></span>
+        }
+    }
+    else
+    {
+        @if (!string.IsNullOrWhiteSpace(IconCssClass))
+        {
+            <i class="@IconCssClass"></i>
+        }
+        @ChildContent
+    }
+</Badge>
+
+@code {
+    public enum BadgeSize
+    {
+        Md,
+        Lg
+    }
+
+    public enum BadgeColor
+    {
+        Primary,
+        Navy,
+        Secondary,
+        Red,
+        Teal,
+        Purple,
+        Yellow,
+        Orange,
+        Magenta,
+        Violet,
+        Blue,
+        Brown,
+        Gray,
+        Success,
+        Danger,
+        Warning,
+        Info
+    }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public BadgeSize Size { get; set; } = BadgeSize.Md;
+    [Parameter] public BadgeColor Color { get; set; } = BadgeColor.Primary;
+    [Parameter] public string? IconCssClass { get; set; }
+    [Parameter] public string? AdditionalCssClass { get; set; }
+    [Parameter] public bool HasStroke { get; set; } = false;
+
+    private bool IsDot => ChildContent is null;
+
+    private string ComputedClass =>
+        string.Join(" ",
+            "dx-badge",
+            $"dx-badge--{Color.ToString().ToLower()}",
+            IsDot ? "dx-badge--dot" : null,
+            IsDot && HasStroke ? "dx-badge--stroke" : null,
+            $"dx-badge--size-{Size.ToString().ToLower()}",
+            AdditionalCssClass)
+            .Trim();
+
+}
+

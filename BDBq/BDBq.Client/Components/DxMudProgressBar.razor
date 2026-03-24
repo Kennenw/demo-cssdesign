@@ -1,0 +1,102 @@
+@namespace BDBq.Client.Components
+
+@* MudBlazor MudProgressLinear — tránh tên DxProgressBar (trùng DevExpress). Token: dx-mud-progress-bar *@
+<MudProgressLinear Class="@RootClass"
+                   Style="@AdditionalStyle"
+                   Value="@ClampedValue"
+                   Min="@Min"
+                   Max="@Max"
+                   BufferValue="@BufferValue"
+                   Buffer="@Buffer"
+                   Color="@MudColor"
+                   Size="@MudSize"
+                   Rounded="@Rounded"
+                   Striped="@Striped"
+                   Indeterminate="@Indeterminate"
+                   Vertical="@Vertical"
+                   ShowBackground="@ShowBackground">
+    @ChildContent
+</MudProgressLinear>
+
+@code {
+    /// <summary>Màu thanh tiến độ (map sang <see cref="MudBlazor.Color"/>).</summary>
+    public enum ProgressBarColor
+    {
+        Primary,
+        Secondary,
+        Success,
+        Info,
+        Warning,
+        Error,
+        Inherit
+    }
+
+    public enum ProgressBarSize
+    {
+        Small,
+        Medium,
+        Large
+    }
+
+    [Parameter] public double Value { get; set; }
+    [Parameter] public double Min { get; set; } = 0;
+    [Parameter] public double Max { get; set; } = 100;
+    [Parameter] public double BufferValue { get; set; }
+    [Parameter] public bool Buffer { get; set; }
+    [Parameter] public bool Indeterminate { get; set; }
+    [Parameter] public bool Rounded { get; set; } = true;
+    [Parameter] public bool Striped { get; set; }
+    [Parameter] public bool Vertical { get; set; }
+    [Parameter] public bool ShowBackground { get; set; } = true;
+    [Parameter] public ProgressBarColor Color { get; set; } = ProgressBarColor.Primary;
+    [Parameter] public ProgressBarSize Size { get; set; } = ProgressBarSize.Medium;
+    [Parameter] public string? AdditionalCssClass { get; set; }
+    [Parameter] public string? AdditionalStyle { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string RootClass =>
+        string.Join(" ",
+            "dx-mud-progress-bar",
+            GetSizeClass(),
+            AdditionalCssClass).Trim();
+
+    private double ClampedValue
+    {
+        get
+        {
+            if (Indeterminate)
+                return Value;
+            var hi = Math.Max(Min, Max);
+            var lo = Math.Min(Min, Max);
+            return Math.Clamp(Value, lo, hi);
+        }
+    }
+
+    private MudBlazor.Color MudColor =>
+        Color switch
+        {
+            ProgressBarColor.Secondary => MudBlazor.Color.Secondary,
+            ProgressBarColor.Success => MudBlazor.Color.Success,
+            ProgressBarColor.Info => MudBlazor.Color.Info,
+            ProgressBarColor.Warning => MudBlazor.Color.Warning,
+            ProgressBarColor.Error => MudBlazor.Color.Error,
+            ProgressBarColor.Inherit => MudBlazor.Color.Inherit,
+            _ => MudBlazor.Color.Primary
+        };
+
+    private MudBlazor.Size MudSize =>
+        Size switch
+        {
+            ProgressBarSize.Small => MudBlazor.Size.Small,
+            ProgressBarSize.Large => MudBlazor.Size.Large,
+            _ => MudBlazor.Size.Medium
+        };
+
+    private string GetSizeClass() =>
+        Size switch
+        {
+            ProgressBarSize.Small => "dx-mud-progress-bar--sm",
+            ProgressBarSize.Large => "dx-mud-progress-bar--lg",
+            _ => "dx-mud-progress-bar--md"
+        };
+}

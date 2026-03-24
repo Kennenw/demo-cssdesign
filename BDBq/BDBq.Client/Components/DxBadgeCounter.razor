@@ -1,0 +1,51 @@
+@using Blazorise
+@namespace BDBq.Client.Components
+
+<Badge class="@RootClass">
+    @* HasStroke + không reverse: viền surface + fill đỏ lùi vào. Reverse + stroke: nền surface + viền đỏ. *@
+    @if (UseInsetStroke)
+    {
+        <span class="dx-badge-counter__fill">
+            <span class="dx-badge-counter__text">@DisplayValue</span>
+        </span>
+    }
+    else
+    {
+        <span class="dx-badge-counter__text">@DisplayValue</span>
+    }
+</Badge>
+
+@code {
+    [Parameter] public int Value { get; set; }
+    [Parameter] public bool HasStroke { get; set; }
+    /// <summary>Mặc định false: nền đỏ, chữ surface. True: nền surface, chữ đỏ; kèm HasStroke thì viền đỏ.</summary>
+    [Parameter] public bool ReverseColor { get; set; }
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    private string DisplayValue
+    {
+        get
+        {
+            if (Value >= 100)
+                return "99+";
+
+            return Value.ToString();
+        }
+    }
+
+    private bool IsMulti => DisplayValue.Contains("+") || DisplayValue.Length >= 3;
+
+    /// <summary>Chỉ khi HasStroke và không Reverse — cấu trúc 2 lớp viền trắng + fill đỏ.</summary>
+    private bool UseInsetStroke => HasStroke && !ReverseColor;
+
+    private string GetCssClass() => IsMulti ? "dx-badge-counter--multi" : string.Empty;
+
+    private string RootClass =>
+        string.Join(" ",
+            "dx-badge-counter",
+            GetCssClass(),
+            HasStroke ? "dx-badge-counter--stroke" : null,
+            ReverseColor ? "dx-badge-counter--reverse" : null,
+            AdditionalCssClass)
+            .Trim();
+}

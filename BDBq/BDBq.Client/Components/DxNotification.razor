@@ -1,0 +1,235 @@
+@namespace BDBq.Client.Components
+
+@using DevExpress.Blazor
+@using Microsoft.AspNetCore.Components.Web
+@using System.Linq
+
+@* Notification (Toast): kích thước/spacing từ --cmp-notification-toast-*; ToastVariant = Success/Error/Warning/Info → viền + nền + icon FA + nút theo tone (giống Alert).
+   Alert: --cmp-alert-* (600×76), layout khác Toast.
+*@
+
+@if (!IsVisible)
+{
+    @* render nothing *@
+}
+else if (Kind == NotificationKind.Toast)
+{
+    <div class="@ToastRootClass" role="status" aria-live="polite">
+        <div class="dx-notification__toast-row">
+            <div class="dx-notification__toast-iconWrap" aria-hidden="true">
+                @if (ToastIconContent is not null)
+                {
+                    <div class="dx-notification__alert-semanticIcon">@ToastIconContent</div>
+                }
+                else if (ToastVariant != AlertTone.Default)
+                {
+                    <div class="dx-notification__alert-semanticIcon dx-notification__status @ToastStatusClass">
+                        <span class="dx-notification__status-fa" aria-hidden="true">@ToastFaIcon</span>
+                    </div>
+                }
+                else
+                {
+                    <span class="dx-notification__alert-defaultIcon"></span>
+                }
+            </div>
+
+            @* Khối nội dung: nhóm chữ + nhóm nút *@
+            <div class="dx-notification__toast-content">
+                @if (!string.IsNullOrWhiteSpace(Title) || !string.IsNullOrWhiteSpace(Description))
+                {
+                    <div class="dx-notification__toast-copy">
+                        @if (!string.IsNullOrWhiteSpace(Title))
+                        {
+                            <div class="dx-notification__title">@Title</div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Description))
+                        {
+                            <div class="dx-notification__body">@Description</div>
+                        }
+                    </div>
+                }
+                <div class="dx-notification__actions dx-notification__toast-actions">
+                    @if (!string.IsNullOrWhiteSpace(LeftActionText))
+                    {
+                        <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Xs"
+                                          Color="DxPrimaryButton.ButtonColor.Secondary"
+                                          AdditionalCssClass="dx-notification__btn-ghost"
+                                          OnClick="LeftAction">
+                            @LeftActionText
+                        </DxPrimaryButton>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(RightActionText))
+                    {
+                        <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Xs"
+                                          Color="DxPrimaryButton.ButtonColor.Secondary"
+                                          AdditionalCssClass="dx-notification__btn-ghost dx-notification__btn-ghost--primary"
+                                          OnClick="RightAction">
+                            @RightActionText
+                        </DxPrimaryButton>
+                    }
+                </div>
+            </div>
+
+            @if (ShowClose)
+            {
+                <button type="button"
+                        class="dx-notification__close-btn dx-notification__toast-close"
+                        aria-label="Close"
+                        @onclick="CloseAction">
+                    <span class="dx-notification__close-icon" aria-hidden="true">&#xf00d;</span>
+                </button>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="@AlertRootClass" role="alert">
+        <div class="dx-notification__alert-left">
+            <div class="dx-notification__alert-iconWrap" aria-hidden="true">
+                @if (AlertIconContent is not null)
+                {
+                    <div class="dx-notification__alert-semanticIcon">@AlertIconContent</div>
+                }
+                else if (AlertVariant != AlertTone.Default)
+                {
+                    <div class="dx-notification__alert-semanticIcon dx-notification__status @AlertStatusClass">
+                        <span class="dx-notification__status-fa" aria-hidden="true">@AlertFaIcon</span>
+                    </div>
+                }
+                else
+                {
+                    <span class="dx-notification__alert-defaultIcon"></span>
+                }
+            </div>
+
+            <div class="dx-notification__content">
+                @if (!string.IsNullOrWhiteSpace(Title))
+                {
+                    <div class="dx-notification__title">@Title</div>
+                }
+                @if (!string.IsNullOrWhiteSpace(Description))
+                {
+                    <div class="dx-notification__body">@Description</div>
+                }
+            </div>
+        </div>
+
+        <div class="dx-notification__actions">
+            @if (!string.IsNullOrWhiteSpace(LeftActionText))
+            {
+                <button type="button"
+                        class="dx-notification__alert-action"
+                        @onclick="LeftAction">
+                    @LeftActionText
+                </button>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(RightActionText))
+            {
+                <button type="button"
+                        class="dx-notification__alert-action"
+                        @onclick="RightAction">
+                    @RightActionText
+                </button>
+            }
+
+            @if (ShowClose)
+            {
+                <button type="button"
+                        class="dx-notification__close-btn"
+                        aria-label="Close"
+                        @onclick="CloseAction">
+                    <span class="dx-notification__close-icon" aria-hidden="true">&#xf00d;</span>
+                </button>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    public enum NotificationKind
+    {
+        Toast,
+        Alert
+    }
+
+    /// <summary>Tone semantic (icon FA) — dùng cho Alert và Toast.</summary>
+    public enum AlertTone
+    {
+        Default,
+        Success,
+        Error,
+        Warning,
+        Info
+    }
+
+    [Parameter] public NotificationKind Kind { get; set; } = NotificationKind.Toast;
+
+    /// <summary>Chỉ khi <see cref="Kind"/> = <see cref="NotificationKind.Alert"/>.</summary>
+    [Parameter] public AlertTone AlertVariant { get; set; } = AlertTone.Default;
+
+    /// <summary>Chỉ khi <see cref="Kind"/> = <see cref="NotificationKind.Toast"/>.</summary>
+    [Parameter] public AlertTone ToastVariant { get; set; } = AlertTone.Default;
+
+    [Parameter] public bool IsVisible { get; set; } = true;
+
+    [Parameter] public string? Title { get; set; }
+
+    [Parameter] public string? Description { get; set; }
+
+    [Parameter] public string? LeftActionText { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> LeftAction { get; set; }
+
+    [Parameter] public string? RightActionText { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> RightAction { get; set; }
+
+    [Parameter] public RenderFragment? AlertIconContent { get; set; }
+
+    [Parameter] public RenderFragment? ToastIconContent { get; set; }
+
+    [Parameter] public bool ShowClose { get; set; } = true;
+
+    [Parameter] public EventCallback<MouseEventArgs> CloseAction { get; set; }
+
+    private string ToastRootClass =>
+        string.Join(" ",
+            new[]
+            {
+                "dx-notification",
+                "dx-notification--toast",
+                ToastVariant != AlertTone.Default ? $"dx-notification--toast-{ToastVariant.ToString().ToLowerInvariant()}" : null
+            }.Where(static s => !string.IsNullOrWhiteSpace(s)));
+
+    private string AlertRootClass =>
+        string.Join(" ",
+            new[]
+            {
+                "dx-notification",
+                "dx-notification--alert",
+                AlertVariant != AlertTone.Default ? $"dx-notification--alert-{AlertVariant.ToString().ToLowerInvariant()}" : null
+            }.Where(static s => !string.IsNullOrWhiteSpace(s)));
+
+    private static string ToneStatusClass(AlertTone tone) => tone switch
+    {
+        AlertTone.Success => "dx-notification__status--success",
+        AlertTone.Error => "dx-notification__status--error",
+        AlertTone.Warning => "dx-notification__status--warning",
+        AlertTone.Info => "dx-notification__status--info",
+        _ => string.Empty
+    };
+
+    private static string ToneFaIcon(AlertTone tone) => tone switch
+    {
+        AlertTone.Success => "\uf058",
+        AlertTone.Error => "\uf06a",
+        AlertTone.Warning => "\uf071",
+        AlertTone.Info => "\uf05a",
+        _ => string.Empty
+    };
+
+    private string AlertStatusClass => ToneStatusClass(AlertVariant);
+    private string AlertFaIcon => ToneFaIcon(AlertVariant);
+    private string ToastStatusClass => ToneStatusClass(ToastVariant);
+    private string ToastFaIcon => ToneFaIcon(ToastVariant);
+}

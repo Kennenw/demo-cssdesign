@@ -1,0 +1,43 @@
+@using Blazorise
+@namespace BDBq.Client.Components
+
+@if (Done)
+{
+    <Badge class="@($"dx-badge-info-done {AdditionalCssClass}".Trim())"
+           role="img"
+           aria-label="@DoneAriaLabel">
+        <span class="dx-badge-info-done__circle">
+            <span class="fa fa-check dx-badge-info-done__check" aria-hidden="true"></span>
+        </span>
+    </Badge>
+}
+else
+{
+    <Badge class="@($"dx-badge-field dx-badge-field--info {AdditionalCssClass}".Trim())"
+           role="note">
+        @if (ChildContent is not null)
+        {
+            @ChildContent
+        }
+        else
+        {
+            @Text
+        }
+    </Badge>
+}
+
+@code {
+    /// <summary>Kiểu Done: 16×16, nền surface, tick màu teal Figma (fill_FQ4PYK), viền surface.</summary>
+    [Parameter] public bool Done { get; set; }
+
+    /// <summary>ARIA khi <see cref="Done"/> = true.</summary>
+    [Parameter] public string DoneAriaLabel { get; set; } = "Done";
+
+    /// <summary>Nội dung tùy chỉnh; nếu null dùng <see cref="Text"/> (khi không Done).</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Mặc định khi không có ChildContent.</summary>
+    [Parameter] public string Text { get; set; } = "Info";
+
+    [Parameter] public string? AdditionalCssClass { get; set; }
+}

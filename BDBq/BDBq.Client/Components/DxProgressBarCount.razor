@@ -1,0 +1,57 @@
+@namespace BDBq.Client.Components
+@using System.Linq
+
+@* Thanh pill 100×18 + chữ giữa (Figma hình 2–3). Hàng ngang: đếm + gap 10px + bar (hình 4). *@
+<div class="@RootClass" style="@CustomVarsStyle">
+    @if (HasLead)
+    {
+        <span class="dx-progress-bar-count__lead">@LeadingText</span>
+    }
+    <div class="dx-progress-bar-count__bar">
+        <div class="dx-progress-bar-count__fill" style="@FillWidthStyle"></div>
+        <span class="dx-progress-bar-count__label">@BarLabel</span>
+    </div>
+</div>
+
+@code {
+    /// <summary>Giá trị tiến độ (0–<see cref="Max"/>).</summary>
+    [Parameter] public double Value { get; set; }
+
+    [Parameter] public double Max { get; set; } = 100;
+
+    /// <summary>Chữ căn giữa trong thanh (mặc định "Text").</summary>
+    [Parameter] public string BarLabel { get; set; } = "Text";
+
+    /// <summary>
+    /// Phần trái (đếm / nhãn), tối đa 77px — có thì có <c>gap: 10px</c> tới thanh (hình 4).
+    /// </summary>
+    [Parameter] public string? LeadingText { get; set; }
+
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    /// <summary>Rộng thanh (mặc định token 100px). Ví dụ <c>120px</c>.</summary>
+    [Parameter] public string? BarWidth { get; set; }
+
+    private bool HasLead => !string.IsNullOrWhiteSpace(LeadingText);
+
+    private string RootClass =>
+        string.Join(" ",
+            new[]
+            {
+                "dx-progress-bar-count",
+                HasLead ? "dx-progress-bar-count--with-lead" : null,
+                AdditionalCssClass
+            }.Where(static s => !string.IsNullOrWhiteSpace(s)));
+
+    private string? CustomVarsStyle =>
+        string.IsNullOrWhiteSpace(BarWidth) ? null : $"--cmp-progress-count-bar-width:{BarWidth};";
+
+    private string FillWidthStyle
+    {
+        get
+        {
+            var pct = Max <= 0 ? 0 : Math.Clamp(Value / Max * 100.0, 0, 100);
+            return $"width:{pct.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)}%;";
+        }
+    }
+}

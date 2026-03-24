@@ -1,0 +1,33 @@
+@namespace BDBq.Client.Components
+@using DevExpress.Blazor
+
+<div class="@RootClass" @attributes="AdditionalAttributes">
+    <DxCalendar T="DateTime" HeaderCssClass="dx-app-calendar-header" @bind-SelectedDate="_selectedDate"
+        ShowFooter="false" @bind-SelectedDate:after="OnSelectedDateAfterBindAsync" />
+</div>
+
+@code {
+    [Parameter] public DateTime Value { get; set; } = DateTime.Today;
+    [Parameter] public EventCallback<DateTime> ValueChanged { get; set; }
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private DateTime _selectedDate;
+
+    protected override void OnParametersSet()
+    {
+        _selectedDate = Value;
+    }
+
+    private string RootClass =>
+    string.IsNullOrWhiteSpace(AdditionalCssClass)
+    ? "dx-calendar dx-calendar--devexpress"
+    : $"dx-calendar dx-calendar--devexpress {AdditionalCssClass}";
+
+    private Task OnSelectedDateAfterBindAsync()
+    {
+        return ValueChanged.InvokeAsync(_selectedDate);
+    }
+}

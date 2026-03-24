@@ -1,0 +1,38 @@
+/**
+ * Button group — Figma component set 3618:5330 (quantity=1…10): hàng nút Button 7307:489, gap 12px.
+ * Segmented — Figma 3628:10217 / items 3628:10576; track layout_BOVYM2 — bg, padding 4px, gap 4px, radius 8px.
+ */
+
+.dx-button-group {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--cmp-button-group-gap);
+    
+}
+
+.dx-segmented {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--cmp-segmented-track-gap);
+    background-color: var(--cmp-segmented-track-bg);
+    border-radius: var(--cmp-segmented-track-radius);
+    padding: var(--cmp-segmented-track-padding);
+}
+
+/* Pill segments: no drop shadow on rail (Figma chips read flat on track) */
+.dx-segmented .dx-custom-primary-button--primary,
+.dx-segmented .dx-custom-primary-button--ghost {
+    box-shadow: none;
+}
+
+/* Inner buttons use 8px radius in Figma (rounded-medium at sm/xs) */
+.dx-segmented .dx-custom-primary-button {
+    border-radius: var(--cmp-segmented-item-radius);
+}
+
+.dx-segmented__item {
+    display: inline-flex;
+    flex-shrink: 0;
+}

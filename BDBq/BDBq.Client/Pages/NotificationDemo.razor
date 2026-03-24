@@ -1,0 +1,154 @@
+@using BDBq.Client.Components
+@using Microsoft.AspNetCore.Components.Web
+@page "/notification-demo"
+@rendermode InteractiveWebAssembly
+
+<h1>Notification demo</h1>
+
+<div class="d-flex flex-column gap-4 mb-4">
+    <h2 class="h6">Notification (Toast) — mặc định (fixed)</h2>
+    <p class="small text-muted mb-0">Một toast neo <code>--cmp-notification-toast-top</code> / <code>left</code> (hoặc legacy <code>--notification-toast-*</code>); đóng để ẩn.</p>
+    <div style="--cmp-notification-toast-top: 62px; --cmp-notification-toast-left: 59px; --cmp-notification-toast-z-index: 1100;">
+        <DxNotification Kind="DxNotification.NotificationKind.Toast"
+                        IsVisible="ShowToast"
+                        ToastVariant="DxNotification.AlertTone.Default"
+                        Title="Heading"
+                        Description="Text"
+                        LeftActionText="Text"
+                        LeftAction="OnToastLeft"
+                        RightActionText="Text"
+                        RightAction="OnToastRight"
+                        ShowClose="true"
+                        CloseAction="OnToastClose" />
+    </div>
+
+    <h2 class="h6 mt-2">Notification (Toast) — 4 biến thể (giống Alert: icon + màu)</h2>
+    <div class="notification-demo-toast-flow d-flex flex-column">
+        <DxNotification Kind="DxNotification.NotificationKind.Toast"
+                        IsVisible="true"
+                        ToastVariant="DxNotification.AlertTone.Success"
+                        Title="Heading"
+                        Description="Text"
+                        LeftActionText="Text"
+                        LeftAction="OnToastActionNoop"
+                        RightActionText="Text"
+                        RightAction="OnToastActionNoop"
+                        ShowClose="true"
+                        CloseAction="OnToastActionNoop" />
+        <DxNotification Kind="DxNotification.NotificationKind.Toast"
+                        IsVisible="true"
+                        ToastVariant="DxNotification.AlertTone.Error"
+                        Title="Heading"
+                        Description="Text"
+                        LeftActionText="Text"
+                        LeftAction="OnToastActionNoop"
+                        RightActionText="Text"
+                        RightAction="OnToastActionNoop"
+                        ShowClose="true"
+                        CloseAction="OnToastActionNoop" />
+        <DxNotification Kind="DxNotification.NotificationKind.Toast"
+                        IsVisible="true"
+                        ToastVariant="DxNotification.AlertTone.Warning"
+                        Title="Heading"
+                        Description="Text"
+                        LeftActionText="Text"
+                        LeftAction="OnToastActionNoop"
+                        RightActionText="Text"
+                        RightAction="OnToastActionNoop"
+                        ShowClose="true"
+                        CloseAction="OnToastActionNoop" />
+        <DxNotification Kind="DxNotification.NotificationKind.Toast"
+                        IsVisible="true"
+                        ToastVariant="DxNotification.AlertTone.Info"
+                        Title="Heading"
+                        Description="Text"
+                        LeftActionText="Text"
+                        LeftAction="OnToastActionNoop"
+                        RightActionText="Text"
+                        RightAction="OnToastActionNoop"
+                        ShowClose="true"
+                        CloseAction="OnToastActionNoop" />
+    </div>
+
+    <h2 class="h6 mt-2">Alert — 4 biến thể</h2>
+    <p class="small text-muted mb-0">Thanh inline: <code>--cmp-alert-width</code> × <code>--cmp-alert-height</code>; màu tone <code>--cmp-alert-success-*</code> … — legacy <code>--notification-alert-*</code> vẫn alias.</p>
+    <div class="d-flex flex-column gap-3">
+        <DxNotification Kind="DxNotification.NotificationKind.Alert"
+                        AlertVariant="DxNotification.AlertTone.Success"
+                        IsVisible="true"
+                        Title="Heading"
+                        Description="Text"
+                        RightActionText="Text"
+                        RightAction="OnAlertOk"
+                        ShowClose="true"
+                        CloseAction="OnAlertClose" />
+        <DxNotification Kind="DxNotification.NotificationKind.Alert"
+                        AlertVariant="DxNotification.AlertTone.Error"
+                        IsVisible="true"
+                        Title="Heading"
+                        Description="Text"
+                        RightActionText="Text"
+                        RightAction="OnAlertOk"
+                        ShowClose="true"
+                        CloseAction="OnAlertClose" />
+        <DxNotification Kind="DxNotification.NotificationKind.Alert"
+                        AlertVariant="DxNotification.AlertTone.Warning"
+                        IsVisible="true"
+                        Title="Heading"
+                        Description="Text"
+                        RightActionText="Text"
+                        RightAction="OnAlertOk"
+                        ShowClose="true"
+                        CloseAction="OnAlertClose" />
+        <DxNotification Kind="DxNotification.NotificationKind.Alert"
+                        AlertVariant="DxNotification.AlertTone.Info"
+                        IsVisible="true"
+                        Title="Heading"
+                        Description="Text"
+                        RightActionText="Text"
+                        RightAction="OnAlertOk"
+                        ShowClose="true"
+                        CloseAction="OnAlertClose" />
+    </div>
+
+    <h2 class="h6">Alert — mặc định (không tone)</h2>
+    <DxNotification Kind="DxNotification.NotificationKind.Alert"
+                    IsVisible="true"
+                    Title="Heading"
+                    Description="Text"
+                    RightActionText="Text"
+                    RightAction="OnAlertOk"
+                    ShowClose="true"
+                    CloseAction="OnAlertClose" />
+</div>
+
+@code {
+    private bool ShowToast { get; set; } = true;
+
+    private Task OnToastLeft(MouseEventArgs _)
+    {
+        ShowToast = false;
+        return Task.CompletedTask;
+    }
+
+    private Task OnToastRight(MouseEventArgs _)
+    {
+        ShowToast = false;
+        return Task.CompletedTask;
+    }
+
+    private Task OnToastClose(MouseEventArgs _)
+    {
+        ShowToast = false;
+        return Task.CompletedTask;
+    }
+
+    private static Task OnToastActionNoop(MouseEventArgs _)
+        => Task.CompletedTask;
+
+    private Task OnAlertOk(MouseEventArgs _)
+        => Task.CompletedTask;
+
+    private Task OnAlertClose(MouseEventArgs _)
+        => Task.CompletedTask;
+}

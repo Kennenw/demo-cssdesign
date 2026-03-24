@@ -1,0 +1,55 @@
+@namespace BDBq.Client.Components
+
+<div class="dx-segmented">
+    @foreach (var option in Options)
+    {
+        <DxPrimaryButton Size="InnerButtonSize"
+                         Color="GetColor(option)"
+                         AdditionalCssClass="dx-segmented__item"
+                         OnClick="@(e => OnOptionClick(e, option))">
+            @option
+        </DxPrimaryButton>
+    }
+</div>
+
+@code {
+
+
+
+    [Parameter] public IReadOnlyList<string> Options { get; set; } = Array.Empty<string>();
+
+    [Parameter] public string? Value { get; set; }
+
+    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+
+    [Parameter] public EventCallback<string> OnChanged { get; set; }
+
+    /// <summary>Figma Segmented: Md → nút con sm; Sm → nút con xs.</summary>
+    [Parameter] public DxPrimaryButton.ButtonSize Size { get; set; } = DxPrimaryButton.ButtonSize.Md;
+
+    private DxPrimaryButton.ButtonSize InnerButtonSize =>
+        Size == DxPrimaryButton.ButtonSize.Sm
+            ? DxPrimaryButton.ButtonSize.Xs
+            : DxPrimaryButton.ButtonSize.Sm;
+
+    private DxPrimaryButton.ButtonColor GetColor(string option)
+        => option == SelectedValue
+            ? DxPrimaryButton.ButtonColor.Primary
+            : DxPrimaryButton.ButtonColor.Ghost;
+
+    private string? SelectedValue
+        => !string.IsNullOrWhiteSpace(Value) && Options.Contains(Value)
+            ? Value
+            : Options.FirstOrDefault();
+
+    private async Task OnOptionClick(MouseEventArgs _, string option)
+    {
+        if (option == SelectedValue) return;
+
+        Value = option;
+        await ValueChanged.InvokeAsync(option);
+        await OnChanged.InvokeAsync(option);
+        await InvokeAsync(StateHasChanged);
+    }
+
+}

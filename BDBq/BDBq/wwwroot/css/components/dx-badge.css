@@ -1,0 +1,626 @@
+/** dx-badge.css — component rules; values qua var(--*) trong css/tokens/app.tokens.css */
+/* Blazorise <Badge> thêm .badge BS5 — reset biến để lớp dx-badge-* giữ layout Figma */
+.badge.dx-badge,
+.badge.dx-badge-counter,
+.badge.dx-badge-selected,
+.badge.dx-badge-important,
+.badge.dx-badge-available,
+.badge.dx-badge-current,
+.badge.dx-badge-require,
+.badge.dx-badge-field,
+.badge.dx-badge-info-done {
+    --bs-badge-padding-x: 0;
+    --bs-badge-padding-y: 0;
+    font-size: unset;
+    line-height: unset;
+    font-weight: unset;
+    vertical-align: middle;
+    /* BS .badge dùng inline-block — ghi đè để flex căn giữa nội dung */
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Counter: stretch theo trục dọc để __fill/__text lấp full ô — tránh chữ dồn lên trên */
+.badge.dx-badge-counter {
+    align-items: stretch !important;
+    justify-content: center;
+}
+
+/* Badges */
+.dx-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--cmp-badge-radius);
+    padding: var(--cmp-badge-padding-y) var(--cmp-badge-padding-x);
+    font-size: var(--cmp-badge-font-size-md);
+    font-weight: var(--typo-weight-medium);
+}
+
+.dx-badge--size-lg {
+    font-size: var(--cmp-badge-font-size-lg);
+}
+
+.dx-badge--dot {
+    padding: 0 !important;
+    border-radius: var(--cmp-badge-dot-radius);
+    min-width: var(--cmp-badge-dot-size-md) !important;
+    min-height: var(--cmp-badge-dot-size-md) !important;
+}
+
+.dx-badge--dot.dx-badge--stroke {
+    border: var(--cmp-badge-dot-stroke-width) solid var(--cmp-badge-dot-stroke-color);
+    box-sizing: border-box;
+    /* Chỉ tô màu nền trong phần padding-box, giúp fill "lùi" vào 1px so với viền */
+    background-clip: padding-box;
+    background-color: transparent !important;
+}
+
+.dx-badge__dot-inner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    line-height: 0;
+}
+
+/* Stroke dots: fill is rendered on the inner element, inset by border width */
+.dx-badge--dot.dx-badge--stroke .dx-badge__dot-inner {
+    background-color: var(--badge-dot-bg, transparent);
+    width: calc(100% - (2 * var(--cmp-badge-dot-stroke-width)));
+    height: calc(100% - (2 * var(--cmp-badge-dot-stroke-width)));
+    border-radius: inherit;
+}
+
+.dx-badge--dot.dx-badge--size-md {
+    width: var(--cmp-badge-dot-size-md) !important;
+    height: var(--cmp-badge-dot-size-md) !important;
+    min-width: var(--cmp-badge-dot-size-md) !important;
+    min-height: var(--cmp-badge-dot-size-md) !important;
+}
+
+.dx-badge--dot.dx-badge--size-lg {
+    width: var(--cmp-badge-dot-size-lg) !important;
+    height: var(--cmp-badge-dot-size-lg) !important;
+    min-width: var(--cmp-badge-dot-size-lg) !important;
+    min-height: var(--cmp-badge-dot-size-lg) !important;
+}
+
+.dx-badge-dot-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-6x);
+}
+
+.dx-badge-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-6x);
+    flex-wrap: wrap;
+}
+
+/* Badge counter — Figma Counter 2119:9198 (HasStroke: viền surface + fill lùi; reverse+stroke: viền đỏ) */
+.dx-badge-counter {
+    /* Surface / ink: ReverseColor đổi qua modifier */
+    --badge-counter-surface: var(--cmp-badge-counter-bg);
+    --badge-counter-ink: var(--cmp-badge-counter-fg);
+
+    width: var(--cmp-badge-counter-circle-size);
+    height: var(--cmp-badge-counter-circle-size);
+    border-radius: var(--cmp-badge-counter-radius);
+    border: var(--cmp-badge-dot-stroke-width) solid transparent;
+    background-color: var(--badge-counter-surface);
+    box-sizing: border-box;
+
+    display: inline-flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    padding-left: var(--cmp-badge-counter-padding-x);
+    padding-right: var(--cmp-badge-counter-padding-x);
+    gap: var(--cmp-badge-counter-gap);
+}
+
+.dx-badge-counter--reverse {
+    --badge-counter-surface: var(--cmp-badge-counter-reverse-bg);
+    --badge-counter-ink: var(--cmp-badge-counter-reverse-fg);
+}
+
+/* HasStroke mặc định: viền sáng + fill đỏ lùi vào */
+.dx-badge-counter--stroke:not(.dx-badge-counter--reverse) {
+    background-color: transparent;
+    border-color: var(--cmp-badge-dot-stroke-color);
+    background-clip: padding-box;
+}
+
+.dx-badge-counter--stroke:not(.dx-badge-counter--reverse) .dx-badge-counter__fill {
+    /* Vùng đỏ lùi vào: table + table-cell căn giữa dọc/ngang (ổn định hơn flex với text +) */
+    display: table;
+    box-sizing: border-box;
+    align-self: stretch;
+    flex: 1 1 auto;
+    width: calc(100% - (2 * var(--cmp-badge-dot-stroke-width)));
+    height: calc(100% - (2 * var(--cmp-badge-dot-stroke-width)));
+    max-width: calc(100% - (2 * var(--cmp-badge-dot-stroke-width)));
+    max-height: calc(100% - (2 * var(--cmp-badge-dot-stroke-width)));
+    min-width: 0;
+    min-height: 0;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+    background-color: var(--badge-counter-surface);
+    border-radius: inherit;
+}
+
+/* Reverse + HasStroke: nền surface, viền đỏ, chữ đỏ (một lớp) */
+.dx-badge-counter--stroke.dx-badge-counter--reverse {
+    background-color: var(--badge-counter-surface);
+    border-color: var(--cmp-badge-counter-reverse-stroke-color);
+    background-clip: border-box;
+}
+
+.dx-badge-counter--multi {
+    width: var(--cmp-badge-counter-multi-w);
+    height: var(--cmp-badge-counter-multi-h);
+    border-radius: var(--cmp-badge-counter-radius);
+}
+
+.dx-badge-counter__text {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--typo-font-family-roboto-sans);
+    font-weight: var(--typo-label-md-font-weight);
+    font-size: var(--cmp-badge-counter-font-size);
+    line-height: var(--cmp-badge-counter-line-height);
+    letter-spacing: var(--cmp-badge-counter-letter-spacing);
+    color: var(--badge-counter-ink);
+}
+
+/* Trong __fill (HasStroke): table-cell — vertical-align middle */
+.dx-badge-counter__fill .dx-badge-counter__text {
+    display: table-cell;
+    flex: none;
+    align-self: auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    vertical-align: middle;
+    text-align: center;
+    line-height: var(--cmp-badge-counter-line-height);
+}
+
+/* Badge field — chip Info/Require cạnh label (Figma Info/Require + pill) */
+.dx-badge-field {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: var(--cmp-badge-field-radius);
+    padding: var(--cmp-badge-field-padding-y) var(--cmp-badge-field-padding-x);
+    font-family: var(--typo-font-family-roboto);
+    font-size: var(--cmp-badge-field-font-size);
+    font-weight: var(--cmp-badge-field-font-weight);
+    line-height: var(--cmp-badge-field-line-height);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.dx-badge-field--compact {
+    padding-left: var(--cmp-badge-field-padding-x-compact);
+    padding-right: var(--cmp-badge-field-padding-x-compact);
+    min-width: var(--cmp-badge-field-compact-min-width);
+}
+
+.dx-badge-field__asterisk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--typo-weight-bold);
+    line-height: 1;
+}
+
+.dx-badge-field--info {
+    background-color: var(--cmp-badge-field-info-bg);
+    color: var(--cmp-badge-field-info-fg);
+    border: var(--border-width-hairline) solid var(--cmp-badge-field-info-border);
+}
+
+/* DxBadgeInfo Done — Figma type=done: 16×16, nền surface, tick dùng token component, viền surface */
+.dx-badge-info-done {
+    box-sizing: border-box;
+    width: var(--cmp-badge-info-done-size);
+    height: var(--cmp-badge-info-done-size);
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    flex-shrink: 0;
+    border: var(--cmp-badge-info-done-stroke-width) solid var(--cmp-badge-info-done-stroke-color);
+    background-color: transparent;
+    border-radius: var(--cmp-badge-info-done-radius);
+}
+
+.dx-badge-info-done__circle {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-circle);
+    background-color: var(--cmp-badge-info-done-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+}
+
+.dx-badge-info-done__check {
+    color: var(--cmp-badge-info-done-icon-fg);
+    font-size: var(--cmp-badge-info-done-check-size);
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dx-badge-field--require {
+    background-color: var(--cmp-badge-field-require-bg);
+    color: var(--cmp-badge-field-require-fg);
+    border: var(--border-width-hairline) solid var(--cmp-badge-field-require-border);
+}
+
+/* DxBadgeRequire — Figma type=require: * trong khung 16×16, roboto/body/md/400 */
+.dx-badge-require {
+    box-sizing: border-box;
+    width: var(--cmp-badge-require-frame-size);
+    height: var(--cmp-badge-require-frame-size);
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    border: none;
+    border-radius: var(--cmp-badge-require-corner-radius);
+    background-color: transparent;
+    font-family: var(--typo-font-family-roboto);
+    font-size: var(--cmp-badge-require-font-size);
+    font-weight: var(--cmp-badge-require-font-weight);
+    line-height: var(--cmp-badge-require-line-height);
+    letter-spacing: var(--cmp-badge-require-letter-spacing);
+    color: var(--cmp-badge-require-color);
+}
+
+.dx-badge-require__symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    font-size: var(--cmp-badge-require-font-size);
+    font-weight: var(--cmp-badge-require-font-weight);
+    line-height: var(--cmp-badge-require-line-height);
+    letter-spacing: var(--cmp-badge-require-letter-spacing);
+    color: inherit;
+}
+
+/* DxBadgeSelected — Figma Info/Counter type=selected (Counter 16×16, viền navy stroke_AUMKPO) */
+.dx-badge-selected {
+    box-sizing: border-box;
+    width: var(--cmp-badge-info-counter-size);
+    height: var(--cmp-badge-info-counter-size);
+    min-width: var(--cmp-badge-info-counter-size);
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    flex-shrink: 0;
+    border: var(--cmp-badge-info-counter-border-width) solid var(--cmp-badge-info-counter-selected-border-color);
+    border-radius: var(--radius-circle);
+    background-color: var(--cmp-badge-info-counter-selected-bg);
+    color: var(--cmp-badge-info-counter-selected-fg);
+}
+
+.dx-badge-selected--multi {
+    width: auto;
+    min-width: var(--cmp-badge-info-counter-size);
+    padding-left: var(--cmp-badge-info-counter-multi-padding-x);
+    padding-right: var(--cmp-badge-info-counter-multi-padding-x);
+    border-radius: var(--radius-pill-full);
+}
+
+.dx-badge-selected__text {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--typo-font-family-roboto);
+    font-size: var(--cmp-badge-info-counter-font-size);
+    font-weight: var(--cmp-badge-info-counter-font-weight);
+    line-height: var(--cmp-badge-info-counter-line-height);
+    letter-spacing: var(--cmp-badge-info-counter-letter-spacing);
+    color: var(--cmp-badge-info-counter-selected-fg);
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* DxBadgeImportant — Figma Info/Counter type=important */
+.dx-badge-important {
+    box-sizing: border-box;
+    width: var(--cmp-badge-info-counter-size);
+    height: var(--cmp-badge-info-counter-size);
+    min-width: var(--cmp-badge-info-counter-size);
+    margin: 0;
+    padding-left: var(--cmp-badge-info-counter-padding-x);
+    padding-right: var(--cmp-badge-info-counter-padding-x);
+    padding-top: 0;
+    padding-bottom: 0;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cmp-badge-info-counter-gap);
+    vertical-align: middle;
+    flex-shrink: 0;
+    border: var(--cmp-badge-info-counter-border-width) solid var(--cmp-badge-info-counter-important-border-color);
+    border-radius: var(--cmp-badge-info-counter-cell-radius);
+    background-color: var(--cmp-badge-info-counter-important-bg);
+    color: var(--cmp-badge-info-counter-important-fg);
+}
+
+.dx-badge-important--multi {
+    width: auto;
+    min-width: var(--cmp-badge-info-counter-size);
+    padding-left: var(--cmp-badge-info-counter-padding-x);
+    padding-right: var(--cmp-badge-info-counter-padding-x);
+    border-radius: var(--radius-pill-full);
+}
+
+.dx-badge-important__text {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--typo-font-family-roboto);
+    font-size: var(--cmp-badge-info-counter-font-size);
+    font-weight: var(--cmp-badge-info-counter-font-weight);
+    line-height: var(--cmp-badge-info-counter-line-height);
+    letter-spacing: var(--cmp-badge-info-counter-letter-spacing);
+    color: var(--cmp-badge-info-counter-important-fg);
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* DxBadgeAvailable — Figma Info/Counter type=available */
+.dx-badge-available {
+    box-sizing: border-box;
+    width: var(--cmp-badge-info-counter-size);
+    height: var(--cmp-badge-info-counter-size);
+    min-width: var(--cmp-badge-info-counter-size);
+    margin: 0;
+    padding-left: var(--cmp-badge-info-counter-padding-x);
+    padding-right: var(--cmp-badge-info-counter-padding-x);
+    padding-top: 0;
+    padding-bottom: 0;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cmp-badge-info-counter-gap);
+    vertical-align: middle;
+    flex-shrink: 0;
+    border: var(--cmp-badge-info-counter-border-width) solid var(--cmp-badge-info-counter-available-border-color);
+    border-radius: var(--cmp-badge-info-counter-cell-radius);
+    background-color: var(--cmp-badge-info-counter-available-bg);
+    color: var(--cmp-badge-info-counter-available-fg);
+}
+
+.dx-badge-available--multi {
+    width: auto;
+    min-width: var(--cmp-badge-info-counter-size);
+    padding-left: var(--cmp-badge-info-counter-padding-x);
+    padding-right: var(--cmp-badge-info-counter-padding-x);
+    border-radius: var(--radius-pill-full);
+}
+
+.dx-badge-available__text {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--typo-font-family-roboto);
+    font-size: var(--cmp-badge-info-counter-font-size);
+    font-weight: var(--cmp-badge-info-counter-font-weight);
+    line-height: var(--cmp-badge-info-counter-line-height);
+    letter-spacing: var(--cmp-badge-info-counter-letter-spacing);
+    color: var(--cmp-badge-info-counter-available-fg);
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* DxBadgeCurrent — Figma Info/Counter type=current */
+.dx-badge-current {
+    box-sizing: border-box;
+    width: var(--cmp-badge-info-counter-size);
+    height: var(--cmp-badge-info-counter-size);
+    min-width: var(--cmp-badge-info-counter-size);
+    margin: 0;
+    padding-left: var(--cmp-badge-info-counter-padding-x);
+    padding-right: var(--cmp-badge-info-counter-padding-x);
+    padding-top: 0;
+    padding-bottom: 0;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cmp-badge-info-counter-gap);
+    vertical-align: middle;
+    flex-shrink: 0;
+    border: var(--cmp-badge-info-counter-border-width) solid var(--cmp-badge-info-counter-current-border-color);
+    border-radius: var(--cmp-badge-info-counter-cell-radius);
+    background-color: var(--cmp-badge-info-counter-current-bg);
+    color: var(--cmp-badge-info-counter-current-fg);
+}
+
+.dx-badge-current--multi {
+    width: auto;
+    min-width: var(--cmp-badge-info-counter-size);
+    padding-left: var(--cmp-badge-info-counter-padding-x);
+    padding-right: var(--cmp-badge-info-counter-padding-x);
+    border-radius: var(--radius-pill-full);
+}
+
+.dx-badge-current__text {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--typo-font-family-roboto);
+    font-size: var(--cmp-badge-info-counter-font-size);
+    font-weight: var(--cmp-badge-info-counter-font-weight);
+    line-height: var(--cmp-badge-info-counter-line-height);
+    letter-spacing: var(--cmp-badge-info-counter-letter-spacing);
+    color: var(--cmp-badge-info-counter-current-fg);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.dx-label-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-4x);
+}
+
+.dx-label-row__text {
+    font-weight: var(--typo-weight-semibold);
+}
+
+.dx-badge--primary {
+    background-color: var(--cmp-badge-tone-primary-bg) !important;
+    color: var(--cmp-badge-tone-primary-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-primary-bg);
+}
+
+.dx-badge--navy {
+    background-color: var(--cmp-badge-tone-navy-bg) !important;
+    color: var(--cmp-badge-tone-navy-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-navy-bg);
+}
+
+.dx-badge--red {
+    background-color: var(--cmp-badge-tone-red-bg) !important;
+    color: var(--cmp-badge-tone-red-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-red-bg);
+}
+
+.dx-badge--teal {
+    background-color: var(--cmp-badge-tone-teal-bg) !important;
+    color: var(--cmp-badge-tone-teal-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-teal-bg);
+}
+
+.dx-badge--purple {
+    background-color: var(--cmp-badge-tone-purple-bg) !important;
+    color: var(--cmp-badge-tone-purple-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-purple-bg);
+}
+
+.dx-badge--yellow {
+    background-color: var(--cmp-badge-tone-yellow-bg) !important;
+    color: var(--cmp-badge-tone-yellow-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-yellow-bg);
+}
+
+.dx-badge--orange {
+    background-color: var(--cmp-badge-tone-orange-bg) !important;
+    color: var(--cmp-badge-tone-orange-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-orange-bg);
+}
+
+.dx-badge--magenta {
+    background-color: var(--cmp-badge-tone-magenta-bg) !important;
+    color: var(--cmp-badge-tone-magenta-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-magenta-bg);
+}
+
+.dx-badge--violet {
+    background-color: var(--cmp-badge-tone-violet-bg) !important;
+    color: var(--cmp-badge-tone-violet-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-violet-bg);
+}
+
+.dx-badge--blue {
+    background-color: var(--cmp-badge-tone-blue-bg) !important;
+    color: var(--cmp-badge-tone-blue-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-blue-bg);
+}
+
+.dx-badge--brown {
+    background-color: var(--cmp-badge-tone-brown-bg) !important;
+    color: var(--cmp-badge-tone-brown-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-brown-bg);
+}
+
+.dx-badge--gray {
+    background-color: var(--cmp-badge-tone-gray-bg) !important;
+    color: var(--cmp-badge-tone-gray-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-gray-bg);
+}
+
+.dx-badge--secondary {
+    background-color: var(--cmp-button-secondary-bg-default) !important;
+    color: var(--cmp-button-secondary-fg-default) !important;
+    border: var(--border-width-hairline) solid transparent !important;
+}
+
+/* Dot "neutral" (demo Secondary không viền) — gần Figma color=grey, không dùng nền pill secondary */
+.dx-badge--secondary.dx-badge--dot {
+    border: none !important;
+    background-color: var(--cmp-badge-tone-gray-bg) !important;
+    color: transparent !important;
+    --badge-dot-bg: var(--cmp-badge-tone-gray-bg);
+}
+
+.dx-badge--success {
+    background-color: var(--cmp-badge-tone-success-bg) !important;
+    color: var(--cmp-badge-tone-success-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-success-bg);
+}
+
+.dx-badge--danger {
+    background-color: var(--cmp-badge-tone-danger-bg) !important;
+    color: var(--cmp-badge-tone-danger-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-danger-bg);
+}
+
+.dx-badge--warning {
+    background-color: var(--cmp-badge-tone-warning-bg) !important;
+    color: var(--cmp-badge-tone-warning-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-warning-bg);
+}
+
+.dx-badge--info {
+    background-color: var(--cmp-badge-tone-info-bg) !important;
+    color: var(--cmp-badge-tone-info-fg) !important;
+    --badge-dot-bg: var(--cmp-badge-tone-info-bg);
+}
+

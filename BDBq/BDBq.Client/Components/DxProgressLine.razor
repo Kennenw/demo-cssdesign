@@ -1,0 +1,108 @@
+@namespace BDBq.Client.Components
+@using System.Linq
+
+@*
+  Progress KPI (Figma ảnh 1 — cột phải: thanh tuyến tính + nhãn).
+  Dạng thanh ngang: nhãn trái/phải (DxProgressInfoRow) + thanh tiến độ (Mud).
+  Lớp gốc: <c>dx-progress-line</c>, <c>dx-progress-kpi dx-progress-kpi--line</c>.
+  Md: gap spacing-4x, line 6px + radius-2x. Sm: gap spacing-2x, line 4px + spacing-1x.
+
+  Tham số: LineSize / LineTheme / LeadingText / TrailingText / ProgressValue — phân biệt với DxProgressCircle (Circle*).
+*@
+<div class="@RootClass" style="@WidthStyle">
+    <DxProgressInfoRow LeadingText="@LeadingText"
+                       TrailingText="@TrailingText"
+                       Width="100%"
+                       AdditionalCssClass="dx-progress-line__row" />
+    <DxMudProgressBar Value="@ProgressValue"
+                      Min="@ProgressMin"
+                      Max="@ProgressMax"
+                      Size="@MudBarSize"
+                      Color="@EffectiveFillColor"
+                      Rounded="true"
+                      Indeterminate="@Indeterminate"
+                      AdditionalCssClass="dx-progress-line__bar" />
+</div>
+
+@code {
+    /// <summary>
+    /// Kích thước block Progress KPI dạng line (Figma).
+    /// <see cref="Md"/>: ~100×28 (14 + spacing-4x + 6). <see cref="Sm"/>: ~100×22 (14 + spacing-2x + 4).
+    /// </summary>
+    public enum ProgressLineSize
+    {
+        Sm,
+        Md
+    }
+
+    /// <summary>Theme màu fill/track cho thanh (mockup ảnh 1). <see cref="None"/> = chỉ dùng <see cref="FillColor"/> + token <c>--cmp-progress-line-fill-default</c> / legacy <c>--progress-line-fill</c>.</summary>
+    public enum ProgressLineTheme
+    {
+        None,
+        Neutral,
+        Danger,
+        Warning,
+        Success
+    }
+
+    [Parameter] public ProgressLineSize LineSize { get; set; } = ProgressLineSize.Md;
+
+    [Parameter] public ProgressLineTheme LineTheme { get; set; } = ProgressLineTheme.None;
+
+    [Parameter] public string LeadingText { get; set; } = "Text";
+
+    [Parameter] public string TrailingText { get; set; } = "Text";
+
+    /// <summary>Giá trị tiến độ thanh (theo thang ProgressMin–ProgressMax).</summary>
+    [Parameter] public double ProgressValue { get; set; }
+
+    [Parameter] public double ProgressMin { get; set; } = 0;
+
+    [Parameter] public double ProgressMax { get; set; } = 100;
+
+    [Parameter] public bool Indeterminate { get; set; }
+
+    /// <summary>Màu fill thanh (mặc định Warning — override bằng CSS <c>--cmp-progress-line-fill-default</c> hoặc <c>--progress-line-fill</c> nếu cần).</summary>
+    [Parameter] public DxMudProgressBar.ProgressBarColor FillColor { get; set; } = DxMudProgressBar.ProgressBarColor.Warning;
+
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    /// <summary>Rộng block (mặc định <c>--cmp-progress-line-width</c>). Ví dụ <c>100%</c>.</summary>
+    [Parameter] public string? Width { get; set; }
+
+    private string RootClass =>
+        string.Join(" ",
+            new[]
+            {
+                "dx-progress-line",
+                "dx-progress-kpi",
+                "dx-progress-kpi--line",
+                LineSize == ProgressLineSize.Sm ? "dx-progress-line--sm" : "dx-progress-line--md",
+                ThemeClass,
+                AdditionalCssClass
+            }.Where(static s => !string.IsNullOrWhiteSpace(s)));
+
+    private string? ThemeClass =>
+        LineTheme switch
+        {
+            ProgressLineTheme.Neutral => "dx-progress-line--theme-neutral",
+            ProgressLineTheme.Danger => "dx-progress-line--theme-danger",
+            ProgressLineTheme.Warning => "dx-progress-line--theme-warning",
+            ProgressLineTheme.Success => "dx-progress-line--theme-success",
+            _ => null
+        };
+
+    private DxMudProgressBar.ProgressBarColor EffectiveFillColor =>
+        LineTheme != ProgressLineTheme.None
+            ? DxMudProgressBar.ProgressBarColor.Inherit
+            : FillColor;
+
+    private string? WidthStyle =>
+        string.IsNullOrWhiteSpace(Width) ? null : $"width:{Width};";
+
+    /// <summary>Luôn dùng Size Medium của Mud cho md (chiều cao 6px do CSS); Sm dùng Small (4px).</summary>
+    private DxMudProgressBar.ProgressBarSize MudBarSize =>
+        LineSize == ProgressLineSize.Sm
+            ? DxMudProgressBar.ProgressBarSize.Small
+            : DxMudProgressBar.ProgressBarSize.Medium;
+}

@@ -1,0 +1,104 @@
+@using DevExpress.Blazor
+@namespace BDBq.Client.Components
+
+<DxButton
+    CssClass="@CssClass"
+    RenderStyle="@DxRenderStyle"
+    Enabled="@Enabled"
+    Click="OnClick">
+    @if (IconOnly)
+    {
+        <span class="dx-custom-primary-button__icon">@(LeftIcon ?? ChildContent)</span>
+    }
+    else
+    {
+        <span class="dx-custom-primary-button__icon" hidden="@(!HasLeftIcon)">@LeftIcon</span>
+        <span class="dx-custom-primary-button__label">@ChildContent</span>
+        <span class="dx-custom-primary-button__icon" hidden="@(!HasRightIcon)">@RightIcon</span>
+    }
+</DxButton>
+
+@code {
+    public enum ButtonSize
+    {
+        Md,
+        Sm,
+        Xs
+    }
+
+    public enum ButtonColor
+    {
+        Primary,
+        Secondary,
+        Outline,
+        Ghost
+    }
+
+    /// <summary>RoundedMedium → --radius-6x | RoundedFull → --radius-12x (app.tokens); ghost bỏ qua shape.</summary>
+    public enum ButtonShape
+    {
+        RoundedMedium,
+        RoundedFull
+    }
+
+    [Parameter] public bool Enabled { get; set; } = true;
+
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? LeftIcon { get; set; }
+    [Parameter] public RenderFragment? RightIcon { get; set; }
+    [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Md;
+    [Parameter] public ButtonColor Color { get; set; } = ButtonColor.Primary;
+    /// <summary>Figma content-type icon-only — square control; icon từ LeftIcon hoặc ChildContent.</summary>
+    [Parameter] public bool IconOnly { get; set; }
+    [Parameter] public ButtonShape Shape { get; set; } = ButtonShape.RoundedMedium;
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    private ButtonRenderStyle DxRenderStyle => Color switch
+    {
+        ButtonColor.Secondary => ButtonRenderStyle.Secondary,
+        ButtonColor.Outline => ButtonRenderStyle.Secondary,
+        ButtonColor.Ghost => ButtonRenderStyle.Link,
+        _ => ButtonRenderStyle.Primary
+    };
+
+    private string CssClass
+        => string.Join(' ', new[]
+        {
+            GetBaseSizeClass(),
+            GetColorClass(),
+            GetShapeClass(),
+            IconOnly ? "dx-custom-primary-button--icon-only" : null,
+            AdditionalCssClass
+        }.Where(static s => !string.IsNullOrWhiteSpace(s)));
+
+    private bool HasLeftIcon => LeftIcon is not null;
+    private bool HasRightIcon => RightIcon is not null;
+
+    private string GetBaseSizeClass() =>
+        Size switch
+        {
+            ButtonSize.Sm => "dx-custom-primary-button dx-custom-primary-button--sm",
+            ButtonSize.Xs => "dx-custom-primary-button dx-custom-primary-button--xs",
+            _ => "dx-custom-primary-button dx-custom-primary-button--md"
+        };
+
+    private string GetColorClass() =>
+        Color switch
+        {
+            ButtonColor.Secondary => "dx-custom-primary-button--secondary",
+            ButtonColor.Outline => "dx-custom-primary-button--outline",
+            ButtonColor.Ghost => "dx-custom-primary-button--ghost",
+            _ => "dx-custom-primary-button--primary"
+        };
+
+    private string? GetShapeClass()
+    {
+        if (Shape != ButtonShape.RoundedFull)
+            return null;
+        /* Ghost + text: vẫn bo ghost; ghost + icon-only: cho phép pill/tròn (vd. Button/Media add) */
+        if (Color == ButtonColor.Ghost && !IconOnly)
+            return null;
+        return "dx-custom-primary-button--shape-full";
+    }
+}

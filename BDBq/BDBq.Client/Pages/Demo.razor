@@ -1,0 +1,76 @@
+@using BDBq.Client.Components
+@page "/demo"
+@rendermode InteractiveWebAssembly
+
+<h1>UI Demo</h1>
+
+<p>
+    Demo DevExpress button component với CSS tokens.
+    Xem đầy đủ type / size / shape / icon-only tại <a href="/button-demo">Button Demo</a>.
+    Calendar demo riêng tại <a href="/calendar-demo">Calendar Demo</a>.
+</p>
+
+<h3>Single button – sizes</h3>
+<div class="mb-3">
+    <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Md" OnClick="@OnDevExpressClick">
+        Text (md)
+    </DxPrimaryButton>
+</div>
+<div class="mb-3">
+    <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Sm" OnClick="@OnDevExpressClick">
+        Text (sm)
+    </DxPrimaryButton>
+</div>
+<div class="mb-3">
+    <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Xs" OnClick="@OnDevExpressClick">
+        Text (xs)
+    </DxPrimaryButton>
+</div>
+
+<h3 class="mt-4">Single button – icons left/right</h3>
+<div class="mb-3">
+    <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Md">
+        <ChildContent>
+            Text
+        </ChildContent>
+        <LeftIcon>
+            <span>◯</span>
+        </LeftIcon>
+        <RightIcon>
+            <span>◯</span>
+        </RightIcon>
+    </DxPrimaryButton>
+</div>
+
+<h3 class="mt-4">Button group (3618:5330)</h3>
+<DxCustomButtonGroup AdditionalCssClass="mb-3">
+    <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Md">
+        Left
+    </DxPrimaryButton>
+    <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Md">
+        Right
+    </DxPrimaryButton>
+</DxCustomButtonGroup>
+
+<p class="mt-4"><strong>Log:</strong> @message</p>
+
+@code {
+    private string message = "Chưa có action nào.";
+    private Task OnDevExpressClick(MouseEventArgs _)
+    {
+        message = "Bạn vừa bấm DevExpress Primary Button.";
+        return Task.CompletedTask;
+    }
+
+    private Task OnBlazoriseClick()
+    {
+        message = "Bạn vừa bấm Blazorise Button.";
+        return Task.CompletedTask;
+    }
+
+    private void OnMudClick(MouseEventArgs _)
+    {
+        message = "Bạn vừa bấm MudBlazor Button.";
+    }
+
+}

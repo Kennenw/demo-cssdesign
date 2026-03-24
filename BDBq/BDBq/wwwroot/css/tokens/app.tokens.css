@@ -1,0 +1,988 @@
+/**
+ * App design tokens — một file :root dùng chung toàn bộ component.
+ * Import trước file này: css/tokens/xspire-tokens.css (HQSOFT Design System).
+ * --cmp-button-* map màu/icon/elevation sang xspire; --elevation-bottom-1 lấy từ xspire §5.
+ */
+:root {
+    /* App shell — base typography (html/body) */
+    --app-body-font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    /* Design tokens */
+    --radius-6x: 12px;
+    --radius-4x: 8px;
+    --radius-5x: 10px;
+    --spacing-0x: 0px;
+    --spacing-1x: 2px; /* Figma spacing/spacing-1x — bo progress line sm */
+    --spacing-2x: 4px;
+    --spacing-4x: 8px;
+    --spacing-6x: 12px;
+    --spacing-8x: 16px;
+    /* Khoảng cách không theo bộ 4px (Figma) */
+    --spacing-10px: 10px;
+    /* Figma Badge Counter multi-digit background layout_2TQLUO */
+    --spacing-25px: 25px;
+    --spacing-14px: 14px;
+    /* Figma KPI line track md 6×100 */
+    --spacing-6px: 6px;
+    --btn-gap: 8px;
+
+    /* Typography — dùng chung (Figma roboto/label/md/400, v.v.) */
+    --typo-label-md-font-size: var(--font-label-md-size);
+    --typo-label-md-font-weight: var(--font-weight-regular);
+    --typo-label-md-line-height: var(--font-label-md-height);
+    --typo-label-lg-font-size: var(--font-label-lg-size);
+    --typo-label-lg-font-weight: var(--font-weight-regular);
+    --typo-label-lg-line-height: var(--font-label-lg-height);
+    --typo-letter-spacing-tight: -0.02em;
+    --typo-weight-bold: var(--font-weight-bold);
+    --typo-weight-medium: var(--font-weight-medium);
+    --typo-weight-semibold: 600;
+    --typo-font-family-roboto: var(--font-family-base);
+    --typo-font-family-roboto-sans: var(--font-family-base);
+    --typo-leading-none: 1;
+    --typo-leading-tight: 1.2;
+    --typo-body-lg-font-size: var(--font-body-lg-size);
+    /* Figma roboto/body/sm/700 — % giữa vòng Progress circle md */
+    --typo-body-sm-font-size: var(--font-body-sm-size);
+    --typo-body-sm-font-weight: var(--font-weight-bold);
+    --typo-body-sm-line-height: var(--font-body-sm-height);
+    /* Figma roboto/heading/sm/700 — % giữa vòng Progress circle xl */
+    --typo-heading-sm-font-size: var(--font-heading-sm-size);
+    --typo-heading-sm-line-height: var(--font-heading-sm-height);
+
+    /* Motion */
+    --motion-duration-short: 0.2s;
+    --motion-easing-default: ease;
+
+    /* Bo pill đầy (thanh progress) */
+    --radius-pill-full: 9999px;
+    /* Figma radius/radius-Nx (1 unit = 2px trong scale hiện tại) */
+    --radius-8x: 16px;
+    --radius-10x: 20px;
+    --radius-12x: 24px;
+    --radius-circle: 50%;
+
+    /* Semantic surface/outline colors follow xspire naming */
+
+    /* Bảng màu phục vụ progress (Material-like) */
+    --color-gray-300: #E0E0E0;
+    --color-gray-500: #9E9E9E;
+    --color-gray-blue-50: #ECEFF1;
+    --color-gray-blue-400: #90A4AE;
+    --color-gray-blue-600: #546E7A;
+    --color-gray-blue-700: #455A64;
+    --color-gray-blue-800: #37474F;
+    --color-red-50: #FFEBEE;
+    --color-red-500: #F44336;
+    --color-orange-50: #FFF8E1;
+    --color-orange-a400: #FF9100;
+    --color-orange-800: #E65100;
+    --color-green-50: #E8F5E9;
+    --color-green-a400: #00C853;
+    --color-teal-800: #00695C;
+    --color-indigo-50: #E8EAF6;
+    --color-yellow-60: #F5A202;
+
+    /* Navy scale — Figma parent palette (Button fill_U8JO06 / hover / pressed / disabled) */
+    --color-navy-20: #D3D7E5;
+    --color-navy-60: #21367B;
+    --color-navy-70: #1A2B62;
+    --color-navy-80: #14204A;
+
+    /* Align semantic primary with navy-60 (Figma fill_U8JO06) */
+
+    /* Typography — Figma text styles roboto/title/md/500 & roboto/title/sm/500 */
+    --typo-title-md-font-size: var(--font-title-md-size);
+    --typo-title-md-font-weight: var(--font-weight-medium);
+    --typo-title-md-line-height: var(--font-title-md-height);
+    --typo-title-sm-font-size: var(--font-title-sm-size);
+    --typo-title-sm-font-weight: var(--font-weight-medium);
+    --typo-title-sm-line-height: var(--font-title-sm-height);
+
+    /* Elevation — dùng xspire-tokens.css §5 (--elevation-color + --elevation-bottom-1); không định nghĩa lại */
+
+    /*
+     * Button 7307:489 — layout/spacing từ Figma YAML; màu & icon map → xspire-tokens (palette + theme §1, icon §3)
+     * Row padding/gap: md layout_TU23BT padding 12px 16px gap 8px | sm layout_EK232F 8px 12px gap 8px | xs layout_5THTEF 4px 8px gap 8px
+     * Hit / background: md layout_TUDU2X 118×44 | sm layout_NXNY13 99×32 | xs layout_79QPED 91×24
+     * ButtonShape: RoundedMedium → radius/radius-6x (12px) mọi size | RoundedFull → radius/radius-12x (24px) mọi size
+     * Label line box: layout_HKNJL0 height 20 (md) | layout_CVFCB9 height 16 (sm|xs); text roboto/title/md|sm/500
+     * Icon slot: layout_P4DRUM 20×20 + icon-font/sm/300 | layout_VU52A2 16×16 + icon-font/xs/300
+     * Icon-only frame: padding đều 4 phía — md spacing-6x×4 (12px) | sm spacing-4x×4 (8px) | xs spacing-2x×4 (4px); nền 44×44 | 32×32 | 24×24 (layout_978QM7 / ITZ4LM / 6208UY); khai báo trong dx-custom-primary-button.css
+     * Màu: primary fill_U8JO06 #21367B / hover fill_6E9GTQ #1A2B62 / pressed fill_2Z9TXZ #14204A / disabled fill_WITTHR #D3D7E5
+     *       chữ+icon trên primary fill_AB3YGS #FCFCFD | secondary chữ fill_HFPQEC #0F1014 | viền stroke_NQFA4N #D6D6D8 1px
+     *       outline strokes stroke_AUMKPO…J2RU8E | sm primary disabled nền fill_AQMDWW #9D9DA0 (7307:678)
+     */
+    --cmp-button-font-family: var(--typo-font-family-roboto);
+    --cmp-button-letter-spacing: var(--typo-letter-spacing-tight); /* guideline Web −2% */
+    --cmp-button-border-width: 1px; /* Figma stroke 1px */
+    --cmp-button-gap: var(--spacing-4x); /* layout gap 8px = §4.2 spacing-4x */
+
+    --cmp-button-line-height-md: 150%; /* layout_HKNJL0 height (khác --font-title-md-height 24px) */
+    --cmp-button-line-height-sm-xs: 150%; /* layout_CVFCB9 */
+    --cmp-button-icon-slot-md: var(--icon-font-sm-300-size); /* 20×20 */
+    --cmp-button-icon-slot-sm-xs: var(--icon-font-xs-300-size); /* 16×16 */
+    --cmp-button-icon-font-family: var(--icon-library);
+    --cmp-button-icon-font-weight: var(--icon-weight-light);
+    --cmp-button-icon-font-size-md: var(--icon-font-sm-300-size);
+    --cmp-button-icon-font-size-sm-xs: var(--icon-font-xs-300-size);
+    --cmp-button-icon-line-height: var(--typo-leading-none);
+
+    /* RoundedMedium / RoundedFull — map ButtonShape → §4.3 radius (mọi size) */
+    --cmp-button-radius-rounded-medium: var(--spacing-6x);
+    --cmp-button-radius-rounded-full: var(--radius-12x);
+
+    /* rounded-medium — md | sm | xs */
+    --cmp-button-padding-y-md: var(--spacing-6x);
+    --cmp-button-padding-x-md: var(--spacing-8x);
+    --cmp-button-min-height-md: 44px; /* layout_TUDU2X */
+
+    --cmp-button-padding-y-sm: var(--spacing-4x);
+    --cmp-button-padding-x-sm: var(--spacing-6x);
+    --cmp-button-min-height-sm: 32px; /* layout_NXNY13 */
+
+    --cmp-button-padding-y-xs: var(--spacing-2x);
+    --cmp-button-padding-x-xs: var(--spacing-4x);
+    --cmp-button-min-height-xs: 24px; /* layout_79QPED */
+
+    /* Ghost — Figma borderRadius 8px = radius-4x */
+    --cmp-button-radius-ghost: var(--radius-4x);
+
+    /* Primary — palette navy + on-primary (xspire §1); fill_U8JO06… / WITTHR / AQMDWW = Figma */
+    --cmp-button-primary-bg-default: var(--color-navy-60);
+    --cmp-button-primary-bg-hover: var(--color-navy-70);
+    --cmp-button-primary-bg-pressed: var(--color-navy-80);
+    --cmp-button-primary-bg-disabled: var(--color-navy-20);
+    --cmp-button-primary-bg-disabled-sm-text: var(--color-on-surface-2); /* ~fill_AQMDWW 7307:678 */
+    --cmp-button-primary-fg: var(--color-on-primary);
+    --cmp-button-primary-fg-disabled: color-mix(in srgb, var(--color-on-primary) 72%, transparent);
+
+    /* Secondary — surface / outline / on-surface (theme §1) */
+    --cmp-button-secondary-bg-default: var(--color-surface);
+    --cmp-button-secondary-bg-hover: var(--color-surface-1);
+    --cmp-button-secondary-bg-pressed: var(--color-surface-disable);
+    --cmp-button-secondary-bg-disabled: var(--color-surface-disable);
+    --cmp-button-secondary-border: var(--color-outline);
+    --cmp-button-secondary-border-disabled: var(--color-outline-1);
+    --cmp-button-secondary-fg-default: var(--color-on-surface);
+    --cmp-button-secondary-fg-disabled: color-mix(in srgb, var(--color-on-surface) 38%, transparent);
+
+    /* Outline — primary + navy steps; nền tint = color-mix primary (mockup) */
+    --cmp-button-outline-border-default: var(--color-primary);
+    --cmp-button-outline-border-hover: var(--color-navy-70);
+    --cmp-button-outline-border-pressed: var(--color-navy-80);
+    --cmp-button-outline-border-disabled: var(--color-navy-20);
+    --cmp-button-outline-fg-default: var(--color-primary);
+    --cmp-button-outline-fg-hover: var(--color-navy-70);
+    --cmp-button-outline-fg-pressed: var(--color-navy-80);
+    --cmp-button-outline-fg-disabled: var(--color-navy-20);
+    --cmp-button-outline-bg-default: transparent;
+    --cmp-button-outline-bg-hover: color-mix(in srgb, var(--color-primary) 6%, transparent);
+    --cmp-button-outline-bg-pressed: color-mix(in srgb, var(--color-primary) 10%, transparent);
+
+    /* Ghost — cùng trục màu primary; label §2 --font-weight-bold */
+    --cmp-button-ghost-fg-default: var(--color-primary);
+    --cmp-button-ghost-fg-hover: var(--color-navy-70);
+    --cmp-button-ghost-fg-pressed: var(--color-navy-80);
+    --cmp-button-ghost-fg-disabled: color-mix(in srgb, var(--color-primary) 34%, transparent);
+    --cmp-button-ghost-label-font-weight: var(--font-weight-bold);
+
+    /*
+     * Button group — Figma component set 3618:5330 (layout_LS9R1A / quantity variants)
+     * Row, gap 12px; không track/padding (khác Segmented 3628:10217).
+     */
+    --cmp-button-group-gap: var(--spacing-6x);
+
+    /*
+     * Button/Media — Figma 3618:6003; bo góc & viền dùng chung trục DxPrimaryButton (--cmp-button-*)
+     * add-more: nút icon-only 72×72; icon FA 6 Pro solid 40px / −2% (Figma text style); preview 200×200
+     */
+    --cmp-button-media-add-padding-y: 40px;
+    --cmp-button-media-add-padding-x: 64px;
+    --cmp-button-media-add-row-gap: var(--spacing-10px);
+    --cmp-button-media-add-stack-gap: var(--spacing-6x);
+    --cmp-button-media-add-icon-size: 72px;
+    --cmp-button-media-add-icon-bg: var(--color-outline-2);
+    --cmp-button-media-add-icon-bg-hover: var(--color-surface-1);
+    --cmp-button-media-add-icon-bg-active: var(--color-outline);
+    /* Add icon — Font Awesome 6 Pro Solid (Figma icon-font spec) */
+    --cmp-button-media-add-icon-fa-size: 40px;
+    --cmp-button-media-add-icon-fa-letter-spacing: -0.02em;
+    --cmp-button-media-add-text-color: var(--color-navy-60);
+    --cmp-button-media-add-icon-color: var(--color-on-surface);
+    --cmp-button-media-preview-size: 200px;
+    --cmp-button-media-row-gap: var(--spacing-10px);
+    --cmp-button-media-overlay-padding: var(--spacing-6x);
+    --cmp-button-media-info-top: 152px;
+    --cmp-button-media-play-inset: 78px;
+    /* Nút play: lớp xám mờ trên thumb (mẫu UI), không dùng nền trắng */
+    --cmp-button-media-play-scrim: rgb(15 16 20 / 0.42);
+    --cmp-button-media-play-scrim-hover: rgb(15 16 20 / 0.52);
+    --cmp-button-media-play-scrim-active: rgb(15 16 20 / 0.58);
+    /* Badge video: pill xám bán trong suốt */
+    --cmp-button-media-badge-video-bg: rgb(15 16 20 / 0.45);
+    --cmp-button-media-badge-video-fg: var(--color-surface);
+    /* Badge image: pill xanh + check trắng */
+    --cmp-button-media-badge-image-width: 63px;
+    --cmp-button-media-badge-image-height: 24px;
+    --cmp-button-media-badge-image-radius: var(--radius-6x);
+    --cmp-button-media-badge-image-padding-y: var(--spacing-2x);
+    --cmp-button-media-badge-image-padding-x: var(--spacing-4x);
+    --cmp-button-media-badge-image-gap: var(--spacing-4x);
+    --cmp-button-media-badge-image-bg: var(--color-green-60);
+    --cmp-button-media-badge-image-fg: var(--color-white-100);
+    --cmp-button-media-badge-image-font-family: var(--typo-font-family-roboto);
+    --cmp-button-media-badge-image-font-size: var(--typo-label-md-font-size);
+    --cmp-button-media-badge-image-font-weight: var(--font-weight-regular);
+    --cmp-button-media-badge-image-line-height: 1.5;
+    --cmp-button-media-badge-image-letter-spacing: var(--typo-letter-spacing-tight);
+    /* Checker placeholder tile */
+    --cmp-button-media-placeholder-bg: #d8d8d8;
+    --cmp-button-media-placeholder-cell: #bcbcbc;
+    --cmp-button-media-placeholder-cell-size: 16px;
+    --cmp-button-media-placeholder-offset-a: 8px;
+    --cmp-button-media-placeholder-offset-b: -8px;
+
+    /*
+     * Segmented — Figma 3628:10217 / track layout_BOVYM2 (fill_YNNRCX #F3F3F4)
+     * gap + padding 4px; radius 8px
+     */
+    --cmp-segmented-track-bg: var(--color-outline-2);
+    --cmp-segmented-track-padding: var(--spacing-2x);
+    --cmp-segmented-track-gap: var(--spacing-2x);
+    --cmp-segmented-track-radius: var(--radius-4x);
+    --cmp-segmented-item-radius: var(--radius-4x);
+
+    /* Badge tokens */
+    /*
+     * Badge Dot — Figma COMPONENT_SET Dot 2117:5083
+     * layout_D87R1M 8×8 (size=md), layout_J5NGXA 10×10 (size=lg)
+     * Viền has-stroke: 1px (hairline) + #FCFCFD → --color-surface
+     */
+    --cmp-badge-dot-size-md: var(--spacing-4x);
+    --cmp-badge-dot-size-lg: var(--spacing-10px);
+    --cmp-badge-dot-stroke-color: var(--color-surface);
+    --cmp-badge-dot-radius: var(--radius-circle);
+    --cmp-badge-radius: var(--radius-pill-full);
+    --cmp-badge-padding-y: var(--spacing-2x);
+    --cmp-badge-padding-x: var(--spacing-4x);
+    --cmp-badge-font-size-md: 12px;
+    --cmp-badge-font-size-lg: 14px;
+    --cmp-badge-tone-primary-bg: var(--color-navy-60);
+    --cmp-badge-tone-primary-fg: var(--color-white-100);
+    --cmp-badge-tone-navy-bg: var(--color-navy-60);
+    --cmp-badge-tone-navy-fg: var(--color-white-100);
+    --cmp-badge-tone-red-bg: #D50000;
+    --cmp-badge-tone-red-fg: #ffffff;
+    --cmp-badge-tone-teal-bg: #00A693;
+    --cmp-badge-tone-teal-fg: #ffffff;
+    --cmp-badge-tone-purple-bg: #7C2DFF;
+    --cmp-badge-tone-purple-fg: #ffffff;
+    --cmp-badge-tone-yellow-bg: #F5B400;
+    --cmp-badge-tone-yellow-fg: #1f1f1f;
+    --cmp-badge-tone-orange-bg: #FF6A00;
+    --cmp-badge-tone-orange-fg: #ffffff;
+    --cmp-badge-tone-magenta-bg: #E4007F;
+    --cmp-badge-tone-magenta-fg: #ffffff;
+    --cmp-badge-tone-violet-bg: #5B21B6;
+    --cmp-badge-tone-violet-fg: #ffffff;
+    --cmp-badge-tone-blue-bg: #2F80ED;
+    --cmp-badge-tone-blue-fg: #ffffff;
+    --cmp-badge-tone-brown-bg: #C56B00;
+    --cmp-badge-tone-brown-fg: #ffffff;
+    --cmp-badge-tone-gray-bg: #9E9E9E;
+    --cmp-badge-tone-gray-fg: #ffffff;
+    --cmp-badge-tone-success-bg: #2e7d32;
+    --cmp-badge-tone-success-fg: #ffffff;
+    --cmp-badge-tone-danger-bg: #c62828;
+    --cmp-badge-tone-danger-fg: #ffffff;
+    --cmp-badge-tone-warning-bg: #ffb300;
+    --cmp-badge-tone-warning-fg: #1f1f1f;
+    --cmp-badge-tone-info-bg: #0288d1;
+    --cmp-badge-tone-info-fg: #ffffff;
+
+    /* Badge counter — Figma COMPONENT_SET Counter 2119:9198 */
+    --radius-2x: 4px;
+    /*
+     * single: layout_BQVOV6 / layout_N768IX 16×16, borderRadius 8px (rounded-medium)
+     * multi bg: layout_2TQLUO 25×16; frame padding 0 4px / gap 4px (layout_BQVOV6)
+     * fill_FHOXTY #D92332, chữ trên nền đỏ fill_AB3YGS #FCFCFD
+     * has-stroke: stroke_2HFN8X; reverse+stroke: stroke_XFE7XR #D92332
+     * text: roboto/label/sm/400 — cùng số đo badge-selected (khai báo sau trong file)
+     */
+    --cmp-badge-counter-circle-size: var(--spacing-8x);
+    --cmp-badge-counter-multi-w: var(--spacing-25px);
+    --cmp-badge-counter-multi-h: var(--spacing-8x);
+    --cmp-badge-counter-radius: var(--radius-4x);
+    /* Nền full-bleed 16×16 / 25×16 — không thêm padding (Figma: padding trên frame autolayout, BG absolute) */
+    --cmp-badge-counter-gap: var(--spacing-0x);
+    --cmp-badge-counter-padding-x: var(--spacing-0x);
+    --cmp-badge-counter-bg: #D92332;
+    --cmp-badge-counter-fg: var(--color-surface);
+    --cmp-badge-counter-reverse-bg: var(--color-surface);
+    --cmp-badge-counter-reverse-fg: var(--cmp-badge-counter-bg);
+    --cmp-badge-counter-reverse-stroke-color: var(--cmp-badge-counter-bg);
+    --cmp-badge-counter-font-size: 10px;
+    --cmp-badge-counter-line-height: 1.5;
+    --cmp-badge-counter-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-badge-counter-text-nudge-y: 0px;
+
+    /*
+     * Badge Info/Require — Figma COMPONENT_SET Info/Require 2119:9480
+     * type=done: layout_VU52A2 16×16; nền fill_AB3YGS, icon fill_FQ4PYK #04A489, viền stroke_2HFN8X
+     * type=require: * roboto/body/md/400, fill_FHOXTY (stressful red)
+     * Chip info/require (nhãn form): giữ palette Material-like
+     */
+    --cmp-badge-field-radius: var(--radius-4x);
+    --cmp-badge-field-padding-y: var(--spacing-1x);
+    --cmp-badge-field-padding-x: var(--spacing-4x);
+    --cmp-badge-field-padding-x-compact: var(--spacing-2x);
+    --cmp-badge-field-compact-min-width: 1.25em;
+    --cmp-badge-field-font-size: 11px;
+    --cmp-badge-field-font-weight: 500;
+    --cmp-badge-field-line-height: 1.2;
+    --cmp-badge-field-info-bg: #E3F2FD;
+    --cmp-badge-field-info-fg: #01579B;
+    --cmp-badge-field-info-border: #B3E5FC;
+    --cmp-badge-field-require-bg: #FFEBEE;
+    --cmp-badge-field-require-fg: #C62828;
+    --cmp-badge-field-require-border: #FFCDD2;
+
+    --cmp-badge-info-done-size: var(--spacing-8x);
+    --cmp-badge-info-done-radius: var(--radius-circle);
+    --cmp-badge-info-done-stroke-width: var(--cmp-badge-dot-stroke-width);
+    --cmp-badge-info-done-stroke-color: var(--cmp-badge-dot-stroke-color);
+    --cmp-badge-info-done-surface: #04A489;
+    --cmp-badge-info-done-icon-fg: var(--color-surface);
+    --cmp-badge-info-done-check-size: 9px;
+    --cmp-badge-info-done-check-nudge-y: 0px;
+
+    --cmp-badge-require-frame-size: var(--spacing-8x);
+    --cmp-badge-require-font-size: var(--typo-label-lg-font-size);
+    --cmp-badge-require-font-weight: var(--typo-label-md-font-weight);
+    --cmp-badge-require-line-height: 1.5;
+    --cmp-badge-require-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-badge-require-corner-radius: var(--radius-2x);
+    --cmp-badge-require-color: var(--cmp-badge-counter-bg);
+
+
+    /*
+     * Info/Counter — Figma COMPONENT_SET Info/Counter 2119:9389
+     * Counter instance layout_3EYJH4: 16×16, padding 0 4, gap 4, borderRadius 8px; text roboto/label/sm/400
+     * type=selected: stroke_AUMKPO + chữ fill_U8JO06; type=current: nền primary + chữ surface;
+     * type=important / available: nền trong Counter (opacity) + chữ semantic
+     */
+    --cmp-badge-info-counter-size: var(--spacing-8x);
+    --cmp-badge-info-counter-padding-x: var(--spacing-2x);
+    --cmp-badge-info-counter-gap: var(--spacing-2x);
+    --cmp-badge-info-counter-border-width: var(--cmp-badge-dot-stroke-width);
+    --cmp-badge-info-counter-cell-radius: var(--cmp-badge-counter-radius);
+    --cmp-badge-info-counter-font-size: var(--cmp-badge-counter-font-size);
+    --cmp-badge-info-counter-font-weight: var(--typo-label-md-font-weight);
+    --cmp-badge-info-counter-line-height: var(--cmp-badge-counter-line-height);
+    --cmp-badge-info-counter-letter-spacing: var(--cmp-badge-counter-letter-spacing);
+    --cmp-badge-info-counter-multi-padding-x: var(--spacing-2x);
+
+    --cmp-badge-info-counter-selected-border-color: var(--color-navy-60);
+    --cmp-badge-info-counter-selected-bg: var(--color-surface);
+    --cmp-badge-info-counter-selected-fg: var(--color-navy-60);
+
+    --cmp-badge-info-counter-important-border-color: var(--cmp-badge-dot-stroke-color);
+    --cmp-badge-info-counter-important-bg: #FEE2E2;
+    --cmp-badge-info-counter-important-fg: var(--cmp-badge-counter-bg);
+
+    --cmp-badge-info-counter-available-border-color: var(--cmp-badge-dot-stroke-color);
+    --cmp-badge-info-counter-available-bg: #E0E0E0;
+    --cmp-badge-info-counter-available-fg: var(--color-on-surface);
+
+    --cmp-badge-info-counter-current-border-color: var(--cmp-badge-dot-stroke-color);
+    --cmp-badge-info-counter-current-bg: var(--color-navy-60);
+    --cmp-badge-info-counter-current-fg: var(--color-surface);
+
+    /*
+     * Progress info — DxProgressInfo (cột dọc) + DxProgressInfoRow (hàng ngang).
+     * Figma Progress bar - KPI 3629:1511: label roboto/label/lg/400; value roboto/body/lg/700; hàng 100×14.
+     */
+    --cmp-progress-info-stack-gap: var(--spacing-4x);
+    --cmp-progress-info-label-font-family: var(--typo-font-family-roboto);
+    --cmp-progress-info-label-font-size: var(--typo-label-lg-font-size);
+    --cmp-progress-info-label-font-weight: var(--typo-label-lg-font-weight);
+    --cmp-progress-info-label-line-height: var(--typo-label-lg-line-height);
+    --cmp-progress-info-label-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-progress-info-label-color: var(--color-on-surface-2);
+
+    --cmp-progress-info-value-row-height: var(--spacing-8x);
+    --cmp-progress-info-value-gap: var(--spacing-2x);
+    --cmp-progress-info-value-font-family: var(--typo-font-family-roboto);
+    --cmp-progress-info-value-font-size: var(--typo-body-lg-font-size);
+    --cmp-progress-info-value-font-weight: var(--typo-weight-bold);
+    --cmp-progress-info-value-line-height: var(--typo-leading-none);
+    --cmp-progress-info-value-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-progress-info-value-current-color: #F5B400;
+    --cmp-progress-info-value-rest-color: var(--color-on-surface);
+
+    --cmp-progress-info-row-width: 100px;
+    --cmp-progress-info-row-height: var(--spacing-14px);
+    --cmp-progress-info-row-gap: var(--spacing-6x);
+    --cmp-progress-info-row-left-font-family: var(--typo-font-family-roboto);
+    --cmp-progress-info-row-left-font-size: var(--typo-label-lg-font-size);
+    --cmp-progress-info-row-left-font-weight: var(--typo-label-lg-font-weight);
+    --cmp-progress-info-row-left-line-height: var(--spacing-14px);
+    --cmp-progress-info-row-left-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-progress-info-row-left-color: var(--color-on-surface-2);
+    --cmp-progress-info-row-right-font-family: var(--typo-font-family-roboto);
+    --cmp-progress-info-row-right-font-size: var(--typo-label-lg-font-size);
+    --cmp-progress-info-row-right-font-weight: var(--typo-weight-medium);
+    --cmp-progress-info-row-right-line-height: var(--spacing-14px);
+    --cmp-progress-info-row-right-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-progress-info-row-right-color: var(--color-on-surface);
+
+    /*
+     * Progress KPI — Figma 3629:1511 (gap vòng–info, thanh line; info = alias Progress info)
+     */
+
+    --cmp-progress-kpi-info-stack-gap: var(--cmp-progress-info-stack-gap);
+    --cmp-progress-kpi-info-label-font-family: var(--cmp-progress-info-label-font-family);
+    --cmp-progress-kpi-info-label-font-size: var(--cmp-progress-info-label-font-size);
+    --cmp-progress-kpi-info-label-font-weight: var(--cmp-progress-info-label-font-weight);
+    --cmp-progress-kpi-info-label-line-height: var(--cmp-progress-info-label-line-height);
+    --cmp-progress-kpi-info-label-letter-spacing: var(--cmp-progress-info-label-letter-spacing);
+    --cmp-progress-kpi-info-label-color: var(--cmp-progress-info-label-color);
+    --cmp-progress-kpi-info-value-row-height: var(--cmp-progress-info-value-row-height);
+    --cmp-progress-kpi-info-value-gap: var(--cmp-progress-info-value-gap);
+    --cmp-progress-kpi-info-value-font-family: var(--cmp-progress-info-value-font-family);
+    --cmp-progress-kpi-info-value-font-size: var(--cmp-progress-info-value-font-size);
+    --cmp-progress-kpi-info-value-font-weight: var(--cmp-progress-info-value-font-weight);
+    --cmp-progress-kpi-info-value-line-height: var(--cmp-progress-info-value-line-height);
+    --cmp-progress-kpi-info-value-letter-spacing: var(--cmp-progress-info-value-letter-spacing);
+    --cmp-progress-kpi-info-value-current-color: var(--cmp-progress-info-value-current-color);
+    --cmp-progress-kpi-info-value-rest-color: var(--cmp-progress-info-value-rest-color);
+
+    --cmp-progress-kpi-info-row-width: var(--cmp-progress-info-row-width);
+    --cmp-progress-kpi-info-row-height: var(--cmp-progress-info-row-height);
+    --cmp-progress-kpi-info-row-gap: var(--cmp-progress-info-row-gap);
+    --cmp-progress-kpi-info-row-left-font-family: var(--cmp-progress-info-row-left-font-family);
+    --cmp-progress-kpi-info-row-left-font-size: var(--cmp-progress-info-row-left-font-size);
+    --cmp-progress-kpi-info-row-left-font-weight: var(--cmp-progress-info-row-left-font-weight);
+    --cmp-progress-kpi-info-row-left-line-height: var(--cmp-progress-info-row-left-line-height);
+    --cmp-progress-kpi-info-row-left-letter-spacing: var(--cmp-progress-info-row-left-letter-spacing);
+    --cmp-progress-kpi-info-row-left-color: var(--cmp-progress-info-row-left-color);
+    --cmp-progress-kpi-info-row-right-font-family: var(--cmp-progress-info-row-right-font-family);
+    --cmp-progress-kpi-info-row-right-font-size: var(--cmp-progress-info-row-right-font-size);
+    --cmp-progress-kpi-info-row-right-font-weight: var(--cmp-progress-info-row-right-font-weight);
+    --cmp-progress-kpi-info-row-right-line-height: var(--cmp-progress-info-row-right-line-height);
+    --cmp-progress-kpi-info-row-right-letter-spacing: var(--cmp-progress-info-row-right-letter-spacing);
+    --cmp-progress-kpi-info-row-right-color: var(--cmp-progress-info-row-right-color);
+
+    /* Progress line (DxProgressLine) — layout */
+    --cmp-progress-line-width: 100px;
+    --cmp-progress-line-gap-md: var(--spacing-4x);
+    --cmp-progress-line-gap-sm: var(--spacing-2x);
+    --cmp-progress-line-track-height-md: var(--spacing-6px);
+    --cmp-progress-line-track-radius-md: var(--radius-2x);
+    --cmp-progress-line-track-height-sm: var(--spacing-2x);
+    --cmp-progress-line-track-radius-sm: var(--spacing-1x);
+    /* KPI shell — alias tương thích */
+    --cmp-progress-kpi-line-width: var(--cmp-progress-line-width);
+    --cmp-progress-kpi-line-gap-md: var(--cmp-progress-line-gap-md);
+    --cmp-progress-kpi-line-gap-sm: var(--cmp-progress-line-gap-sm);
+    --cmp-progress-kpi-line-track-height-md: var(--cmp-progress-line-track-height-md);
+    --cmp-progress-kpi-line-track-radius-md: var(--cmp-progress-line-track-radius-md);
+    --cmp-progress-kpi-line-track-height-sm: var(--cmp-progress-line-track-height-sm);
+    --cmp-progress-kpi-line-track-radius-sm: var(--cmp-progress-line-track-radius-sm);
+
+    /*
+     * Progress bar count — Figma pill 100×18, chữ giữa roboto/label/md/400;
+     * hàng: lead (max 77px) + gap 10px + bar; track gray-300, fill yellow/60
+     */
+    --cmp-progress-count-bar-width: 100px;
+    --cmp-progress-count-bar-height: 18px;
+    --cmp-progress-count-track-bg: var(--color-gray-300);
+    --cmp-progress-count-fill-bg: var(--color-yellow-60);
+    --cmp-progress-count-lead-gap: var(--spacing-10px);
+    --cmp-progress-count-lead-max-width: 77px;
+    --cmp-progress-count-label-color: var(--color-on-surface);
+    --cmp-progress-count-fill-transition: width var(--motion-duration-short) var(--motion-easing-default);
+    --cmp-progress-count-font-family: var(--typo-font-family-roboto);
+    --cmp-progress-count-font-size: var(--typo-label-md-font-size);
+    --cmp-progress-count-font-weight: var(--typo-label-md-font-weight);
+    --cmp-progress-count-line-height: var(--typo-label-md-line-height);
+    --cmp-progress-count-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-progress-count-z-label: 1;
+
+    /*
+     * Progress bar goal — Figma: khung 356×48 (padding spacing-4x, gap 10px),
+     * hàng marker + track gap spacing-6x, thanh pill 32px; chip roboto/label/lg/400
+     */
+    --cmp-progress-goal-outer-max-width: 356px;
+    --cmp-progress-goal-outer-padding: var(--spacing-4x);
+    --cmp-progress-goal-outer-gap: var(--spacing-10px);
+    --cmp-progress-goal-outer-bg: #ffffff;
+    --cmp-progress-goal-row-gap: var(--spacing-6x);
+    --cmp-progress-goal-bar-height: 32px;
+    --cmp-progress-goal-marker-size: 32px;
+    --cmp-progress-goal-marker-core-size: 16px;
+    --cmp-progress-goal-marker-in-fill-size: var(--cmp-progress-goal-bar-height);
+    --cmp-progress-goal-marker-in-fill-core-size: var(--cmp-progress-goal-marker-core-size);
+    --cmp-progress-goal-bar-end-marker-inset: 0px;
+    --cmp-progress-goal-marker-start-halo-bg: #ffecb8;
+    --cmp-progress-goal-marker-start-core-bg: var(--color-orange-a400);
+    --cmp-progress-goal-marker-end-halo-bg: rgb(124 45 255 / 0.15);
+    --cmp-progress-goal-marker-end-core-bg: #7C2DFF;
+    --cmp-progress-goal-track-bg: #fafafa;
+    --cmp-progress-goal-track-border-color: var(--color-outline-2);
+    --cmp-progress-goal-fill-bg: #fff5e0;
+    --cmp-progress-goal-chip-font-family: var(--typo-font-family-roboto);
+    --cmp-progress-goal-chip-font-size: var(--typo-label-lg-font-size);
+    --cmp-progress-goal-chip-font-weight: var(--typo-label-lg-font-weight);
+    --cmp-progress-goal-chip-line-height: var(--typo-label-lg-line-height);
+    --cmp-progress-goal-chip-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-progress-goal-chip-color: var(--color-on-surface-1);
+    --cmp-progress-goal-indicator-padding-x: var(--spacing-2x);
+    --cmp-progress-goal-fill-min-when-empty: max(5.5rem, calc(var(--cmp-progress-goal-marker-in-fill-size) + var(--spacing-8x)));
+    --cmp-progress-goal-fill-transition: width var(--motion-duration-short) var(--motion-easing-default);
+    --cmp-progress-goal-z-fill: 1;
+    --cmp-progress-goal-z-marker-end: 2;
+
+    /* Progress line — màu */
+    --cmp-progress-line-track-bg: #EBEBEF;
+    --cmp-progress-line-fill-default: var(--cmp-progress-info-value-current-color);
+    --cmp-progress-line-fill-neutral: var(--cmp-progress-line-track-bg);
+    --cmp-progress-line-fill-danger: var(--color-red-500);
+    --cmp-progress-line-fill-warning: var(--color-orange-a400);
+    --cmp-progress-line-fill-success: var(--color-green-a400);
+
+    /*
+     * Progress circle — Figma sm/md/lg/xl + MdIcon; theme palette dưới đây.
+     * Runtime trên host: --cmp-progress-circle-track|stroke|accent|percent-color (.dx-progress-circle--theme-*).
+     */
+    --cmp-progress-circle-stroke-cap: round;
+    --cmp-progress-circle-ring-size: 44px;
+    --cmp-progress-circle-clip-border-radius: 24px;
+    --cmp-progress-circle-track-opacity-faded: 0.2;
+    --cmp-progress-circle-track-opacity-solid: 1;
+    --cmp-progress-circle-svg-rotate: -90deg;
+    --cmp-progress-circle-md-percent-font-size: var(--typo-body-sm-font-size);
+    --cmp-progress-circle-md-percent-font-weight: var(--typo-body-sm-font-weight);
+    --cmp-progress-circle-md-percent-line-height: var(--typo-body-sm-line-height);
+    --cmp-progress-circle-md-icon-inner-size: 16px;
+    --cmp-progress-circle-percent-color-default: #555555;
+    --cmp-progress-circle-aside-label-font-size: var(--typo-label-lg-font-size);
+    --cmp-progress-circle-aside-label-font-weight: var(--typo-label-lg-font-weight);
+    --cmp-progress-circle-aside-label-line-height: var(--typo-label-md-line-height);
+    --cmp-progress-circle-aside-values-font-size: var(--typo-body-lg-font-size);
+    --cmp-progress-circle-aside-values-font-weight: var(--typo-weight-bold);
+    --cmp-progress-circle-aside-values-min-height: 20px;
+    --cmp-progress-circle-aside-values-line-height: var(--typo-leading-tight);
+
+    --cmp-progress-circle-sm-ring-size: 24px;
+    --cmp-progress-circle-sm-row-height: 24px;
+    --cmp-progress-circle-sm-row-gap: var(--spacing-2x);
+    --cmp-progress-circle-sm-percent-outside-font-size: 12px;
+    --cmp-progress-circle-sm-percent-outside-font-weight: var(--typo-weight-bold);
+    --cmp-progress-circle-sm-chip-font-size: 12px;
+    --cmp-progress-circle-sm-chip-line-height: 14px;
+    --cmp-progress-circle-sm-chip-max-width: 30px;
+
+    --cmp-progress-circle-lg-ring-size: 64px;
+    --cmp-progress-circle-lg-percent-font-size: var(--typo-body-lg-font-size);
+    --cmp-progress-circle-lg-percent-font-weight: var(--typo-weight-bold);
+    --cmp-progress-circle-lg-percent-line-height: 1.5;
+    --cmp-progress-circle-lg-percent-max-width: 36px;
+
+    --cmp-progress-circle-xl-ring-size: 90px;
+    --cmp-progress-circle-xl-percent-font-size: var(--typo-heading-sm-font-size);
+    --cmp-progress-circle-xl-percent-font-weight: var(--typo-weight-bold);
+    --cmp-progress-circle-xl-percent-line-height: var(--typo-heading-sm-line-height);
+    --cmp-progress-circle-xl-percent-max-width: 44px;
+
+    --cmp-progress-circle-neutral-track: #6E6F71;
+    --cmp-progress-circle-neutral-stroke: #6E6F71;
+    --cmp-progress-circle-neutral-accent: #6E6F71;
+    --cmp-progress-circle-neutral-percent: #6E6F71;
+    --cmp-progress-circle-danger-track: #D92332;
+    --cmp-progress-circle-danger-stroke: #D92332;
+    --cmp-progress-circle-danger-accent: #D92332;
+    --cmp-progress-circle-danger-percent: #D92332;
+    --cmp-progress-circle-warning-track: #F5A202;
+    --cmp-progress-circle-warning-stroke: #F5A202;
+    --cmp-progress-circle-warning-accent: #F5A202;
+    --cmp-progress-circle-warning-percent: #F5A202;
+    --cmp-progress-circle-success-track: #04A489;
+    --cmp-progress-circle-success-stroke: #04A489;
+    --cmp-progress-circle-success-accent: #04A489;
+    --cmp-progress-circle-success-percent: #04A489;
+    --cmp-progress-circle-primary-track: var(--color-indigo-50);
+    --cmp-progress-circle-primary-stroke: var(--color-navy-60);
+    --cmp-progress-circle-primary-accent: var(--color-navy-60);
+    --cmp-progress-circle-primary-percent: var(--color-navy-60);
+
+    --transform-origin-center: 50% 50%;
+
+    /* Progress circle — legacy (alias → cmp) */
+    --progress-circle-stroke-cap: var(--cmp-progress-circle-stroke-cap);
+    --progress-circle-ring-size: var(--cmp-progress-circle-ring-size);
+    --progress-circle-clip-border-radius: var(--cmp-progress-circle-clip-border-radius);
+    --progress-circle-track-opacity-faded: var(--cmp-progress-circle-track-opacity-faded);
+    --progress-circle-track-opacity-solid: var(--cmp-progress-circle-track-opacity-solid);
+    --progress-circle-svg-rotate: var(--cmp-progress-circle-svg-rotate);
+    --progress-circle-md-percent-font-size: var(--cmp-progress-circle-md-percent-font-size);
+    --progress-circle-md-percent-font-weight: var(--cmp-progress-circle-md-percent-font-weight);
+    --progress-circle-md-percent-line-height: var(--cmp-progress-circle-md-percent-line-height);
+    --progress-circle-md-icon-inner-size: var(--cmp-progress-circle-md-icon-inner-size);
+    --progress-circle-percent-color-default: var(--cmp-progress-circle-percent-color-default);
+    --progress-circle-aside-label-font-size: var(--cmp-progress-circle-aside-label-font-size);
+    --progress-circle-aside-label-font-weight: var(--cmp-progress-circle-aside-label-font-weight);
+    --progress-circle-aside-label-line-height: var(--cmp-progress-circle-aside-label-line-height);
+    --progress-circle-aside-values-font-size: var(--cmp-progress-circle-aside-values-font-size);
+    --progress-circle-aside-values-font-weight: var(--cmp-progress-circle-aside-values-font-weight);
+    --progress-circle-aside-values-min-height: var(--cmp-progress-circle-aside-values-min-height);
+    --progress-circle-aside-values-line-height: var(--cmp-progress-circle-aside-values-line-height);
+    --progress-circle-sm-ring-size: var(--cmp-progress-circle-sm-ring-size);
+    --progress-circle-sm-row-height: var(--cmp-progress-circle-sm-row-height);
+    --progress-circle-sm-row-gap: var(--cmp-progress-circle-sm-row-gap);
+    --progress-circle-sm-percent-outside-font-size: var(--cmp-progress-circle-sm-percent-outside-font-size);
+    --progress-circle-sm-percent-outside-font-weight: var(--cmp-progress-circle-sm-percent-outside-font-weight);
+    --progress-circle-sm-chip-font-size: var(--cmp-progress-circle-sm-chip-font-size);
+    --progress-circle-sm-chip-line-height: var(--cmp-progress-circle-sm-chip-line-height);
+    --progress-circle-sm-chip-max-width: var(--cmp-progress-circle-sm-chip-max-width);
+    --progress-circle-lg-ring-size: var(--cmp-progress-circle-lg-ring-size);
+    --progress-circle-lg-percent-font-size: var(--cmp-progress-circle-lg-percent-font-size);
+    --progress-circle-lg-percent-font-weight: var(--cmp-progress-circle-lg-percent-font-weight);
+    --progress-circle-lg-percent-line-height: var(--cmp-progress-circle-lg-percent-line-height);
+    --progress-circle-lg-percent-max-width: var(--cmp-progress-circle-lg-percent-max-width);
+    --progress-circle-xl-ring-size: var(--cmp-progress-circle-xl-ring-size);
+    --progress-circle-xl-percent-font-size: var(--cmp-progress-circle-xl-percent-font-size);
+    --progress-circle-xl-percent-font-weight: var(--cmp-progress-circle-xl-percent-font-weight);
+    --progress-circle-xl-percent-line-height: var(--cmp-progress-circle-xl-percent-line-height);
+    --progress-circle-xl-percent-max-width: var(--cmp-progress-circle-xl-percent-max-width);
+    --progress-circle-neutral-track: var(--cmp-progress-circle-neutral-track);
+    --progress-circle-neutral-stroke: var(--cmp-progress-circle-neutral-stroke);
+    --progress-circle-neutral-accent: var(--cmp-progress-circle-neutral-accent);
+    --progress-circle-neutral-percent: var(--cmp-progress-circle-neutral-percent);
+    --progress-circle-danger-track: var(--cmp-progress-circle-danger-track);
+    --progress-circle-warning-track: var(--cmp-progress-circle-warning-track);
+    --progress-circle-warning-stroke: var(--cmp-progress-circle-warning-stroke);
+    --progress-circle-warning-accent: var(--cmp-progress-circle-warning-accent);
+    --progress-circle-warning-percent: var(--cmp-progress-circle-warning-percent);
+    --progress-circle-success-track: var(--cmp-progress-circle-success-track);
+    --progress-circle-success-stroke: var(--cmp-progress-circle-success-stroke);
+    --progress-circle-success-accent: var(--cmp-progress-circle-success-accent);
+    --progress-circle-success-percent: var(--cmp-progress-circle-success-percent);
+    --progress-circle-primary-track: var(--cmp-progress-circle-primary-track);
+
+    /* Link / bootstrap button (template) */
+    --link-color: #006bb7;
+    --btn-bootstrap-primary-fg: #fff;
+    --btn-bootstrap-primary-bg: #1b6ec2;
+    --btn-bootstrap-primary-border: #1861ac;
+    --icon-button-ring-size: var(--cmp-button-icon-slot-md);
+    --icon-button-ring-border-width: 2px;
+    /* Figma Button size=sm|xs — roboto/title/sm/500 (14px) */
+    --btn-font-size-sm: var(--typo-title-sm-font-size);
+    --btn-font-size-xs: var(--typo-title-sm-font-size);
+
+    /* Form / layout (template Bootstrap + Blazor) */
+    --content-padding-top: 1.1rem;
+    --focus-ring-offset-width: 0.1rem;
+    --focus-ring-inner-color: #ffffff;
+    --focus-ring-spread-width: 0.25rem;
+    --focus-ring-outer-color: #258cfb;
+    --form-outline-width: 1px;
+    --border-width-hairline: 1px;
+    /* Đồng bộ viền Dot has-stroke (Figma 1px) với hairline */
+    --cmp-badge-dot-stroke-width: var(--border-width-hairline);
+    --color-validation-valid: #26b050;
+    --color-validation-invalid: #e50000;
+    --color-checkbox-border-darker: #929292;
+    --blazor-error-boundary-bg: #b32121;
+    --blazor-error-boundary-padding: 1rem 1rem 1rem 3.7rem;
+    --blazor-error-boundary-icon-size: 1.8rem;
+    --blazor-error-boundary-icon-offset-x: 1rem;
+
+    /* Shell — MainLayout.razor.css */
+    --layout-sidebar-bg-gradient: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+    --layout-top-row-bg: #f7f7f7;
+    --layout-top-row-border-bottom-color: #d6d5d5;
+    --layout-top-row-height: 3.5rem;
+    --layout-sidebar-width: 250px;
+    --layout-article-padding-x-start: 2rem;
+    --layout-article-padding-x-end: 1.5rem;
+    --layout-top-row-deep-link-margin-left: 1.5rem;
+    --layout-blazor-error-ui-bg: #ffffe0;
+    --layout-blazor-error-ui-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    --layout-blazor-error-ui-padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    --layout-blazor-error-ui-dismiss-inset-right: 0.75rem;
+    --layout-blazor-error-ui-dismiss-inset-top: 0.5rem;
+    --layout-z-sticky-row: 1;
+    --layout-z-blazor-error-ui: 1000;
+
+    /* Shell — NavMenu.razor.css */
+    --nav-menu-toggler-width: 3.5rem;
+    --nav-menu-toggler-height: 2.5rem;
+    --nav-menu-toggler-offset-top: 0.5rem;
+    --nav-menu-toggler-offset-right: 1rem;
+    --nav-menu-toggler-border-color: rgba(255, 255, 255, 0.1);
+    --nav-menu-toggler-icon-bg: rgba(255, 255, 255, 0.1);
+    --nav-menu-toggler-icon-size: 1.75rem;
+    --nav-menu-toggler-checked-bg: rgba(255, 255, 255, 0.5);
+    --nav-menu-top-row-bg: rgba(0, 0, 0, 0.4);
+    --nav-menu-brand-font-size: 1.1rem;
+    --nav-menu-bi-size: 1.25rem;
+    --nav-menu-bi-margin-right: 0.75rem;
+    --nav-menu-bi-nudge-y: -1px;
+    --nav-menu-item-font-size: 0.9rem;
+    --nav-menu-item-padding-block-start-first: 1rem;
+    --nav-menu-item-padding-block-end-last: 1rem;
+    --nav-menu-item-padding-block: 0.5rem;
+    --nav-menu-link-color: #d7d7d7;
+    --nav-menu-link-height: 3rem;
+    --nav-menu-link-line-height: 3rem;
+    --nav-menu-link-active-bg: rgba(255, 255, 255, 0.37);
+    --nav-menu-link-hover-bg: rgba(255, 255, 255, 0.1);
+    --color-nav-on-dark: #ffffff;
+    --nav-menu-scrollable-height-offset: 3.5rem;
+    --nav-menu-toggler-svg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+
+    /* —— Notification (DxNotification); Alert (Kind=Alert + tone Toast) = --cmp-alert-* —— */
+    /* Toast */
+    --cmp-notification-toast-top: 62px;
+    --cmp-notification-toast-left: 59px;
+    --cmp-notification-toast-z-index: 1100;
+    --cmp-notification-toast-width: 400px;
+    --cmp-notification-toast-min-height: 110px;
+    --cmp-notification-toast-border-width: var(--border-width-hairline);
+    --cmp-notification-toast-shadow: 0px 2px 3px 0px #0F0F290F;
+    --cmp-notification-toast-content-max-width: 292px;
+    --cmp-notification-toast-copy-gap: var(--spacing-4x);
+    --cmp-notification-toast-content-stack-gap: var(--spacing-4x);
+    --cmp-notification-toast-row-gap: var(--spacing-8x);
+    --cmp-notification-toast-close-nudge-y: -2px;
+
+    /* Toast actions */
+    --cmp-notification-toast-actions-width: 72px;
+    --cmp-notification-toast-actions-height: 20px;
+    --cmp-notification-toast-actions-gap: var(--spacing-6x);
+    --cmp-notification-toast-btn-width: 30px;
+    --cmp-notification-toast-btn-height: 20px;
+    --cmp-notification-toast-btn-inner-gap: var(--spacing-4x);
+
+    /* Alert — semantic tone (Toast + Alert) + layout thanh dx-notification--alert */
+    --cmp-alert-success-border: #00A693;
+    --cmp-alert-success-fill: #00A693;
+    --cmp-alert-success-bg: #E6F5F3;
+    --cmp-alert-error-border: #D32F2F;
+    --cmp-alert-error-fill: #D32F2F;
+    --cmp-alert-error-bg: #FFEBEE;
+    --cmp-alert-warning-border: #F5A623;
+    --cmp-alert-warning-fill: #F5A623;
+    --cmp-alert-warning-bg: #FFF8E6;
+    --cmp-alert-info-border: #7C2DFF;
+    --cmp-alert-info-fill: #7C2DFF;
+    --cmp-alert-info-bg: #F0E8FF;
+
+    --cmp-alert-width: 600px;
+    --cmp-alert-height: 76px;
+    --cmp-alert-padding-block: 13px;
+    --cmp-alert-padding-inline: var(--spacing-8x);
+    --cmp-alert-row-gap: var(--spacing-6x);
+    --cmp-alert-shadow: var(--cmp-notification-toast-shadow);
+    --cmp-alert-default-fill-opacity: 0.1;
+    --cmp-alert-pseudo-z-index: 0;
+    --cmp-alert-content-width: 410px;
+    --cmp-alert-content-height: 42px;
+    --cmp-alert-content-gap: var(--spacing-2x);
+    --cmp-alert-title-line-height: 24px;
+    --cmp-alert-body-line-height: 14px;
+    --cmp-alert-actions-gap: var(--spacing-10px);
+    --cmp-alert-left-min-height: 49px;
+    --cmp-alert-left-gap: var(--spacing-8x);
+
+    --cmp-alert-action-width: 62px;
+    --cmp-alert-action-height: 44px;
+    --cmp-alert-action-shadow: 0 1px 2px rgba(15, 16, 20, 0.08);
+    --cmp-alert-action-hover-border: #c9c9d1;
+    --cmp-alert-action-font-weight: 500;
+    --cmp-alert-title-font-weight: 500;
+
+    /* Alias — API notification (tone + tương thích tên cũ) */
+
+    /* Shared geometry / icon */
+    --cmp-notification-icon-column-width: 24px;
+    --cmp-notification-icon-box-size: 24px;
+    --cmp-notification-status-icon-size: 24px;
+    --cmp-notification-close-tap-size: 24px;
+    --cmp-notification-default-icon-stroke: 2px;
+
+    /* Typography (toast copy + shared) */
+    --cmp-notification-font-family: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --cmp-notification-toast-title-font-weight: 500;
+    --cmp-notification-toast-title-font-size: var(--typo-body-lg-font-size);
+    --cmp-notification-toast-title-line-height: 1.5;
+    --cmp-notification-toast-body-font-weight: var(--typo-label-lg-font-weight);
+    --cmp-notification-toast-body-font-size: var(--typo-label-lg-font-size);
+    --cmp-notification-toast-body-line-height: 1.5;
+    --cmp-notification-toast-body-line-clamp: 2;
+
+    /* FA */
+    --cmp-notification-font-awesome-family: "Font Awesome 6 Pro";
+    --cmp-notification-font-awesome-light: 300;
+    --cmp-notification-close-icon-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-notification-status-fa-line-height: 1;
+    --cmp-notification-close-icon-line-height: 100%;
+
+    /* Base card (generic notification wrapper) */
+    --cmp-notification-base-max-width: 520px;
+    --cmp-notification-base-bg: #ffffff;
+
+    /* Misc */
+    --cmp-notification-radius-none: 0;
+    --cmp-notification-font-weight-semibold: 600;
+    --cmp-notification-title-generic-line-height: 1.25;
+    --cmp-focus-outline-width: 2px;
+    --cmp-focus-outline-offset: 2px;
+    --cmp-button-icon-only-ring-width: var(--cmp-button-border-width);
+
+    /* Demo helper */
+    --cmp-notification-demo-flow-margin-bottom: var(--spacing-4x);
+
+    /* —— DxTooltip (Figma: frame 42×29, content 26×21, arrow 12×4): --cmp-tooltip-* —— */
+    --cmp-tooltip-z-index: 1080;
+    --cmp-tooltip-min-width: 42px;
+    --cmp-tooltip-min-height: 29px;
+    --cmp-tooltip-max-width: min(100vw - var(--spacing-8x), 280px);
+    --cmp-tooltip-padding-block: var(--radius-2x);
+    --cmp-tooltip-padding-inline: var(--radius-4x);
+    --cmp-tooltip-margin: 0;
+    --cmp-tooltip-border-radius: var(--spacing-1x);
+    --cmp-tooltip-opacity: 1;
+    /* Nền = color/surface/reverse-surface (#0F1014); chữ = on-reverse-surface (#FCFCFD) */
+    --cmp-tooltip-bg: var(--color-reverse-surface);
+    --cmp-tooltip-color: var(--color-on-reverse-surface);
+    --cmp-tooltip-font-size: var(--typo-label-lg-font-size);
+    --cmp-tooltip-font-weight: var(--typo-label-md-font-weight);
+    --cmp-tooltip-line-height: var(--typo-label-lg-line-height);
+    --cmp-tooltip-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-tooltip-text-align: center;
+    --cmp-tooltip-content-gap: var(--spacing-10px);
+    --cmp-tooltip-row-gap: var(--spacing-4x);
+    --cmp-tooltip-arrow-width: 12px;
+    --cmp-tooltip-arrow-height: 4px;
+    --cmp-tooltip-arrow-edge-nudge: -1px;
+    --cmp-tooltip-box-shadow: none;
+    --cmp-tooltip-demo-stack-gap: var(--spacing-6x);
+    --cmp-tooltip-demo-truncate-max-width: 12rem;
+    /* Ma trận 2×2 trên / phải | dưới / trái */
+    --cmp-tooltip-demo-matrix-gap: var(--spacing-8x);
+    --cmp-tooltip-demo-matrix-pad: var(--spacing-6x);
+    --cmp-tooltip-demo-matrix-max-width: 22rem;
+    --cmp-tooltip-demo-matrix-cell-min-height: 7rem;
+    --cmp-tooltip-demo-matrix-anchor-inset: var(--spacing-6x);
+
+    /* DxCalendar (DevExpress) */
+    --cmp-calendar-gap: var(--spacing-4x);
+    --cmp-calendar-padding: var(--spacing-6x);
+    --cmp-calendar-font-family: var(--font-family-base);
+    --cmp-calendar-bg: var(--color-surface);
+    --cmp-calendar-border: var(--border-width-hairline) solid var(--color-outline-2);
+    --cmp-calendar-radius: var(--radius-4x);
+    --cmp-calendar-shadow: none;
+
+    /* Calendar header — mockup: 300×48; trái tháng/năm + caret; phải < >; navy; space-between (flex title grow) */
+    --cmp-calendar-header-width: 300px;
+    --cmp-calendar-header-height: 48px;
+    --cmp-calendar-header-gap: var(--spacing-4x);
+    --cmp-calendar-header-nav-inner-gap: var(--spacing-2x);
+    --cmp-calendar-title-caret-gap: var(--spacing-2x);
+    --cmp-calendar-title-caret-border-side: var(--spacing-2x);
+    --cmp-calendar-title-caret-border-top: var(--spacing-5px);
+    --cmp-calendar-header-nav-divider: 1px dotted var(--color-outline-2);
+    --cmp-calendar-nav-size: 32px;
+    --cmp-calendar-nav-radius: var(--radius-2x);
+    --cmp-calendar-nav-color: var(--color-navy-60);
+    --cmp-calendar-nav-bg-hover: var(--color-surface-1);
+    --cmp-calendar-nav-icon-size: 12px;
+
+    --cmp-calendar-title-font-family: var(--typo-font-family-roboto);
+    --cmp-calendar-title-font-size: var(--font-title-md-size);
+    --cmp-calendar-title-font-weight: var(--font-weight-medium);
+    --cmp-calendar-title-line-height: 1.5;
+    --cmp-calendar-title-letter-spacing: var(--typo-letter-spacing-tight);
+    --cmp-calendar-title-text-align: start;
+    --cmp-calendar-title-color: var(--color-navy-60);
+
+    --cmp-calendar-cell-size: 32px;
+    --cmp-calendar-weekday-font-size: var(--font-label-md-size);
+    --cmp-calendar-weekday-font-weight: var(--font-weight-medium);
+    --cmp-calendar-weekday-color: var(--color-on-surface-1);
+    --cmp-calendar-weekday-padding-block: var(--spacing-1x);
+
+    --cmp-calendar-cell-font-size: var(--font-body-sm-size);
+    --cmp-calendar-cell-font-weight: var(--font-weight-regular);
+    --cmp-calendar-cell-color: var(--color-on-surface);
+    --cmp-calendar-cell-radius: var(--radius-2x);
+    --cmp-calendar-cell-bg-hover: var(--color-surface-1);
+    --cmp-calendar-cell-outside-color: var(--color-on-surface-2);
+    --cmp-calendar-cell-today-ring: inset 0 0 0 var(--border-width-hairline) var(--color-primary);
+    --cmp-calendar-cell-selected-color: var(--color-on-primary);
+    --cmp-calendar-cell-selected-bg: var(--color-primary);
+    --cmp-calendar-cell-disabled-opacity: 0.45;
+
+    /* Bảng tháng DevExpress — khoảng cách giữa các hàng + mỗi hàng 300×40 space-between (Figma) */
+    --cmp-calendar-dx-table-row-gap: var(--spacing-2x); /* 4px */
+    --cmp-calendar-dx-row-bar-width: var(--cmp-calendar-header-width); /* 300px */
+    --cmp-calendar-dx-row-bar-height: 40px;
+    --cmp-calendar-dx-row-opacity: 1;
+    --cmp-calendar-dx-day-hit-size: 40px; /* ô ngày / header cột */
+    --cmp-calendar-dx-day-hit-radius: var(--radius-5x);
+    --cmp-calendar-dx-nav-hit-size: 44px;
+    --cmp-calendar-dx-nav-icon-size: 20px;
+    --cmp-calendar-dx-cell-font-size: var(--font-body-md-size);
+    --cmp-calendar-dx-today-border: var(--border-width-hairline) solid var(--color-on-surface);
+    --cmp-calendar-dx-weekday-color: var(--color-on-surface-2);
+    --cmp-calendar-dx-day-color: var(--color-on-surface);
+    --cmp-calendar-dx-divider-color: var(--color-white-80);
+    --cmp-calendar-dx-month-year-radius: var(--radius-6x);
+    --cmp-calendar-dx-month-year-selected-bg: var(--color-navy-60);
+    /* Footer Today/Clear — none = ẩn; đổi thành flex nếu cần bật lại */
+    --cmp-calendar-dx-footer-display: none;
+
+    /* DxDateItem — ô ngày tròn (selected tím), badge góc trên phải, chấm cam đáy (Figma) */
+    --cmp-date-item-size: 40px;
+    --cmp-date-item-font-family: var(--typo-font-family-roboto);
+    --cmp-date-item-label-font-size: var(--font-body-lg-size);
+    --cmp-date-item-label-font-weight: var(--font-weight-regular);
+    --cmp-date-item-bg-default: transparent;
+    --cmp-date-item-color-default: var(--color-on-surface);
+    --cmp-date-item-day-bg: transparent;
+    --cmp-date-item-day-label-color: var(--color-on-surface);
+    --cmp-date-item-current-bg: transparent;
+    --cmp-date-item-current-label-color: var(--color-on-surface);
+    --cmp-date-item-current-border-width: var(--border-width-hairline);
+    --cmp-date-item-current-border-color: var(--color-on-surface);
+    --cmp-date-item-selected-bg: var(--color-navy-60);
+    --cmp-date-item-selected-label-color: var(--color-on-primary);
+    --cmp-date-item-outside-opacity: 0.38;
+    --cmp-date-item-disabled-opacity: 0.45;
+    --cmp-date-item-counter-size: 18px;
+    --cmp-date-item-counter-font-size: 10px;
+    --cmp-date-item-counter-font-weight: var(--font-weight-medium);
+    --cmp-date-item-counter-top: 0;
+    --cmp-date-item-counter-right: 0;
+    --cmp-date-item-counter-translate: translate(35%, -35%);
+    --cmp-date-item-counter-bg-available: var(--color-surface);
+    --cmp-date-item-counter-border-available: var(--color-navy-60);
+    --cmp-date-item-counter-color-available: var(--color-navy-60);
+    --cmp-date-item-counter-bg-current: var(--color-surface);
+    --cmp-date-item-counter-border-current: var(--color-navy-60);
+    --cmp-date-item-counter-color-current: var(--color-navy-60);
+    --cmp-date-item-counter-bg-selected: var(--color-navy-70);
+    --cmp-date-item-counter-border-selected: var(--color-surface);
+    --cmp-date-item-counter-color-selected: var(--color-on-primary);
+    --cmp-date-item-dot-size: 6px;
+    --cmp-date-item-dot-color: var(--color-orange-a400);
+    --cmp-date-item-dot-bottom: 1px;
+    --cmp-date-item-dot-side-inset: 2px;
+
+}
+

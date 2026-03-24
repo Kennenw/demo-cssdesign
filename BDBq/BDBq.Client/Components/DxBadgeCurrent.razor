@@ -1,0 +1,52 @@
+@using Blazorise
+@namespace BDBq.Client.Components
+
+<Badge class="@RootClass"
+       role="img"
+       aria-label="@EffectiveAriaLabel"
+       @attributes="AdditionalAttributes">
+    @if (ChildContent is not null)
+    {
+        @ChildContent
+    }
+    else
+    {
+        <span class="dx-badge-current__text">@DisplayValue</span>
+    }
+</Badge>
+
+@code {
+    /// <summary>Nội dung tùy chỉnh (ưu tiên cao nhất).</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Hiển thị thay cho <see cref="Value"/> khi không có <see cref="ChildContent"/>.</summary>
+    [Parameter] public string? Text { get; set; }
+
+    /// <summary>Giá trị số mặc định.</summary>
+    [Parameter] public int Value { get; set; } = 1;
+
+    /// <summary>ARIA; mặc định theo <see cref="DisplayValue"/>.</summary>
+    [Parameter] public string? AriaLabel { get; set; }
+
+    [Parameter] public string? AdditionalCssClass { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string DisplayValue =>
+        !string.IsNullOrEmpty(Text) ? Text! : Value.ToString();
+
+    private bool IsMulti => DisplayValue.Length > 1;
+
+    private string EffectiveAriaLabel =>
+        !string.IsNullOrWhiteSpace(AriaLabel)
+            ? AriaLabel!
+            : $"Current {DisplayValue}";
+
+    private string RootClass =>
+        string.Join(" ",
+            "dx-badge-current",
+            IsMulti ? "dx-badge-current--multi" : null,
+            AdditionalCssClass)
+            .Trim();
+}
