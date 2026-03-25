@@ -4,8 +4,7 @@
 @using Microsoft.AspNetCore.Components.Web
 @using System.Linq
 
-@* Notification (Toast): kích thước/spacing từ --cmp-notification-toast-*; ToastVariant = Success/Error/Warning/Info → viền + nền + icon FA + nút theo tone (giống Alert).
-   Alert: --cmp-alert-* (600×76), layout khác Toast.
+@* Toast: --cmp-notification-toast-*; tone → viền/nền/icon; actions = một DxPrimaryButton Primary (ưu tiên Right*, không thì Left*). Alert: --cmp-alert-*; hai nút text riêng.
 *@
 
 @if (!IsVisible)
@@ -24,7 +23,7 @@ else if (Kind == NotificationKind.Toast)
                 else if (ToastVariant != AlertTone.Default)
                 {
                     <div class="dx-notification__alert-semanticIcon dx-notification__status @ToastStatusClass">
-                        <span class="dx-notification__status-fa" aria-hidden="true">@ToastFaIcon</span>
+                        <span class="@ToastFaIconClass dx-notification__status-fa" aria-hidden="true"></span>
                     </div>
                 }
                 else
@@ -48,26 +47,17 @@ else if (Kind == NotificationKind.Toast)
                         }
                     </div>
                 }
-                <div class="dx-notification__actions dx-notification__toast-actions">
-                    @if (!string.IsNullOrWhiteSpace(LeftActionText))
-                    {
+                @if (HasToastPrimaryAction)
+                {
+                    <div class="dx-notification__actions dx-notification__toast-actions">
                         <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Xs"
-                                          Color="DxPrimaryButton.ButtonColor.Secondary"
-                                          AdditionalCssClass="dx-notification__btn-ghost"
-                                          OnClick="LeftAction">
-                            @LeftActionText
+                                          Color="DxPrimaryButton.ButtonColor.Primary"
+                                          AdditionalCssClass="dx-notification__toast-action-primary"
+                                          OnClick="OnToastPrimaryActionClick">
+                            @ToastPrimaryActionLabel
                         </DxPrimaryButton>
-                    }
-                    @if (!string.IsNullOrWhiteSpace(RightActionText))
-                    {
-                        <DxPrimaryButton Size="DxPrimaryButton.ButtonSize.Xs"
-                                          Color="DxPrimaryButton.ButtonColor.Secondary"
-                                          AdditionalCssClass="dx-notification__btn-ghost dx-notification__btn-ghost--primary"
-                                          OnClick="RightAction">
-                            @RightActionText
-                        </DxPrimaryButton>
-                    }
-                </div>
+                    </div>
+                }
             </div>
 
             @if (ShowClose)
@@ -76,7 +66,7 @@ else if (Kind == NotificationKind.Toast)
                         class="dx-notification__close-btn dx-notification__toast-close"
                         aria-label="Close"
                         @onclick="CloseAction">
-                    <span class="dx-notification__close-icon" aria-hidden="true">&#xf00d;</span>
+                    <span class="fa-solid fa-xmark" aria-hidden="true"></span>
                 </button>
             }
         </div>
@@ -94,7 +84,7 @@ else
                 else if (AlertVariant != AlertTone.Default)
                 {
                     <div class="dx-notification__alert-semanticIcon dx-notification__status @AlertStatusClass">
-                        <span class="dx-notification__status-fa" aria-hidden="true">@AlertFaIcon</span>
+                        <span class="@AlertFaIconClass dx-notification__status-fa" aria-hidden="true"></span>
                     </div>
                 }
                 else
@@ -140,7 +130,7 @@ else
                         class="dx-notification__close-btn"
                         aria-label="Close"
                         @onclick="CloseAction">
-                    <span class="dx-notification__close-icon" aria-hidden="true">&#xf00d;</span>
+                    <span class="fa-solid fa-xmark" aria-hidden="true"></span>
                 </button>
             }
         </div>
@@ -178,9 +168,11 @@ else
 
     [Parameter] public string? Description { get; set; }
 
+    /// <summary>Alert: nút trái. Toast: chỉ dùng khi không có <see cref="RightActionText"/> (một nút primary).</summary>
     [Parameter] public string? LeftActionText { get; set; }
     [Parameter] public EventCallback<MouseEventArgs> LeftAction { get; set; }
 
+    /// <summary>Alert: nút phải. Toast: ưu tiên cho nhãn/handler nút primary.</summary>
     [Parameter] public string? RightActionText { get; set; }
     [Parameter] public EventCallback<MouseEventArgs> RightAction { get; set; }
 
@@ -191,6 +183,18 @@ else
     [Parameter] public bool ShowClose { get; set; } = true;
 
     [Parameter] public EventCallback<MouseEventArgs> CloseAction { get; set; }
+
+    /// <summary>Toast: một nút primary — ưu tiên <see cref="RightActionText"/> / <see cref="RightAction"/>, không thì <see cref="LeftActionText"/> / <see cref="LeftAction"/>.</summary>
+    private bool HasToastPrimaryAction =>
+        !string.IsNullOrWhiteSpace(RightActionText) || !string.IsNullOrWhiteSpace(LeftActionText);
+
+    private string? ToastPrimaryActionLabel =>
+        !string.IsNullOrWhiteSpace(RightActionText) ? RightActionText : LeftActionText;
+
+    private Task OnToastPrimaryActionClick(MouseEventArgs e) =>
+        !string.IsNullOrWhiteSpace(RightActionText)
+            ? RightAction.InvokeAsync(e)
+            : LeftAction.InvokeAsync(e);
 
     private string ToastRootClass =>
         string.Join(" ",
@@ -219,17 +223,18 @@ else
         _ => string.Empty
     };
 
-    private static string ToneFaIcon(AlertTone tone) => tone switch
+    /// <summary>FA6 solid — Success / Error / Warning / Info khớp layout thiết kế; màu chỉ từ CSS (<see cref="ToneStatusClass"/>).</summary>
+    private static string ToneFaIconClass(AlertTone tone) => tone switch
     {
-        AlertTone.Success => "\uf058",
-        AlertTone.Error => "\uf06a",
-        AlertTone.Warning => "\uf071",
-        AlertTone.Info => "\uf05a",
+        AlertTone.Success => "fa-solid fa-circle-check",
+        AlertTone.Error => "fa-solid fa-circle-exclamation",
+        AlertTone.Warning => "fa-solid fa-triangle-exclamation",
+        AlertTone.Info => "fa-solid fa-circle-info",
         _ => string.Empty
     };
 
     private string AlertStatusClass => ToneStatusClass(AlertVariant);
-    private string AlertFaIcon => ToneFaIcon(AlertVariant);
+    private string AlertFaIconClass => ToneFaIconClass(AlertVariant);
     private string ToastStatusClass => ToneStatusClass(ToastVariant);
-    private string ToastFaIcon => ToneFaIcon(ToastVariant);
+    private string ToastFaIconClass => ToneFaIconClass(ToastVariant);
 }

@@ -63,6 +63,8 @@
     --radius-circle: 50%;
 
     /* Semantic surface/outline colors follow xspire naming */
+    /* Figma: "surface / on surface 1" — icon đóng notification (#6E6F71 trong light theme) */
+    --color-surface-on-surface-1: var(--color-on-surface-1);
 
     /* Bảng màu phục vụ progress (Material-like) */
     --color-gray-300: #E0E0E0;
@@ -760,12 +762,9 @@
     --cmp-notification-toast-close-nudge-y: -2px;
 
     /* Toast actions */
-    --cmp-notification-toast-actions-width: 72px;
+    /* Toast actions: một nút primary — width theo nội dung */
     --cmp-notification-toast-actions-height: 20px;
     --cmp-notification-toast-actions-gap: var(--spacing-6x);
-    --cmp-notification-toast-btn-width: 30px;
-    --cmp-notification-toast-btn-height: 20px;
-    --cmp-notification-toast-btn-inner-gap: var(--spacing-4x);
 
     /* Alert — semantic tone (Toast + Alert) + layout thanh dx-notification--alert */
     --cmp-alert-success-border: #00A693;
@@ -824,10 +823,11 @@
     --cmp-notification-toast-body-line-height: 1.5;
     --cmp-notification-toast-body-line-clamp: 2;
 
-    /* FA */
-    --cmp-notification-font-awesome-family: "Font Awesome 6 Pro";
-    --cmp-notification-font-awesome-light: 300;
-    --cmp-notification-close-icon-letter-spacing: var(--typo-letter-spacing-tight);
+    /* Đóng: FA Pro Light (fa-light) — cần webfont Pro; Free CDN không có light */
+    --cmp-notification-close-icon-font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", sans-serif;
+    --cmp-notification-close-icon-font-weight: 300;
+    --cmp-notification-close-icon-font-size: 24px;
+    --cmp-notification-close-icon-letter-spacing: -0.02em; /* Figma -2% */
     --cmp-notification-status-fa-line-height: 1;
     --cmp-notification-close-icon-line-height: 100%;
 

@@ -109,3 +109,15 @@ D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
 D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
 D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
 D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json
+D:\HQ\Tax\Demo04\BDBq\BDBq.Client\obj\Debug\net8.0\staticwebassets.build.json

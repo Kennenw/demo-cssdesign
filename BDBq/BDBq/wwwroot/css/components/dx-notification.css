@@ -155,8 +155,10 @@
     align-items: center;
     justify-content: flex-start !important;
     align-self: flex-start;
-    width: var(--cmp-notification-toast-actions-width);
-    height: var(--cmp-notification-toast-actions-height);
+    width: auto;
+    max-width: 100%;
+    min-height: var(--cmp-notification-toast-actions-height);
+    height: auto;
     gap: var(--cmp-notification-toast-actions-gap);
     margin: var(--spacing-0x);
     margin-inline: var(--spacing-0x);
@@ -165,68 +167,17 @@
     box-sizing: border-box;
 }
 
-.dx-notification--toast .dx-notification__toast-actions .dx-notification__btn-ghost.dx-custom-primary-button {
-    width: var(--cmp-notification-toast-btn-width) !important;
-    height: var(--cmp-notification-toast-btn-height) !important;
-    min-width: var(--cmp-notification-toast-btn-width) !important;
-    max-width: var(--cmp-notification-toast-btn-width) !important;
-    min-height: var(--cmp-notification-toast-btn-height) !important;
-    max-height: var(--cmp-notification-toast-btn-height) !important;
-    padding: var(--spacing-0x) !important;
-    border-radius: var(--radius-4x) !important;
-    gap: var(--cmp-notification-toast-btn-inner-gap) !important;
-    box-sizing: border-box !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    overflow: hidden;
+/* Một nút primary (DxPrimaryButton Xs) — typography theo toast title */
+.dx-notification--toast .dx-notification__toast-actions .dx-notification__toast-action-primary.dx-custom-primary-button {
     font-family: var(--cmp-notification-font-family) !important;
     font-size: var(--cmp-notification-toast-title-font-size) !important;
     font-weight: var(--cmp-notification-toast-title-font-weight) !important;
-    font-style: normal !important;
     line-height: var(--cmp-notification-toast-title-line-height) !important;
     letter-spacing: var(--typo-letter-spacing-tight) !important;
-    text-align: center !important;
-    vertical-align: middle !important;
 }
 
-.dx-notification--toast .dx-notification__toast-actions .dx-notification__btn-ghost.dx-custom-primary-button--secondary:not(.dx-notification__btn-ghost--primary) {
-    color: var(--color-on-surface-1) !important;
-}
-
-.dx-notification--toast .dx-notification__toast-actions .dx-notification__btn-ghost.dx-custom-primary-button--secondary:not(.dx-notification__btn-ghost--primary) span {
-    color: inherit !important;
-}
-
-.dx-notification--toast .dx-notification__toast-actions .dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary {
-    color: var(--color-navy-60) !important;
-}
-
-.dx-notification--toast .dx-notification__toast-actions .dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary span {
-    color: inherit !important;
-}
-
-.dx-notification--toast.dx-notification--toast-success .dx-notification__toast-actions .dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary {
-    color: var(--cmp-alert-success-fill) !important;
-}
-
-.dx-notification--toast.dx-notification--toast-error .dx-notification__toast-actions .dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary {
-    color: var(--cmp-alert-error-fill) !important;
-}
-
-.dx-notification--toast.dx-notification--toast-warning .dx-notification__toast-actions .dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary {
-    color: var(--cmp-alert-warning-fill) !important;
-}
-
-.dx-notification--toast.dx-notification--toast-info .dx-notification__toast-actions .dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary {
-    color: var(--cmp-alert-info-fill) !important;
-}
-
-.dx-notification--toast.dx-notification--toast-success .dx-notification__toast-actions .dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary span,
-.dx-notification--toast.dx-notification--toast-error .dx-notification__toast-actions .dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary span,
-.dx-notification--toast.dx-notification--toast-warning .dx-notification__toast-actions .dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary span,
-.dx-notification--toast.dx-notification--toast-info .dx-notification__toast-actions .dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary span {
-    color: inherit !important;
+.dx-notification--toast .dx-notification__toast-actions .dx-notification__toast-action-primary.dx-custom-primary-button .dx-custom-primary-button__label {
+    letter-spacing: inherit !important;
 }
 
 /* —— Alert —— */
@@ -341,23 +292,6 @@
     align-items: flex-start;
 }
 
-.dx-notification__btn-ghost.dx-custom-primary-button {
-    padding: var(--spacing-0x) !important;
-    min-width: var(--spacing-0x) !important;
-    background-color: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-}
-
-.dx-notification__btn-ghost.dx-custom-primary-button--secondary {
-    background-color: transparent !important;
-    color: var(--cmp-button-primary-bg-default) !important;
-}
-
-.dx-notification__btn-ghost--primary.dx-custom-primary-button--secondary {
-    font-weight: var(--cmp-notification-font-weight-semibold);
-}
-
 .dx-notification__alert-left {
     display: flex;
     flex-direction: row;
@@ -397,9 +331,8 @@
     position: relative;
 }
 
+/* Kích thước cố định; font_face + weight từ .fa-solid (Font Awesome 6 Free). Màu: .dx-notification__status--* */
 .dx-notification__status-fa {
-    font-family: var(--cmp-notification-font-awesome-family);
-    font-weight: var(--cmp-notification-font-awesome-light);
     font-style: normal;
     font-size: var(--cmp-notification-status-icon-size);
     line-height: var(--cmp-notification-status-fa-line-height);
@@ -483,37 +416,6 @@
     opacity: 1;
 }
 
-.dx-notification__close-btn {
-    border: none;
-    color: var(--color-on-surface);
-    padding: var(--spacing-0x);
-    width: var(--cmp-notification-close-tap-size);
-    height: var(--cmp-notification-close-tap-size);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    border-radius: var(--cmp-notification-radius-none);
-    background: transparent;
-    flex: 0 0 auto;
-}
-
-.dx-notification__close-icon {
-    width: var(--cmp-notification-close-tap-size);
-    height: var(--cmp-notification-close-tap-size);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--cmp-notification-font-awesome-family);
-    font-weight: var(--cmp-notification-font-awesome-light);
-    font-style: normal;
-    font-size: var(--cmp-notification-status-icon-size);
-    line-height: var(--cmp-notification-close-icon-line-height);
-    letter-spacing: var(--cmp-notification-close-icon-letter-spacing);
-    text-align: center;
-    vertical-align: middle;
-    color: var(--color-on-surface);
-}
 
 .dx-notification--alert .dx-notification__alert-action {
     width: var(--cmp-alert-action-width);

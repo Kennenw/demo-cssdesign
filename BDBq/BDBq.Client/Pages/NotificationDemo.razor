@@ -14,10 +14,8 @@
                         ToastVariant="DxNotification.AlertTone.Default"
                         Title="Heading"
                         Description="Text"
-                        LeftActionText="Text"
-                        LeftAction="OnToastLeft"
                         RightActionText="Text"
-                        RightAction="OnToastRight"
+                        RightAction="OnToastDismiss"
                         ShowClose="true"
                         CloseAction="OnToastClose" />
     </div>
@@ -29,8 +27,6 @@
                         ToastVariant="DxNotification.AlertTone.Success"
                         Title="Heading"
                         Description="Text"
-                        LeftActionText="Text"
-                        LeftAction="OnToastActionNoop"
                         RightActionText="Text"
                         RightAction="OnToastActionNoop"
                         ShowClose="true"
@@ -40,8 +36,6 @@
                         ToastVariant="DxNotification.AlertTone.Error"
                         Title="Heading"
                         Description="Text"
-                        LeftActionText="Text"
-                        LeftAction="OnToastActionNoop"
                         RightActionText="Text"
                         RightAction="OnToastActionNoop"
                         ShowClose="true"
@@ -51,8 +45,6 @@
                         ToastVariant="DxNotification.AlertTone.Warning"
                         Title="Heading"
                         Description="Text"
-                        LeftActionText="Text"
-                        LeftAction="OnToastActionNoop"
                         RightActionText="Text"
                         RightAction="OnToastActionNoop"
                         ShowClose="true"
@@ -62,8 +54,6 @@
                         ToastVariant="DxNotification.AlertTone.Info"
                         Title="Heading"
                         Description="Text"
-                        LeftActionText="Text"
-                        LeftAction="OnToastActionNoop"
                         RightActionText="Text"
                         RightAction="OnToastActionNoop"
                         ShowClose="true"
@@ -125,13 +115,7 @@
 @code {
     private bool ShowToast { get; set; } = true;
 
-    private Task OnToastLeft(MouseEventArgs _)
-    {
-        ShowToast = false;
-        return Task.CompletedTask;
-    }
-
-    private Task OnToastRight(MouseEventArgs _)
+    private Task OnToastDismiss(MouseEventArgs _)
     {
         ShowToast = false;
         return Task.CompletedTask;
